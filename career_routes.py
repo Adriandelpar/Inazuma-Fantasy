@@ -424,7 +424,8 @@ def register_career_routes(app):
             elif request.form.get("penalti"):
                 career_duels.penalti(db, career_id, request.form["penalti"])
             else:
-                career_duels.elegir(db, career_id, request.form.get("eleccion", ""))
+                career_duels.elegir(db, career_id, request.form.get("eleccion", ""),
+                                    pos=request.form.get("pos", type=float))
             return redirect(url_for("career_live", career_id=career_id))
         fixture_id, estado = career_duels.cargar(db, career_id)
         if estado is None:

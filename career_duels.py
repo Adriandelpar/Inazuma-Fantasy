@@ -51,6 +51,15 @@ MIN_HABITO, LEER_HABITO = 2, 0.7
 # Nivel de una supertécnica según las veces que ha salido en partido (career_players.tec_usos):
 # (usos mínimos, nivel, fuerza extra)
 NIVELES_TECNICA = [(15, 4, 18), (8, 3, 12), (3, 2, 6), (0, 1, 0)]
+# Barra de precisión: en cada duelo un marcador recorre la barra y lo paras al elegir la opción.
+# La zona buena de cada opción es más ancha cuanto mejor es tu stat frente a las del rival.
+# Dentro de la zona tu probabilidad sube (más cuanto más al centro); fuera, baja.
+ZONA_BASE, ZONA_POR_PUNTO, ZONA_MIN, ZONA_MAX = 0.16, 0.0025, 0.07, 0.28
+ZONA_ELEMENTO = 0.03          # la ventaja de elemento también agranda (o encoge) la zona
+ZONA_SUPER = 0.11             # supertécnica: zona estrecha; si fallas, se gasta y sale una jugada normal
+BONO_ZONA = (0.08, 0.14)      # dentro: +8 % en el borde, hasta +22 % en el centro
+FALLO_ZONA = 0.15             # fuera: −15 %
+PERFECTO = 0.8                # precisión (0 borde .. 1 centro) desde la que es "¡Perfecto!"
 # Descanso: mentalidad para la 2ª parte -> (suma a tus ataques, suma a los ataques del rival)
 # Intercambio real (antes ofensiva y defensiva daban +5 % neto y "equilibrada" nunca convenía):
 # ofensiva = partido abierto para los dos; defensiva = cerrado para los dos.
@@ -243,12 +252,20 @@ def duelo_actual(estado):
     ataco = j["ataca"] == estado["mi_lado"]
     yo, rival = (atacante, defensor) if ataco else (defensor, atacante)
     mis_op, sus_op = OPCIONES[fase] if ataco else OPCIONES[fase][::-1]
+    ventaja = ventaja_elemento(yo.get("elemento"), rival.get("elemento"))
+    suya = sum(rival["stats"][s] for _, s in sus_op.values()) / len(sus_op)  # no sabes qué hará: su media
+
+    def ancho(stat):
+        return max(ZONA_MIN, min(ZONA_MAX, ZONA_BASE + (stat - suya) * ZONA_POR_PUNTO + ventaja * ZONA_ELEMENTO))
+    # el centro de la zona es fijo para cada duelo (recargar la página no lo cambia)
+    semilla = zlib.crc32(f"{j['evento']}-{estado['actual']}-{fase}-{yo['id']}".encode())
     return {"jugada": j, "fase": fase, "ataco": ataco, "atacante": atacante, "defensor": defensor,
             "yo": yo, "rival": rival,
-            "opciones": [(k, n, yo["stats"][s]) for k, (n, s) in mis_op.items()],
+            "centro": 0.2 + (semilla % 600) / 1000, "ancho_super": ZONA_SUPER,
+            "opciones": [(k, n, yo["stats"][s], ancho(yo["stats"][s])) for k, (n, s) in mis_op.items()],
             "opciones_rival": [(n, rival["stats"][s]) for n, s in sus_op.values()],
             "tecnica": _mejor_tecnica(yo, fase, ataco), "super_quedan": estado["super"][estado["mi_lado"]],
-            "ventaja": ventaja_elemento(yo.get("elemento"), rival.get("elemento"))}
+            "ventaja": ventaja}
 
 
 def _mejor_tecnica(jugador, fase, ataca):
@@ -284,9 +301,11 @@ def _eleccion_rival(rng, estado, jugador, fase, ataca):
     return (ops[0] if rng.random() < 0.65 else ops[1])[0], None
 
 
-def elegir(conn, career_id, eleccion, rng=None):
-    """Resuelve el duelo en curso con tu elección ('super' o una clave de OPCIONES). Devuelve el estado."""
+def elegir(conn, career_id, eleccion, rng=None, pos=None):
+    """Resuelve el duelo en curso con tu elección ('super' o una clave de OPCIONES) y el punto de la
+    barra (0-1) donde paraste el marcador; sin `pos` (sin JavaScript), uno al azar. Devuelve el estado."""
     rng = rng or random.Random()
+    pos = rng.random() if pos is None else max(0.0, min(1.0, pos))
     _, estado = cargar(conn, career_id)
     d = duelo_actual(estado) if estado else None
     if d is None:
@@ -298,10 +317,20 @@ def elegir(conn, career_id, eleccion, rng=None):
             return estado
         estado["super"][mi_lado] -= 1
         mi = ("super", d["tecnica"])
+        zona = d["ancho_super"]
     elif eleccion in mias:
         mi = (eleccion, None)
+        zona = next(a for k, _, _, a in d["opciones"] if k == eleccion)
     else:
         return estado
+    # precisión: 1 en el centro de la zona, 0 en el borde, negativa fuera
+    precision = 1 - abs(pos - d["centro"]) / (zona / 2)
+    fallada = None
+    if eleccion == "super" and precision < 0:  # supertécnica fallada: se gasta y sale su mejor jugada normal
+        fallada = d["tecnica"][0]
+        eleccion = max(d["opciones"], key=lambda o: o[2])[0]
+        mi = (eleccion, None)
+    bono = BONO_ZONA[0] + BONO_ZONA[1] * precision if precision >= 0 else -FALLO_ZONA
     suya = _eleccion_rival(rng, estado, d["rival"], fase, not d["ataco"])
     at, de = (mi, suya) if d["ataco"] else (suya, mi)
     atq, dfs = d["atacante"], d["defensor"]
@@ -321,6 +350,7 @@ def elegir(conn, career_id, eleccion, rng=None):
         sd = dfs["stats"][OPCIONES[fase][1][de[0]][1]]
         p = BASE[fase] + (sa - sd) / 100 + (-LEER if leida else LEER) + elem * ELEMENTO
         p += MENTALIDAD[estado.get("mentalidad", "equilibrada")][0 if d["ataco"] else 1]
+        p += bono if d["ataco"] else -bono
         gana_ataque = rng.random() < max(0.1, min(0.9, p))
 
     def texto(quien, el, lado):
@@ -337,7 +367,9 @@ def elegir(conn, career_id, eleccion, rng=None):
         frase += f" ({EMOJI_ELEMENTO.get((atq if elem > 0 else dfs)['elemento'], '')} ventaja de elemento)"
     estado["ultimo"] = {"frase": f"{j['minuto']}' {frase}", "bueno": gana_ataque == d["ataco"],
                         "tecnicas": [q[1][0] for q in (at, de) if q[0] == "super"],
-                        "leida": leida and "super" not in (at[0], de[0])}
+                        "leida": leida and "super" not in (at[0], de[0]),
+                        "precision": ("perfecto" if precision >= PERFECTO else "bien" if precision >= 0 else "fuera"),
+                        "fallada": fallada}
     estado["log"].append(estado["ultimo"]["frase"])
     if fin is None:
         estado["fase"] = "tiro"
