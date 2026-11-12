@@ -5,7 +5,7 @@ Arranca el servidor Flask en un puerto libre de 127.0.0.1 (solo este ordenador) 
 ventana con pywebview (en Windows usa el WebView2 de Edge, que ya viene con Windows 10/11).
 La partida se guarda en la carpeta del usuario, no junto al programa, para que no se pierda al
 actualizar: Windows %APPDATA%\\InazumaHermes, Linux ~/.local/share/InazumaHermes.
-La primera vez copia ahí la base de datos que venga con el programa (con tus carreras).
+La primera vez copia ahí la base de datos que venga con el programa, si trae una; si no, crea una nueva.
 
 Uso:  python hermes.py      (o el .exe que crea crear_exe_windows.bat)
 """

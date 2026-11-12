@@ -3,6 +3,7 @@ rem Crea el programa de Windows de Inazuma Eleven: Hermes (carpeta dist\InazumaH
 rem Necesita Python 3 instalado (python.org, marcando "Add python.exe to PATH") solo para crearlo:
 rem el programa que sale funciona en cualquier Windows 10/11 sin Python.
 rem Uso: doble clic en este fichero, dentro de la carpeta Inazuma-Fantasy.
+rem No lleva tu partida: cada uno empieza la suya (se guarda en %APPDATA%\InazumaHermes).
 cd /d "%~dp0"
 
 if not exist venv-win\Scripts\python.exe (
@@ -15,7 +16,7 @@ venv-win\Scripts\python -m pip install -q -r requirements.txt pywebview pyinstal
 echo Creando el programa (tarda unos minutos)...
 venv-win\Scripts\pyinstaller --noconfirm --windowed --name InazumaHermes --icon static\img\icono-hermes.ico ^
     --add-data "templates;templates" --add-data "static;static" --add-data "seed;seed" ^
-    --add-data "draft_data;draft_data" --add-data "inazuma_fantasy.sqlite;." ^
+    --add-data "draft_data;draft_data" ^
     hermes.py || goto :error
 
 echo.
