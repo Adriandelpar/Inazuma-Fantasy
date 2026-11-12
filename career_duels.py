@@ -24,6 +24,8 @@ SUPERTECNICAS = 3
 BASE = {"regate": 0.7, "tiro": 0.6}
 LEER = 0.15                  # si la defensa lee tu opción, -15 %; si no, +15 %
 PROB_SUPER_RIVAL = {"regate": 0.3, "tiro": 0.45}
+# El rival se guarda menos las suyas si va perdiendo o si a ti ya no te quedan (nada se las puede parar).
+SUPER_RIVAL_EXTRA = 0.25
 
 # fase -> (opciones del atacante, opciones del defensor); opción -> (nombre, stat)
 OPCIONES = {
@@ -50,20 +52,39 @@ MIN_HABITO, LEER_HABITO = 2, 0.7
 # (usos mínimos, nivel, fuerza extra)
 NIVELES_TECNICA = [(15, 4, 18), (8, 3, 12), (3, 2, 6), (0, 1, 0)]
 # Descanso: mentalidad para la 2ª parte -> (suma a tus ataques, suma a los ataques del rival)
-MENTALIDAD = {"equilibrada": (0, 0), "ofensiva": (0.10, 0.05), "defensiva": (-0.05, -0.10)}
+# Intercambio real (antes ofensiva y defensiva daban +5 % neto y "equilibrada" nunca convenía):
+# ofensiva = partido abierto para los dos; defensiva = cerrado para los dos.
+MENTALIDAD = {"equilibrada": (0, 0), "ofensiva": (0.10, 0.10), "defensiva": (-0.10, -0.10)}
 MENTALIDAD_NOMBRE = {"equilibrada": "Equilibrada", "ofensiva": "Ofensiva", "defensiva": "Defensiva"}
 CAMBIOS = 3
 # Penaltis (copas, si acaba en empate): eliges a dónde tiras o a dónde se tira tu portero.
 DIRECCIONES = {"izquierda": "izquierda", "centro": "centro", "derecha": "derecha"}
 PEN_GOL = 0.92       # portero al otro lado: gol salvo que se vaya fuera
 PEN_PARADA = 0.6     # portero al mismo lado: prob. de parar con stats iguales (portero agilidad vs potencia)
+# Cada jugador tiene un lado favorito (fijo): el rival tira/se tira ahí el PEN_FAVORITO de las veces.
+# El del portero lo ves en la propia tanda (se tira muchas veces); el del tirador, si lo has ojeado.
+PEN_FAVORITO = 0.6
 TANDA = 5
 
 
 def _jugador(d):
+    """Jugador para los duelos. Las stats del motor salen del perfil del puesto (todos los porteros con
+    más agilidad que físico, todos los delanteros con más potencia que control...), así que siempre
+    convenía la misma opción. Aquí cada jugador tiene su estilo, fijo por su nombre: la mitad de los
+    porteros son de blocar, la mitad de los tiradores de tiro colocado y la mitad de regate en velocidad."""
     tec = d.get("tecnicas_por_tipo") or "{}"
+    stats = {s: d[s] for s in ("potencia", "control", "tecnica", "presion", "fisico", "agilidad", "inteligencia")}
+    estilo = zlib.crc32(d["nombre"].encode())
+    if d.get("posicion") == "GK":
+        if estilo & 1:
+            stats["agilidad"], stats["fisico"] = stats["fisico"], stats["agilidad"]
+    else:
+        if estilo & 1:
+            stats["potencia"], stats["control"] = stats["control"], stats["potencia"]
+        if estilo & 2:
+            stats["agilidad"], stats["tecnica"] = stats["tecnica"], stats["agilidad"]
     return {"id": d["id"], "nombre": d["nombre"], "sprite_url": d.get("sprite_url"), "elemento": d.get("elemento"),
-            "stats": {s: d[s] for s in ("potencia", "control", "tecnica", "presion", "fisico", "agilidad", "inteligencia")},
+            "stats": stats,
             "tecnicas": tec if isinstance(tec, dict) else json.loads(tec),
             "usos": json.loads(d.get("tec_usos") or "{}")}
 
@@ -83,6 +104,7 @@ def preparar(conn, carrera, fixture):
     """Simula tu partido con el motor y guarda las jugadas que vas a decidir tú."""
     from career import VENTAJA_LOCAL, al_motor, elegir_once
     from scoring import simulate_fixture
+    import career_market
     h, a = fixture["home_club_id"], fixture["away_club_id"]
     nombres = {c["id"]: c["name"] for c in conn.execute(
         "SELECT id, name FROM career_clubs WHERE id IN (?, ?)", (h, a))}
@@ -127,6 +149,7 @@ def preparar(conn, carrera, fixture):
               "jugadores": jugadores, "ultimo": None, "log": [],
               "copa": fixture["competition"] != "liga", "lanzadores": lanzadores, "porteros": porteros,
               "penaltis": None, "mentalidad": "equilibrada", "descanso_hecho": False,
+              "ojeados": [i for i, n in career_market.niveles_ojeo(conn, carrera["id"]).items() if n],
               # para los cambios del descanso: tu once (id -> hueco) y si juegas en casa
               "mis_huecos": {str(j["id"]): hu for j, hu in onces["home" if carrera["user_club_id"] == h else "away"]}}
     with conn:
@@ -243,7 +266,9 @@ def _eleccion_rival(rng, estado, jugador, fase, ataca):
     if not ataca:
         lado = "away" if lado == "home" else "home"
     tec = _mejor_tecnica(jugador, fase, ataca)
-    if tec and estado["super"][lado] > 0 and rng.random() < PROB_SUPER_RIVAL[fase]:
+    tuyo = estado["mi_lado"]
+    apuro = estado["marcador"][lado] < estado["marcador"][tuyo] or estado["super"][tuyo] == 0
+    if tec and estado["super"][lado] > 0 and rng.random() < PROB_SUPER_RIVAL[fase] + SUPER_RIVAL_EXTRA * apuro:
         estado["super"][lado] -= 1
         return "super", tec
     # tus costumbres: si repites una opción, la IA acaba leyéndola
@@ -330,6 +355,10 @@ def elegir(conn, career_id, eleccion, rng=None):
     return estado
 
 
+def lado_favorito(jugador):
+    return list(DIRECCIONES)[zlib.crc32(f"pen-{jugador['nombre']}".encode()) % 3]
+
+
 def penalti_actual(estado):
     """El penalti que toca en la tanda, desde tu punto de vista. None si no hay tanda en curso."""
     p = estado.get("penaltis")
@@ -342,7 +371,10 @@ def penalti_actual(estado):
     goles = {s: sum(t["gol"] for t in p["tiros"] if t["lado"] == s) for s in ("home", "away")}
     return {"lado": lado, "chuto": lado == estado["mi_lado"], "numero": k // 2 + 1,
             "tirador": estado["jugadores"][str(lanz[(k // 2) % len(lanz)])],
-            "portero": estado["jugadores"][str(estado["porteros"][otro])], "goles": goles}
+            "portero": estado["jugadores"][str(estado["porteros"][otro])], "goles": goles,
+            # tirador rival que has ojeado: sabes a dónde suele tirar
+            "pista": (lado_favorito(estado["jugadores"][str(lanz[(k // 2) % len(lanz)])])
+                      if lado != estado["mi_lado"] and lanz[(k // 2) % len(lanz)] in estado.get("ojeados", []) else None)}
 
 
 def _ganador_tanda(tiros):
@@ -360,13 +392,14 @@ def _ganador_tanda(tiros):
 
 
 def penalti(conn, career_id, direccion, rng=None):
-    """Tira (o para) el penalti en curso hacia `direccion`. El rival elige al azar."""
+    """Tira (o para) el penalti en curso hacia `direccion`. El rival tira de su lado favorito."""
     rng = rng or random.Random()
     _, estado = cargar(conn, career_id)
     d = penalti_actual(estado) if estado else None
     if d is None or direccion not in DIRECCIONES:
         return estado
-    otra = rng.choice(list(DIRECCIONES))
+    rival = d["portero"] if d["chuto"] else d["tirador"]
+    otra = lado_favorito(rival) if rng.random() < PEN_FAVORITO else rng.choice(list(DIRECCIONES))
     tiro, estirada = (direccion, otra) if d["chuto"] else (otra, direccion)
     tir, por = d["tirador"], d["portero"]
     if tiro == estirada:

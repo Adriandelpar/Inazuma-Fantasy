@@ -34,7 +34,8 @@
       <label class="btn btn-ghost"><input type="radio" name="mentalidad" value="{{ k }}" {{ 'checked' if k == 'equilibrada' }}> {{ nombre }}</label>
       {% endfor %}
     </div>
-    <p class="muted">Ofensiva: tus ataques +10 %, pero los suyos +5 %. Defensiva: los suyos −10 %, los tuyos −5 %.</p>
+    <p class="muted">Ofensiva: partido abierto, todos los ataques +10 % (los tuyos y los suyos): para remontar.
+      Defensiva: partido cerrado, todos −10 %: para aguantar el resultado.</p>
     <p><strong>Cambios</strong> <span class="muted">(hasta {{ n_cambios }}; el que entra juega en el puesto del que sale)</span></p>
     {% for i in range(n_cambios) %}
     <div class="career-sub">
@@ -106,7 +107,9 @@
     <button class="btn btn-primary" name="penalti" value="{{ k }}" type="submit">{{ n }}</button>
     {% endfor %}
   </form>
-  <p class="muted">Si el portero se tira al otro lado, casi siempre es gol. Si acierta el lado, lo para
+  {% if pen.pista %}<p class="career-up">🔍 Informe del ojeador: {{ pen.tirador.nombre }} suele tirar {{ 'al centro' if pen.pista == 'centro' else 'a la ' ~ pen.pista }}.</p>{% endif %}
+  <p class="muted">Cada jugador tiene su lado favorito: fíjate en a dónde se tira su portero, y si has ojeado a un tirador sabrás a dónde suele tirar.
+    Si el portero se tira al otro lado, casi siempre es gol. Si acierta el lado, lo para
     a menudo (más cuanto más ágil es frente a la potencia del que tira).</p>
   {% else %}
   <h2 class="section-title-sm">¡Final del partido!</h2>
