@@ -1,0 +1,24 @@
+{# Barra de la carrera. `seccion` dice cuál está activa. #}
+{% if career.user_club_id %}
+{% set em = estado_mercado(career) %}
+<nav class="tab-links" aria-label="Secciones de la carrera">
+  {% for clave, texto, url in [
+      ('resumen', 'Resumen', url_for('career_home', career_id=career.id)),
+      ('plantilla', 'Mi plantilla', url_for('career_club', career_id=career.id, club_id=career.user_club_id)),
+      ('alineacion', 'Alineación', url_for('career_lineup', career_id=career.id)),
+      ('mercado', 'Mercado', url_for('career_market', career_id=career.id)),
+      ('ofertas', 'Ofertas', url_for('career_offers', career_id=career.id)),
+      ('liga', 'Clasificación', url_for('career_league', career_id=career.id)),
+      ('copas', 'Copas', url_for('career_cups_page', career_id=career.id)),
+      ('stats', 'Estadísticas', url_for('career_stats', career_id=career.id)),
+      ('calendario', 'Calendario', url_for('career_calendar', career_id=career.id)),
+      ('historia', 'Historia', url_for('career_history', career_id=career.id)),
+      ('clubes', 'Clubes', url_for('career_clubs', career_id=career.id))] %}
+  <a href="{{ url }}" class="btn {{ 'btn-primary' if seccion == clave else 'btn-secondary' }}"
+     {% if seccion == clave %}aria-current="page"{% endif %}>{{ texto }}{% if clave == 'ofertas' and em.pendientes %}
+     <span class="career-badge" aria-label="{{ em.pendientes }} pendientes">{{ em.pendientes }}</span>{% endif %}</a>
+  {% endfor %}
+</nav>
+<p class="career-money">💰 <strong>{{ em.budget | meuros }}</strong>
+  · <span class="{{ 'career-up' if em.abierta else 'muted' }}">{{ em.texto }}</span></p>
+{% endif %}

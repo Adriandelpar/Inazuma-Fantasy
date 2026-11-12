@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ p.home_name }} - {{ p.away_name }} · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ p.comp_nombre or 'Jornada ' ~ p.round }}</h1>
+    <p class="muted">{{ career.name }} · Temporada {{ p.season }}-{{ (p.season + 1) % 100 }}</p>
+  </div>
+</div>
+{% set seccion = '' %}{% include "career/_nav.html" %}
+
+{# fixture-card / fixture-goals / replay: los mismos nombres que usa static/replay.js en el fantasy #}
+<section class="card fixture-card career-match">
+  <div class="career-scoreline">
+    <a href="{{ url_for('career_club', career_id=career.id, club_id=p.home_club_id) }}"
+       class="{{ 'career-mine-team' if p.home_club_id == career.user_club_id else '' }}">{{ p.home_name }}</a>
+    {% if p.events %}
+      {# empieza en 0 — 0 y replay.js lo va subiendo con cada gol #}
+      <strong class="fixture-goals" data-home-goals="{{ p.home_goals }}" data-away-goals="{{ p.away_goals }}">0 — 0</strong>
+    {% else %}
+      <strong>{% if p.home_goals is not none %}{{ p.home_goals }} - {{ p.away_goals }}{% else %}vs{% endif %}</strong>
+    {% endif %}
+    <a href="{{ url_for('career_club', career_id=career.id, club_id=p.away_club_id) }}"
+       class="{{ 'career-mine-team' if p.away_club_id == career.user_club_id else '' }}">{{ p.away_name }}</a>
+  </div>
+
+  {% if p.events %}
+  <div class="replay" data-fixture="fx{{ p.id }}" data-home-label="{{ p.home_name }}" data-away-label="{{ p.away_name }}">
+    <div class="replay-header">
+      <span class="replay-clock">Min 0'</span>
+    </div>
+    <div class="replay-pitch">
+      <div class="replay-goal replay-goal-left"></div>
+      <div class="replay-goal replay-goal-right"></div>
+      <div class="goal-flash goal-flash-left"></div>
+      <div class="goal-flash goal-flash-right"></div>
+      <div class="replay-halfway"></div>
+      <div class="replay-center-circle"></div>
+      <div class="rotulo-banner" style="display:none;"><img src="" alt=""></div>
+      {% for side, jugadores in [('home', p.pitch_home), ('away', p.pitch_away)] %}
+        {% for j in jugadores %}
+        <div class="pitch-mini-player{{ ' pitch-mini-player-away' if side == 'away' }}" data-player-id="{{ j.id }}"
+             data-x="{{ j.x }}" data-y="{{ j.y }}" data-side="{{ side }}" data-position="{{ j.posicion }}"
+             style="left: {{ j.x }}%; top: {{ j.y }}%; --wobble-delay: {{ (j.id % 23) / 10 }}s;" title="{{ j.nombre }}">
+          {% if j.sprite_url %}<img src="{{ j.sprite_url }}" alt="{{ j.nombre }}">{% else %}<span class="pitch-mini-placeholder">⚽</span>{% endif %}
+        </div>
+        {% endfor %}
+      {% endfor %}
+      <div class="replay-ball">⚽</div>
+    </div>
+    <p class="replay-caption" aria-live="polite">Empieza el partido…</p>
+    <div class="replay-controls">
+      <button type="button" class="btn btn-secondary replay-play">▶️ Reproducir</button>
+      <button type="button" class="btn btn-ghost replay-restart">🔁 Reiniciar</button>
+      <button type="button" class="btn btn-ghost replay-mute" title="Silenciar/activar sonido">🔊</button>
+      <button type="button" class="btn btn-ghost" id="career-skip">⏭ Ver el resultado</button>
+    </div>
+  </div>
+  <script type="application/json" class="replay-events-data" data-fixture="fx{{ p.id }}">{{ p.events | tojson }}</script>
+  {% endif %}
+
+  {% if p.timeline %}
+  <details class="career-cronica" {{ '' if p.events else 'open' }}>
+    <summary><strong>Crónica completa</strong> <span class="muted">(con el resultado: mejor después de verlo)</span></summary>
+    <ol class="career-timeline">
+      {% for linea in p.timeline %}<li>{{ linea }}</li>{% endfor %}
+    </ol>
+  </details>
+  {% elif p.home_goals is not none %}
+  <p class="muted">De los partidos de otros equipos solo se guarda el resultado.</p>
+  {% else %}
+  <p class="muted">Aún no se ha jugado.</p>
+  {% endif %}
+</section>
+
+{% if p.home_goals is not none %}
+<form method="post" action="{{ url_for('career_play', career_id=career.id) }}" style="margin-top:16px;">
+  <button class="btn btn-primary" type="submit" data-loading-text="Jugando…">▶ Siguiente partido</button>
+  <button class="btn btn-ghost" type="submit" name="rapido" value="1" data-loading-text="Simulando…"
+          title="Sin duelos: tu partido se simula entero">⏩ Simular</button>
+  <a href="{{ url_for('career_home', career_id=career.id) }}" class="btn btn-ghost">Resumen</a>
+</form>
+{% endif %}
+{% endblock %}
+{% block extra_scripts %}
+{% if p.events %}
+<script src="{{ url_for('static', filename='replay.js') }}" defer></script>
+<script>
+  // "Ver el resultado": para la repetición y enseña el marcador final (por si no quieres esperar)
+  document.addEventListener('DOMContentLoaded', function () {
+    var skip = document.getElementById('career-skip');
+    var goles = document.querySelector('.career-match .fixture-goals');
+    if (!skip || !goles) return;
+    skip.addEventListener('click', function () {
+      var play = document.querySelector('.career-match .replay-play');
+      if (play && play.textContent.indexOf('Pausa') !== -1) play.click();
+      goles.textContent = goles.dataset.homeGoals + ' — ' + goles.dataset.awayGoals;
+      var cap = document.querySelector('.career-match .replay-caption');
+      if (cap) cap.textContent = 'Resultado final';
+      var cron = document.querySelector('.career-cronica');
+      if (cron) cron.open = true;
+    });
+  });
+</script>
+{% endif %}
+{% endblock %}

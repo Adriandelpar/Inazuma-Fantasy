@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import sqlite3
 import unicodedata
@@ -7,7 +8,8 @@ from pathlib import Path
 from scoring import compute_price_from_form_index, generate_league_pool
 
 BASE_DIR = Path(__file__).parent
-DB_PATH = BASE_DIR / "inazuma_fantasy.sqlite"
+# hermes.py (la app de escritorio) la pone en la carpeta del usuario: dentro del .exe no se guarda
+DB_PATH = Path(os.environ.get("INAZUMA_DB") or BASE_DIR / "inazuma_fantasy.sqlite")
 SEED_PATH = BASE_DIR / "seed" / "players.json"
 
 SCHEMA = """
@@ -235,6 +237,155 @@ CREATE TABLE IF NOT EXISTS drafts (
     finished_at TEXT,
     UNIQUE(user_id, day)
 );
+
+-- Modo carrera (career.py). Cada carrera tiene su propio reparto de personajes a clubes.
+CREATE TABLE IF NOT EXISTS careers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    name TEXT NOT NULL,
+    seed INTEGER NOT NULL,
+    season INTEGER NOT NULL DEFAULT 2026,
+    user_club_id INTEGER,  -- club que lleva el usuario; NULL hasta que lo elige
+    formation TEXT,        -- formación elegida; NULL = la mejor automática
+    lineup TEXT,           -- JSON: 11 career_players.id en el orden de los puestos de la formación
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS career_clubs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    country TEXT NOT NULL,
+    division INTEGER NOT NULL,
+    stars INTEGER NOT NULL,
+    budget REAL             -- presupuesto en M€ (career_market.py)
+);
+
+CREATE TABLE IF NOT EXISTS career_players (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    personaje TEXT NOT NULL,
+    player_id INTEGER NOT NULL REFERENCES players(id),
+    club_id INTEGER REFERENCES career_clubs(id),
+    media INTEGER NOT NULL,
+    potencial INTEGER NOT NULL,
+    listed INTEGER NOT NULL DEFAULT 0,  -- 1 = el usuario lo ha puesto en venta
+    age INTEGER,              -- edad futbolística (career.asegurar_vida la rellena)
+    salary REAL,              -- M€ por temporada
+    contract_until INTEGER,   -- última temporada de contrato
+    retired INTEGER NOT NULL DEFAULT 0,
+    rol TEXT,                 -- puesto natural concreto (LAT, DFC, MCD, MC, MB, MCO, EXT, DC, POR)
+    roles_extra TEXT,         -- puestos secundarios donde rinde igual, separados por comas ('' = ninguno)
+    adapt TEXT,               -- JSON {rol: partidos jugados ahí}: al llegar a APRENDER_PARTIDOS lo aprende
+    media_temporada INTEGER,  -- media al empezar la temporada (para enseñar cuánto ha cambiado)
+    form INTEGER NOT NULL DEFAULT 0,       -- forma: -3..+3 puntos de media en los partidos
+    injured INTEGER NOT NULL DEFAULT 0,    -- jornadas que le quedan lesionado
+    suspended INTEGER NOT NULL DEFAULT 0,  -- partidos que le quedan de sanción
+    loan_from INTEGER,        -- si está cedido: club dueño (vuelve al cerrar la temporada)
+    canterano INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(career_id, personaje)
+);
+
+-- Partidos de liga de cada carrera. timeline (crónica en JSON) solo en los del club del usuario.
+CREATE TABLE IF NOT EXISTS career_fixtures (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    season INTEGER NOT NULL,
+    round INTEGER NOT NULL,
+    country TEXT,     -- liga en la que se jugó (los clubes cambian de división al ascender)
+    division INTEGER,
+    home_club_id INTEGER NOT NULL REFERENCES career_clubs(id),
+    away_club_id INTEGER NOT NULL REFERENCES career_clubs(id),
+    home_goals INTEGER,
+    away_goals INTEGER,
+    timeline TEXT,
+    competition TEXT NOT NULL DEFAULT 'liga',  -- liga | copa | europa
+    cup_round TEXT,          -- nombre de la ronda en las copas ("Octavos", "Final"...)
+    winner_club_id INTEGER,  -- en copa: quién pasa (si empatan, por penaltis)
+    events_json TEXT,        -- solo partidos del usuario: eventos del motor (para la repetición en directo)
+    home_lineup_json TEXT,   -- y los onces: [{id, nombre, posicion, sprite_url}]
+    away_lineup_json TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_career_fixtures ON career_fixtures(career_id, season, round);
+
+-- Estadísticas por jugador, temporada, club y competición.
+CREATE TABLE IF NOT EXISTS career_player_stats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    season INTEGER NOT NULL,
+    player_id INTEGER NOT NULL,    -- career_players.id
+    club_id INTEGER NOT NULL,
+    competition TEXT NOT NULL,
+    apps INTEGER NOT NULL DEFAULT 0,
+    goals INTEGER NOT NULL DEFAULT 0,
+    assists INTEGER NOT NULL DEFAULT 0,
+    points REAL NOT NULL DEFAULT 0,  -- puntos del motor (sirven de nota del partido)
+    league TEXT,                     -- "España 1", "Copa del Rey", "Copa de Europa"...
+    UNIQUE(career_id, season, player_id, club_id, competition)
+);
+CREATE INDEX IF NOT EXISTS idx_career_stats ON career_player_stats(career_id, season);
+
+-- Historia del míster (career_routes: se apunta al cerrar cada temporada).
+CREATE TABLE IF NOT EXISTS career_history (
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    season INTEGER NOT NULL,
+    club_id INTEGER,
+    club_name TEXT NOT NULL,
+    league TEXT NOT NULL,
+    puesto INTEGER,
+    objetivo TEXT,
+    veredicto TEXT,
+    titulos TEXT NOT NULL DEFAULT '[]',   -- JSON: nombres de liga/copas ganadas
+    PRIMARY KEY (career_id, season)
+);
+
+-- Bandeja del vestuario (career_events.py): cosas que te piden los jugadores entre jornadas.
+CREATE TABLE IF NOT EXISTS career_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    season INTEGER NOT NULL,
+    round INTEGER NOT NULL,
+    kind TEXT NOT NULL,            -- minutos | renovacion | subida | crisis | promesa_rota
+    player_id INTEGER,
+    text TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open'   -- open | done
+);
+
+-- Ojeadores (career_market.py): cuánto conoces el potencial de cada jugador (0 = solo un rango ancho).
+CREATE TABLE IF NOT EXISTS career_scouting (
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    player_id INTEGER NOT NULL,
+    nivel INTEGER NOT NULL,
+    PRIMARY KEY (career_id, player_id)
+);
+
+-- Partido en directo con duelos (career_duels.py): uno como mucho por carrera, se borra al jugarse.
+CREATE TABLE IF NOT EXISTS career_live (
+    career_id INTEGER PRIMARY KEY REFERENCES careers(id) ON DELETE CASCADE,
+    fixture_id INTEGER NOT NULL,
+    res_json TEXT NOT NULL,
+    state_json TEXT NOT NULL
+);
+
+-- Mercado de la carrera (career_market.py). Importes en millones de euros.
+CREATE TABLE IF NOT EXISTS career_offers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    career_id INTEGER NOT NULL REFERENCES careers(id) ON DELETE CASCADE,
+    season INTEGER NOT NULL,
+    round INTEGER,                 -- jornada en la que se hizo (NULL = pretemporada)
+    player_id INTEGER NOT NULL REFERENCES career_players(id),  -- career_players.id
+    buyer_club_id INTEGER NOT NULL REFERENCES career_clubs(id),
+    seller_club_id INTEGER REFERENCES career_clubs(id),        -- NULL = agente libre
+    amount REAL NOT NULL,
+    counter_amount REAL,           -- lo que pide la otra parte si contraoferta
+    status TEXT NOT NULL,          -- pending | countered | agreed | accepted | rejected | expired
+    salary_ask REAL,               -- lo que pide el jugador (cuando el club ya ha aceptado)
+    salary_offer REAL,             -- lo último que le ofreciste
+    years INTEGER,                 -- años de contrato ofrecidos
+    tries INTEGER NOT NULL DEFAULT 0,  -- intentos de acuerdo con el jugador
+    from_user INTEGER NOT NULL,    -- 1 = la hizo el usuario (compra), 0 = un bot (te quiere comprar)
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
 """
 
 
@@ -292,6 +443,61 @@ def _run_migrations(conn):
     user_cols = [row["name"] for row in conn.execute("PRAGMA table_info(users)").fetchall()]
     if "avatar_sprite_url" not in user_cols:
         conn.execute("ALTER TABLE users ADD COLUMN avatar_sprite_url TEXT")
+
+    career_cols = [row["name"] for row in conn.execute("PRAGMA table_info(careers)").fetchall()]
+    if "user_club_id" not in career_cols:
+        conn.execute("ALTER TABLE careers ADD COLUMN user_club_id INTEGER")
+    for col in ("formation", "lineup"):
+        if col not in career_cols:
+            conn.execute(f"ALTER TABLE careers ADD COLUMN {col} TEXT")
+    # directiva (career_board.py): objetivo de la temporada, confianza, reputación y ofertas de clubes
+    for col, tipo in (("board_season", "INTEGER"), ("board_goal", "INTEGER"), ("board_goal_text", "TEXT"),
+                      ("confidence", "INTEGER"), ("reputation", "INTEGER"), ("job_offers", "TEXT"),
+                      ("training", "TEXT")):  # intensidad de entrenamiento: suave | normal | duro
+        if col not in career_cols:
+            conn.execute(f"ALTER TABLE careers ADD COLUMN {col} {tipo}")
+    club_cols = [row["name"] for row in conn.execute("PRAGMA table_info(career_clubs)").fetchall()]
+    if "budget" not in club_cols:
+        conn.execute("ALTER TABLE career_clubs ADD COLUMN budget REAL")  # career_market lo rellena
+    cp_cols = [row["name"] for row in conn.execute("PRAGMA table_info(career_players)").fetchall()]
+    if "listed" not in cp_cols:
+        conn.execute("ALTER TABLE career_players ADD COLUMN listed INTEGER NOT NULL DEFAULT 0")
+    for col, tipo in (("age", "INTEGER"), ("salary", "REAL"), ("contract_until", "INTEGER"),
+                      ("retired", "INTEGER NOT NULL DEFAULT 0"), ("rol", "TEXT"),
+                      ("form", "INTEGER NOT NULL DEFAULT 0"), ("injured", "INTEGER NOT NULL DEFAULT 0"),
+                      ("suspended", "INTEGER NOT NULL DEFAULT 0"), ("loan_from", "INTEGER"),
+                      ("canterano", "INTEGER NOT NULL DEFAULT 0"), ("roles_extra", "TEXT"), ("adapt", "TEXT"),
+                      ("media_temporada", "INTEGER"),
+                      # supertécnicas ganadas por nombre (suben de nivel), cansancio 0-100, moral -3..3,
+                      # jornadas de liga seguidas sin jugar y jornadas que le quedan de minutos prometidos
+                      ("tec_usos", "TEXT"), ("fatigue", "INTEGER NOT NULL DEFAULT 0"),
+                      ("moral", "INTEGER NOT NULL DEFAULT 0"), ("sin_jugar", "INTEGER NOT NULL DEFAULT 0"),
+                      ("promesa", "INTEGER NOT NULL DEFAULT 0")):
+        if col not in cp_cols:
+            conn.execute(f"ALTER TABLE career_players ADD COLUMN {col} {tipo}")
+
+    fixture_cols = [row["name"] for row in conn.execute("PRAGMA table_info(career_fixtures)").fetchall()]
+    for col, tipo in (("competition", "TEXT NOT NULL DEFAULT 'liga'"), ("cup_round", "TEXT"),
+                      ("winner_club_id", "INTEGER"), ("events_json", "TEXT"),
+                      ("home_lineup_json", "TEXT"), ("away_lineup_json", "TEXT")):
+        if fixture_cols and col not in fixture_cols:
+            conn.execute(f"ALTER TABLE career_fixtures ADD COLUMN {col} {tipo}")
+    stat_cols = [row["name"] for row in conn.execute("PRAGMA table_info(career_player_stats)").fetchall()]
+    if stat_cols and "league" not in stat_cols:
+        conn.execute("ALTER TABLE career_player_stats ADD COLUMN league TEXT")
+    offer_cols = [row["name"] for row in conn.execute("PRAGMA table_info(career_offers)").fetchall()]
+    for col, tipo in (("salary_ask", "REAL"), ("salary_offer", "REAL"), ("years", "INTEGER"),
+                      ("tries", "INTEGER NOT NULL DEFAULT 0")):
+        if offer_cols and col not in offer_cols:
+            conn.execute(f"ALTER TABLE career_offers ADD COLUMN {col} {tipo}")
+    if "country" not in fixture_cols:
+        conn.execute("ALTER TABLE career_fixtures ADD COLUMN country TEXT")
+        conn.execute("ALTER TABLE career_fixtures ADD COLUMN division INTEGER")
+        # partidos de antes de esta columna: la liga es la que tiene ahora el club local
+        conn.execute("""UPDATE career_fixtures SET
+            country = (SELECT country FROM career_clubs WHERE id = home_club_id),
+            division = (SELECT division FROM career_clubs WHERE id = home_club_id)""")
+    conn.commit()
 
     league_cols = [row["name"] for row in conn.execute("PRAGMA table_info(leagues)").fetchall()]
     if "seasons" not in league_cols:

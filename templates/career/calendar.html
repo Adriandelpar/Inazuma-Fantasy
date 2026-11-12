@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Calendario · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Calendario</h1>
+    <p class="muted">{{ career.name }} · Temporada {{ temporada }}-{{ (temporada + 1) % 100 }} · {{ partidos | length }} partidos</p>
+  </div>
+</div>
+{% set seccion = 'calendario' %}{% include "career/_nav.html" %}
+
+<div class="card career-table-wrap">
+  <table class="simple-table career-fixtures">
+    <thead><tr><th>Jornada</th><th></th><th>Rival</th><th>Resultado</th></tr></thead>
+    <tbody>{% for f in partidos %}{% include "career/_result.html" %}{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

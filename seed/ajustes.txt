@@ -1,0 +1,4 @@
+# Ajustes manuales de media: "Nombre = media", uno por línea. Mandan sobre la fórmula.
+# El potencial nunca queda por debajo de la media que pongas aquí.
+# Ejemplo (quita la # para activarlo):
+# Steve Grim = 72

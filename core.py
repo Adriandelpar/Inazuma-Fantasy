@@ -294,6 +294,30 @@ def rows_to_list(rows):
 # Auth helpers
 # ---------------------------------------------------------------------------
 
+PAGINAS_DE_CUENTA = {"index", "login", "register", "logout"}
+
+
+def entrar_usuario_local():
+    """Uso en local, sin inicio de sesión: cada petición entra con el primer usuario de la
+    base de datos (o crea uno). Las páginas de entrar/registrarse/salir llevan a la carrera.
+    Ojo: cualquiera que llegue a la app entra como tú; vale porque Flask solo escucha en
+    127.0.0.1 (tu propio equipo). Si algún día la publicas, quita esto de app.py."""
+    db = get_db()
+    uid = session.get("user_id")
+    if not uid or not db.execute("SELECT 1 FROM users WHERE id = ?", (uid,)).fetchone():
+        user = db.execute("SELECT id, username FROM users ORDER BY id LIMIT 1").fetchone()
+        if user is None:
+            from werkzeug.security import generate_password_hash
+            cur = db.execute("INSERT INTO users (username, password_hash) VALUES (?, ?)",
+                             ("Entrenador", generate_password_hash(os.urandom(16).hex())))
+            db.commit()
+            user = {"id": cur.lastrowid, "username": "Entrenador"}
+        session["user_id"], session["username"] = user["id"], user["username"]
+    if request.endpoint in PAGINAS_DE_CUENTA:
+        return redirect(url_for("careers"))
+    return None
+
+
 def login_required(view):
     @functools.wraps(view)
     def wrapped(*args, **kwargs):

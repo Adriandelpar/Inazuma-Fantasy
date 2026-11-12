@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Modo carrera · Inazuma Eleven: Hermes{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Modo carrera</h1>
+</div>
+
+<div class="league-grid">
+  {% if not careers %}
+    <div class="card empty-box-card empty-box">
+      <div class="empty-box-icon">⚽</div>
+      <p>Aún no tienes ninguna carrera. Crea una: los personajes se repartirán al azar entre 162 clubes reales.</p>
+    </div>
+  {% endif %}
+  {% for k in careers %}
+    <a href="{{ url_for('career_home', career_id=k.id) }}" class="card league-card">
+      <h3>{{ k.name }}</h3>
+      <p>Club: <strong>{{ k.club_name or 'sin elegir' }}</strong></p>
+      <p class="muted">Temporada {{ k.season }}-{{ (k.season + 1) % 100 }}</p>
+    </a>
+  {% endfor %}
+</div>
+
+<form class="card form-card" method="post" action="{{ url_for('career_new') }}" style="margin-top:20px; max-width:420px;">
+  <h3>Nueva carrera</h3>
+  <label for="career-name">Nombre</label>
+  <input id="career-name" name="name" placeholder="Mi carrera" maxlength="60" required>
+  <button class="btn btn-primary" type="submit" data-loading-text="Repartiendo jugadores…">Crear carrera</button>
+  <p class="muted">Cada carrera tiene su propio reparto: los clubes con más estrellas suelen llevarse a los mejores, pero no siempre.</p>
+</form>
+{% endblock %}

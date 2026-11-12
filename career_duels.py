@@ -1,0 +1,460 @@
+"""
+career_duels.py — Tu partido de la carrera jugado con duelos (estilo Inazuma Eleven de Nintendo).
+
+Cómo funciona:
+  1. preparar(): el motor normal (scoring.simulate_fixture) simula tu partido entero, y de ahí salen
+     las JUGADAS clave: todos los goles y algunos disparos más (JUGADAS_MIN..JUGADAS_MAX).
+  2. Cada jugada se decide con duelos en los que eliges tú: primero regate contra robo y, si el
+     atacante gana, tiro contra parada. Atacando eliges cómo regatear/tirar; defendiendo, cómo
+     robar/parar. Cada opción usa una stat del jugador y cada opción defensiva "lee" una de ataque.
+  3. Supertécnica: gana el duelo seguro, salvo que el rival use otra más fuerte. Hay
+     SUPERTECNICAS por equipo y partido, para ti y para el rival.
+  4. Al acabar, el resultado de las jugadas sustituye al del motor y jugar_jornada (career.py)
+     lo usa en vez de simular (resultado()). El resto del partido (pases, puntos...) es del motor.
+"""
+import json
+import random
+import zlib
+
+JUGADAS_MIN, JUGADAS_MAX = 7, 9
+# Supertécnicas por equipo y partido; el mismo jugador puede usar varias (probado con 2 y 1 por
+# jugador: Adrián prefirió 3 sin límite por jugador).
+SUPERTECNICAS = 3
+# Prob. de ganar el atacante con stats iguales (la parada parte más igualada que el regate).
+BASE = {"regate": 0.7, "tiro": 0.6}
+LEER = 0.15                  # si la defensa lee tu opción, -15 %; si no, +15 %
+PROB_SUPER_RIVAL = {"regate": 0.3, "tiro": 0.45}
+
+# fase -> (opciones del atacante, opciones del defensor); opción -> (nombre, stat)
+OPCIONES = {
+    "regate": ({"velocidad": ("Velocidad", "agilidad"), "habilidad": ("Habilidad", "tecnica")},
+               {"anticipar": ("Anticipar", "presion"), "entrada": ("Entrada", "fisico")}),
+    "tiro": ({"colocado": ("Colocado", "control"), "potente": ("Potente", "potencia")},
+             {"estirada": ("Estirada", "agilidad"), "blocar": ("Blocar", "fisico")}),
+}
+# (opción del atacante, opción del defensor) en las que la defensa acierta
+LEE = {("velocidad", "anticipar"), ("habilidad", "entrada"), ("colocado", "estirada"), ("potente", "blocar")}
+# categoría de supertécnica (seed: tecnicas_por_tipo) para (fase, ataca?)
+CATEGORIA = {("regate", True): "regate", ("regate", False): "defensa",
+             ("tiro", True): "tiro", ("tiro", False): "porteria"}
+TIROS = ("goal", "save", "block", "shot_off")
+# Elementos (como en los juegos): fuego > bosque > viento > montaña > fuego. El que tiene ventaja
+# suma ELEMENTO a su probabilidad, o a la fuerza de su supertécnica (x100).
+ELEMENTO = 0.10
+EMOJI_ELEMENTO = {"Fire": "🔥", "Forest": "🌳", "Wind": "🌪️", "Mountain": "⛰️"}
+NOMBRE_ELEMENTO = {"Fire": "Fuego", "Forest": "Bosque", "Wind": "Viento", "Mountain": "Montaña"}
+# La IA se fija en lo que más repites: con al menos MIN_HABITO elecciones en esa fase, te "lee"
+# con prob. = parte de veces que repites esa opción x LEER_HABITO (hasta 60 %).
+MIN_HABITO, LEER_HABITO = 2, 0.7
+# Nivel de una supertécnica según las veces que ha salido en partido (career_players.tec_usos):
+# (usos mínimos, nivel, fuerza extra)
+NIVELES_TECNICA = [(15, 4, 18), (8, 3, 12), (3, 2, 6), (0, 1, 0)]
+# Descanso: mentalidad para la 2ª parte -> (suma a tus ataques, suma a los ataques del rival)
+MENTALIDAD = {"equilibrada": (0, 0), "ofensiva": (0.10, 0.05), "defensiva": (-0.05, -0.10)}
+MENTALIDAD_NOMBRE = {"equilibrada": "Equilibrada", "ofensiva": "Ofensiva", "defensiva": "Defensiva"}
+CAMBIOS = 3
+# Penaltis (copas, si acaba en empate): eliges a dónde tiras o a dónde se tira tu portero.
+DIRECCIONES = {"izquierda": "izquierda", "centro": "centro", "derecha": "derecha"}
+PEN_GOL = 0.92       # portero al otro lado: gol salvo que se vaya fuera
+PEN_PARADA = 0.6     # portero al mismo lado: prob. de parar con stats iguales (portero agilidad vs potencia)
+TANDA = 5
+
+
+def _jugador(d):
+    tec = d.get("tecnicas_por_tipo") or "{}"
+    return {"id": d["id"], "nombre": d["nombre"], "sprite_url": d.get("sprite_url"), "elemento": d.get("elemento"),
+            "stats": {s: d[s] for s in ("potencia", "control", "tecnica", "presion", "fisico", "agilidad", "inteligencia")},
+            "tecnicas": tec if isinstance(tec, dict) else json.loads(tec),
+            "usos": json.loads(d.get("tec_usos") or "{}")}
+
+
+def nivel_tecnica(usos):
+    """(nivel, fuerza extra) de una supertécnica que ha salido `usos` veces."""
+    return next((nv, extra) for minimo, nv, extra in NIVELES_TECNICA if usos >= minimo)
+
+
+def ventaja_elemento(a, b):
+    """+1 si el elemento a gana al b, -1 si pierde, 0 si nada."""
+    from scoring import ELEMENT_ADVANTAGE
+    return 1 if ELEMENT_ADVANTAGE.get(a) == b else -1 if ELEMENT_ADVANTAGE.get(b) == a else 0
+
+
+def preparar(conn, carrera, fixture):
+    """Simula tu partido con el motor y guarda las jugadas que vas a decidir tú."""
+    from career import VENTAJA_LOCAL, al_motor, elegir_once
+    from scoring import simulate_fixture
+    h, a = fixture["home_club_id"], fixture["away_club_id"]
+    nombres = {c["id"]: c["name"] for c in conn.execute(
+        "SELECT id, name FROM career_clubs WHERE id IN (?, ?)", (h, a))}
+    onces = {"home": elegir_once(conn, carrera, h)[1], "away": elegir_once(conn, carrera, a)[1]}
+    lados = {"home": al_motor(onces["home"], carrera["seed"], VENTAJA_LOCAL),
+             "away": al_motor(onces["away"], carrera["seed"])}
+    res = simulate_fixture(lados["home"], nombres[h], lados["away"], nombres[a])
+    rng = random.Random()
+    tiros = [i for i, e in enumerate(res["events"]) if e["type"] in TIROS]
+    goles = [i for i in tiros if res["events"][i]["type"] == "goal"][:JUGADAS_MAX]
+    otros = [i for i in tiros if i not in goles]
+    elegidas = sorted(goles + rng.sample(otros, min(len(otros), max(0, JUGADAS_MIN - len(goles)))))
+    jugadores, jugadas = {}, []
+    for i in elegidas:
+        e = res["events"][i]
+        ataca = e["side"] if e["type"] in ("goal", "shot_off") else ("away" if e["side"] == "home" else "home")
+        tirador = e["player_id"] if e["type"] in ("goal", "shot_off") else e["shooter_id"]
+        defiende = "away" if ataca == "home" else "home"
+        rivales = lados[defiende]
+        portero = next((p for p in rivales if p["posicion"] == "GK"), rivales[0])
+        defensas = ([p for p in rivales if p["posicion"] == "DF"] or [p for p in rivales if p["posicion"] != "GK"]
+                    or rivales)
+        defensa = rng.choice(defensas)
+        for p in (defensa, portero, next(p for p in lados[ataca] if p["id"] == tirador)):
+            jugadores[str(p["id"])] = _jugador(p)
+        jugadas.append({"evento": i, "minuto": e["minute"], "ataca": ataca, "tirador": tirador,
+                        "defensa": defensa["id"], "portero": portero["id"], "gol_motor": e["type"] == "goal",
+                        "resultado": None})
+    lanzadores, porteros = {}, {}
+    for lado, once in lados.items():
+        campo = sorted((p for p in once if p["posicion"] != "GK"), key=lambda p: -p["potencia"])
+        portero = next((p for p in once if p["posicion"] == "GK"), campo[-1])
+        lanzadores[lado], porteros[lado] = [p["id"] for p in campo], portero["id"]
+        for p in campo + [portero]:
+            jugadores.setdefault(str(p["id"]), _jugador(p))
+    goles_fuera = {s: sum(1 for i, e in enumerate(res["events"]) if e["type"] == "goal" and e["side"] == s
+                          and i not in elegidas) for s in ("home", "away")}
+    estado = {"mi_lado": "home" if carrera["user_club_id"] == h else "away",
+              "nombres": {"home": nombres[h], "away": nombres[a]},
+              "marcador": goles_fuera, "jugadas": jugadas, "actual": 0, "fase": "regate",
+              "super": {"home": SUPERTECNICAS, "away": SUPERTECNICAS},
+              "jugadores": jugadores, "ultimo": None, "log": [],
+              "copa": fixture["competition"] != "liga", "lanzadores": lanzadores, "porteros": porteros,
+              "penaltis": None, "mentalidad": "equilibrada", "descanso_hecho": False,
+              # para los cambios del descanso: tu once (id -> hueco) y si juegas en casa
+              "mis_huecos": {str(j["id"]): hu for j, hu in onces["home" if carrera["user_club_id"] == h else "away"]}}
+    with conn:
+        conn.execute("INSERT OR REPLACE INTO career_live (career_id, fixture_id, res_json, state_json)"
+                     " VALUES (?, ?, ?, ?)", (carrera["id"], fixture["id"], json.dumps(res, ensure_ascii=False),
+                                              json.dumps(estado, ensure_ascii=False)))
+    return estado
+
+
+def cargar(conn, career_id):
+    """(fixture_id, estado) del partido en directo de la carrera, o (None, None)."""
+    r = conn.execute("SELECT fixture_id, state_json FROM career_live WHERE career_id = ?", (career_id,)).fetchone()
+    return (r["fixture_id"], json.loads(r["state_json"])) if r else (None, None)
+
+
+def _guardar(conn, career_id, estado):
+    with conn:
+        conn.execute("UPDATE career_live SET state_json = ? WHERE career_id = ?",
+                     (json.dumps(estado, ensure_ascii=False), career_id))
+
+
+def _hay_penaltis(estado):
+    return bool(estado.get("copa")) and estado["marcador"]["home"] == estado["marcador"]["away"]
+
+
+def terminado(estado):
+    if estado["actual"] < len(estado["jugadas"]):
+        return False
+    return not _hay_penaltis(estado) or bool(estado["penaltis"] and estado["penaltis"]["ganador"])
+
+
+def _abrir_penaltis(estado):
+    if estado["actual"] >= len(estado["jugadas"]) and _hay_penaltis(estado) and not estado.get("penaltis"):
+        estado["penaltis"] = {"tiros": [], "ganador": None}
+
+
+def potencia_tecnica(nombre, stat, usos=0):
+    """Fuerza de una supertécnica: la stat del jugador, un extra fijo de cada técnica (-10..+10) y
+    lo que ha subido de nivel con el uso."""
+    return stat + zlib.crc32(nombre.encode()) % 21 - 10 + nivel_tecnica(usos)[1]
+
+
+def en_descanso(estado):
+    """True si toca el descanso: la siguiente jugada es de la 2ª parte y aún no lo has hecho."""
+    return (estado["actual"] < len(estado["jugadas"]) and not estado.get("descanso_hecho", True)
+            and estado["jugadas"][estado["actual"]]["minuto"] > 45)
+
+
+def descanso(conn, carrera, mentalidad, cambios):
+    """Cierra el descanso: mentalidad para la 2ª parte y hasta CAMBIOS cambios [(sale_id, entra_id)].
+    El que entra ocupa el hueco del que sale en las jugadas que quedan (y en los penaltis)."""
+    from career import VENTAJA_LOCAL, al_motor, plantilla
+    _, estado = cargar(conn, carrera["id"])
+    if not estado or not en_descanso(estado) or mentalidad not in MENTALIDAD:
+        return estado
+    estado["mentalidad"] = mentalidad
+    mios = {j["id"]: j for j in plantilla(conn, carrera["id"], carrera["user_club_id"])}
+    casa = VENTAJA_LOCAL if estado["mi_lado"] == "home" else 0
+    hechos = []
+    for sale, entra in cambios[:CAMBIOS]:
+        hueco = estado["mis_huecos"].get(str(sale))
+        if hueco is None or str(entra) in estado["mis_huecos"] or entra not in mios:
+            continue
+        nuevo = _jugador(al_motor([(mios[entra], hueco)], carrera["seed"], casa)[0])
+        estado["jugadores"][str(entra)] = nuevo
+        estado["mis_huecos"][str(entra)] = estado["mis_huecos"].pop(str(sale))
+        for j in estado["jugadas"][estado["actual"]:]:
+            for k in ("tirador", "defensa", "portero"):
+                if j[k] == sale:
+                    j[k] = entra
+        lado = estado["mi_lado"]
+        estado["lanzadores"][lado] = [entra if i == sale else i for i in estado["lanzadores"][lado]]
+        if estado["porteros"][lado] == sale:
+            estado["porteros"][lado] = entra
+        hechos.append(f"🔁 Entra {nuevo['nombre']} por {estado['jugadores'].get(str(sale), {}).get('nombre', '?')}")
+    estado["descanso_hecho"] = True
+    estado["log"] += hechos + [f"⏸ Descanso: mentalidad {MENTALIDAD_NOMBRE[mentalidad].lower()}"]
+    _guardar(conn, carrera["id"], estado)
+    return estado
+
+
+def duelo_actual(estado):
+    """Lo que hace falta para pintar el duelo en curso, desde tu punto de vista. None si terminó
+    (o si toca el descanso)."""
+    if estado["actual"] >= len(estado["jugadas"]) or en_descanso(estado):
+        return None
+    j = estado["jugadas"][estado["actual"]]
+    fase = estado["fase"]
+    atacante = estado["jugadores"][str(j["tirador"])]
+    defensor = estado["jugadores"][str(j["defensa"] if fase == "regate" else j["portero"])]
+    ataco = j["ataca"] == estado["mi_lado"]
+    yo, rival = (atacante, defensor) if ataco else (defensor, atacante)
+    mis_op, sus_op = OPCIONES[fase] if ataco else OPCIONES[fase][::-1]
+    return {"jugada": j, "fase": fase, "ataco": ataco, "atacante": atacante, "defensor": defensor,
+            "yo": yo, "rival": rival,
+            "opciones": [(k, n, yo["stats"][s]) for k, (n, s) in mis_op.items()],
+            "opciones_rival": [(n, rival["stats"][s]) for n, s in sus_op.values()],
+            "tecnica": _mejor_tecnica(yo, fase, ataco), "super_quedan": estado["super"][estado["mi_lado"]],
+            "ventaja": ventaja_elemento(yo.get("elemento"), rival.get("elemento"))}
+
+
+def _mejor_tecnica(jugador, fase, ataca):
+    """(nombre, potencia, nivel) de la supertécnica más fuerte que tiene para este duelo, o None."""
+    nombres = jugador["tecnicas"].get(CATEGORIA[(fase, ataca)]) or []
+    stat = max(jugador["stats"][s] for _, s in OPCIONES[fase][0 if ataca else 1].values())
+    usos = jugador.get("usos", {})
+    return max(((n, potencia_tecnica(n, stat, usos.get(n, 0)), nivel_tecnica(usos.get(n, 0))[0]) for n in nombres),
+               key=lambda t: t[1], default=None)
+
+
+def _eleccion_rival(rng, estado, jugador, fase, ataca):
+    """La IA: supertécnica a veces (si le quedan); si no, la opción de su mejor stat el 65 %."""
+    lado = estado["jugadas"][estado["actual"]]["ataca"]
+    if not ataca:
+        lado = "away" if lado == "home" else "home"
+    tec = _mejor_tecnica(jugador, fase, ataca)
+    if tec and estado["super"][lado] > 0 and rng.random() < PROB_SUPER_RIVAL[fase]:
+        estado["super"][lado] -= 1
+        return "super", tec
+    # tus costumbres: si repites una opción, la IA acaba leyéndola
+    habitos = estado.setdefault("habitos", {}).get(f"{fase}-{'defensa' if ataca else 'ataque'}", {})
+    total = sum(habitos.values())
+    if total >= MIN_HABITO:
+        tuya, veces = max(habitos.items(), key=lambda kv: kv[1])
+        if rng.random() < min(0.6, veces / total * LEER_HABITO):
+            if ataca:  # atacas a una defensa que suele hacer `tuya`: la opción que esa no lee
+                return next(a for a in OPCIONES[fase][0] if (a, tuya) not in LEE), None
+            return next(d for d in OPCIONES[fase][1] if (tuya, d) in LEE), None
+    ops = sorted(OPCIONES[fase][0 if ataca else 1].items(), key=lambda kv: -jugador["stats"][kv[1][1]])
+    return (ops[0] if rng.random() < 0.65 else ops[1])[0], None
+
+
+def elegir(conn, career_id, eleccion, rng=None):
+    """Resuelve el duelo en curso con tu elección ('super' o una clave de OPCIONES). Devuelve el estado."""
+    rng = rng or random.Random()
+    _, estado = cargar(conn, career_id)
+    d = duelo_actual(estado) if estado else None
+    if d is None:
+        return estado
+    fase, j, mi_lado = d["fase"], d["jugada"], estado["mi_lado"]
+    mias = OPCIONES[fase][0 if d["ataco"] else 1]
+    if eleccion == "super":
+        if not d["tecnica"] or estado["super"][mi_lado] <= 0:
+            return estado
+        estado["super"][mi_lado] -= 1
+        mi = ("super", d["tecnica"])
+    elif eleccion in mias:
+        mi = (eleccion, None)
+    else:
+        return estado
+    suya = _eleccion_rival(rng, estado, d["rival"], fase, not d["ataco"])
+    at, de = (mi, suya) if d["ataco"] else (suya, mi)
+    atq, dfs = d["atacante"], d["defensor"]
+    leida = (at[0], de[0]) in LEE
+    elem = ventaja_elemento(atq.get("elemento"), dfs.get("elemento"))  # +1: el atacante tiene ventaja
+    if eleccion != "super":
+        clave = f"{fase}-{'ataque' if d['ataco'] else 'defensa'}"
+        habitos = estado.setdefault("habitos", {}).setdefault(clave, {})
+        habitos[eleccion] = habitos.get(eleccion, 0) + 1
+    # supertécnica contra nada: gana; contra otra: la más fuerte (empate, la defensa)
+    if at[0] == "super" and de[0] == "super":
+        gana_ataque = at[1][1] + elem * ELEMENTO * 100 > de[1][1]
+    elif "super" in (at[0], de[0]):
+        gana_ataque = at[0] == "super"
+    else:
+        sa = atq["stats"][OPCIONES[fase][0][at[0]][1]]
+        sd = dfs["stats"][OPCIONES[fase][1][de[0]][1]]
+        p = BASE[fase] + (sa - sd) / 100 + (-LEER if leida else LEER) + elem * ELEMENTO
+        p += MENTALIDAD[estado.get("mentalidad", "equilibrada")][0 if d["ataco"] else 1]
+        gana_ataque = rng.random() < max(0.1, min(0.9, p))
+
+    def texto(quien, el, lado):
+        return (f"✨ {quien['nombre']} usa {el[1][0]}" if el[0] == "super"
+                else f"{quien['nombre']} ({OPCIONES[fase][lado][el[0]][0].lower()})")
+    if fase == "regate":
+        fin = None if gana_ataque else "robo"
+        frase = (f"{texto(atq, at, 0)} se va de {dfs['nombre']}" if gana_ataque
+                 else f"{texto(dfs, de, 1)} le roba el balón a {atq['nombre']}")
+    else:
+        fin = "gol" if gana_ataque else "parada"
+        frase = (f"{texto(atq, at, 0)}… ¡GOL!" if gana_ataque else f"{texto(dfs, de, 1)} para el tiro de {atq['nombre']}")
+    if elem:
+        frase += f" ({EMOJI_ELEMENTO.get((atq if elem > 0 else dfs)['elemento'], '')} ventaja de elemento)"
+    estado["ultimo"] = {"frase": f"{j['minuto']}' {frase}", "bueno": gana_ataque == d["ataco"],
+                        "tecnicas": [q[1][0] for q in (at, de) if q[0] == "super"],
+                        "leida": leida and "super" not in (at[0], de[0])}
+    estado["log"].append(estado["ultimo"]["frase"])
+    if fin is None:
+        estado["fase"] = "tiro"
+    else:
+        j["resultado"] = fin
+        if fin == "gol":
+            estado["marcador"][j["ataca"]] += 1
+            j["tecnica_gol"] = at[1][0] if at[0] == "super" else None
+        elif de[0] == "super":
+            j["tecnica_def"] = de[1][0]
+        estado["actual"] += 1
+        estado["fase"] = "regate"
+        _abrir_penaltis(estado)
+    _guardar(conn, career_id, estado)
+    return estado
+
+
+def penalti_actual(estado):
+    """El penalti que toca en la tanda, desde tu punto de vista. None si no hay tanda en curso."""
+    p = estado.get("penaltis")
+    if not p or p["ganador"]:
+        return None
+    k = len(p["tiros"])
+    lado = "home" if k % 2 == 0 else "away"
+    otro = "away" if lado == "home" else "home"
+    lanz = estado["lanzadores"][lado]
+    goles = {s: sum(t["gol"] for t in p["tiros"] if t["lado"] == s) for s in ("home", "away")}
+    return {"lado": lado, "chuto": lado == estado["mi_lado"], "numero": k // 2 + 1,
+            "tirador": estado["jugadores"][str(lanz[(k // 2) % len(lanz)])],
+            "portero": estado["jugadores"][str(estado["porteros"][otro])], "goles": goles}
+
+
+def _ganador_tanda(tiros):
+    """'home'/'away' si la tanda ya está decidida, si no None. 5 cada uno y luego muerte súbita."""
+    n = {s: sum(1 for t in tiros if t["lado"] == s) for s in ("home", "away")}
+    g = {s: sum(t["gol"] for t in tiros if t["lado"] == s) for s in ("home", "away")}
+    if max(n.values()) <= TANDA:
+        for a, b in (("home", "away"), ("away", "home")):
+            if g[a] > g[b] + (TANDA - n[b]):  # el otro ya no le alcanza
+                return a
+        return None
+    if n["home"] == n["away"] and g["home"] != g["away"]:
+        return max(g, key=g.get)
+    return None
+
+
+def penalti(conn, career_id, direccion, rng=None):
+    """Tira (o para) el penalti en curso hacia `direccion`. El rival elige al azar."""
+    rng = rng or random.Random()
+    _, estado = cargar(conn, career_id)
+    d = penalti_actual(estado) if estado else None
+    if d is None or direccion not in DIRECCIONES:
+        return estado
+    otra = rng.choice(list(DIRECCIONES))
+    tiro, estirada = (direccion, otra) if d["chuto"] else (otra, direccion)
+    tir, por = d["tirador"], d["portero"]
+    if tiro == estirada:
+        p_parada = PEN_PARADA + (por["stats"]["agilidad"] - tir["stats"]["potencia"]) / 150
+        gol = rng.random() >= max(0.3, min(0.85, p_parada))
+        como = "¡GOL! El portero lo adivinó, pero no llega" if gol else f"¡PARADO por {por['nombre']}!"
+    else:
+        gol = rng.random() < PEN_GOL
+        como = "¡GOL!" if gol else "¡Fuera!"
+    p = estado["penaltis"]
+    p["tiros"].append({"lado": d["lado"], "gol": gol})
+    frase = (f"Penalti {d['numero']} ({estado['nombres'][d['lado']]}): {tir['nombre']} tira a la {tiro}, "
+             f"{por['nombre']} se tira a la {estirada}. {como}")
+    frase = frase.replace("tira a la centro", "tira al centro").replace("se tira a la centro", "se queda en el centro")
+    estado["ultimo"] = {"frase": frase, "bueno": gol == d["chuto"], "tecnicas": [], "leida": False}
+    estado["log"].append(frase)
+    p["ganador"] = _ganador_tanda(p["tiros"])
+    if p["ganador"]:
+        g = {s: sum(t["gol"] for t in p["tiros"] if t["lado"] == s) for s in ("home", "away")}
+        perdedor = "away" if p["ganador"] == "home" else "home"
+        estado["log"].append(f"🥅 {estado['nombres'][p['ganador']]} gana la tanda de penaltis "
+                             f"({g[p['ganador']]}-{g[perdedor]})")
+    _guardar(conn, career_id, estado)
+    return estado
+
+
+def simular_resto(conn, career_id):
+    """Las jugadas que quedan acaban como las simuló el motor."""
+    _, estado = cargar(conn, career_id)
+    if not estado:
+        return
+    for j in estado["jugadas"][estado["actual"]:]:
+        j["resultado"] = "gol" if j["gol_motor"] else "parada"
+        if j["gol_motor"]:
+            estado["marcador"][j["ataca"]] += 1
+    estado["actual"] = len(estado["jugadas"])
+    _abrir_penaltis(estado)
+    _guardar(conn, career_id, estado)
+
+
+def _sumar(puntos, jugador_id, clave, n):
+    puntos.setdefault(jugador_id, {})[clave] = max(0, puntos[jugador_id].get(clave, 0) + n)
+
+
+def resultado(conn, career_id, fixture_id):
+    """Resultado (formato de simulate_fixture) de tu partido con duelos si está terminado; lo borra.
+    None si no lo jugaste con duelos. Se llama dentro de la transacción de jugar_jornada."""
+    r = conn.execute("SELECT res_json, state_json FROM career_live WHERE career_id = ? AND fixture_id = ?",
+                     (career_id, fixture_id)).fetchone()
+    if r is None:
+        return None
+    estado = json.loads(r["state_json"])
+    if not terminado(estado):
+        return None
+    conn.execute("DELETE FROM career_live WHERE career_id = ?", (career_id,))
+    res = json.loads(r["res_json"])
+    for lado in ("home_players", "away_players"):  # JSON pasa las claves a texto
+        res[lado] = {int(k): v for k, v in res[lado].items()}
+    eventos = res["events"]
+    for j in estado["jugadas"]:
+        e = eventos[j["evento"]]
+        ataca, defiende = j["ataca"], "away" if j["ataca"] == "home" else "home"
+        pts_at, pts_de = res[f"{ataca}_players"], res[f"{defiende}_players"]
+        if j["gol_motor"]:  # se deshace el gol del motor; si lo hay, lo pone la jugada
+            _sumar(pts_at, j["tirador"], "goals", -1)
+            if e.get("assist_id"):
+                _sumar(pts_at, e["assist_id"], "assists", -1)
+        jug = estado["jugadores"]
+        tir, quien = jug[str(j["tirador"])], jug[str(j["defensa"] if j["resultado"] == "robo" else j["portero"])]
+        base = {"minute": j["minuto"]}
+        if j["resultado"] == "gol":
+            _sumar(pts_at, j["tirador"], "goals", 1)
+            nuevo = dict(base, type="goal", side=ataca, player=tir["nombre"], player_id=tir["id"],
+                         sprite_url=tir["sprite_url"], assist=None, assist_id=None)
+            if j.get("tecnica_gol"):
+                nuevo.update(super_technique=True, technique_name=j["tecnica_gol"])
+        else:
+            nuevo = dict(base, type="steal" if j["resultado"] == "robo" else "save", side=defiende,
+                         player=quien["nombre"], player_id=quien["id"], sprite_url=quien["sprite_url"],
+                         from_player=tir["nombre"], from_id=tir["id"], shooter=tir["nombre"], shooter_id=tir["id"])
+            if j.get("tecnica_def"):
+                nuevo.update(super_technique=True, technique_name=j["tecnica_def"])
+        eventos[j["evento"]] = nuevo
+    res["home_goals"], res["away_goals"] = estado["marcador"]["home"], estado["marcador"]["away"]
+    res["events"] = [e for e in eventos if e["type"] != "clean_sheet"]
+    for lado, rival in (("home", "away_goals"), ("away", "home_goals")):
+        if res[rival] == 0:
+            res["events"].append({"minute": 90, "type": "clean_sheet", "side": lado, "player": None})
+    res["timeline"] = list(estado["log"])
+    res["ganador_penaltis"] = (estado.get("penaltis") or {}).get("ganador")
+    return res

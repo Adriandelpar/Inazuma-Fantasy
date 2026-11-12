@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Elige club · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    {% if ofertas and not career.user_club_id %}
+    <h1>Estás sin club</h1>
+    <p class="muted">{{ career.name }} · Te han despedido. Estos clubes te ofrecen el banquillo; pincha en uno para ver su plantilla.
+      Tu reputación es {{ career.reputation }}: si la subes, te llamarán clubes mejores.</p>
+    {% elif ofertas %}
+    <h1>Te quieren de entrenador</h1>
+    <p class="muted">{{ career.name }} · Si te vas, empiezas de cero con la directiva del nuevo club.</p>
+    {% else %}
+    <h1>Elige tu club</h1>
+    <p class="muted">{{ career.name }} · Pincha en un club para ver su plantilla antes de decidir. La directiva te pondrá un objetivo según lo fuerte que sea.</p>
+    {% endif %}
+  </div>
+  <a href="{{ url_for('careers') }}" class="btn btn-ghost">← Mis carreras</a>
+</div>
+{% set elegir = True %}
+{% include "career/_clubs.html" %}
+{% endblock %}

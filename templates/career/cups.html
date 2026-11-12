@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Copas · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Copas</h1>
+    <p class="muted">{{ career.name }} · Temporada {{ temporada }}-{{ '%02d' % ((temporada + 1) % 100) }} ·
+      Eliminatorias a partido único; si hay empate, penaltis. Se juegan en las jornadas de liga indicadas.</p>
+  </div>
+</div>
+{% set seccion = 'copas' %}{% include "career/_nav.html" %}
+
+{% if temporadas | length > 1 %}
+<nav class="career-league-pick" aria-label="Temporada">
+  {% for t in temporadas %}
+  <a href="{{ url_for('career_cups_page', career_id=career.id, t=t) }}"
+     class="btn btn-sm {{ 'btn-primary' if t == temporada else 'btn-ghost' }}">{{ t }}-{{ '%02d' % ((t + 1) % 100) }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+{% if not copas %}
+<div class="card"><p class="muted">Esta carrera empezó antes de que existieran las copas: llegan la temporada que viene.</p></div>
+{% endif %}
+{% for nombre, rondas in copas.items() %}
+<section class="card career-league">
+  <h2 class="section-title-sm">{{ nombre }}{% if campeones.get(nombre) %} · 🏆 {{ campeones[nombre] }}{% endif %}</h2>
+  {% for (jornada, ronda), partidos in rondas | reverse %}
+  <details {{ 'open' if loop.first }}>
+    <summary><strong>{{ ronda }}</strong> <span class="muted">· jornada {{ jornada }} · {{ partidos | length }} partido{{ 's' if partidos | length > 1 }}</span></summary>
+    <table class="simple-table career-fixtures">
+      <tbody>
+        {% for f in partidos %}
+        <tr class="{{ 'career-row-mine' if career.user_club_id in (f.home_club_id, f.away_club_id) else '' }}">
+          <td class="{{ 'career-mine-team' if f.winner_club_id == f.home_club_id else '' }}">{{ f.home_name }}</td>
+          <td>{% if f.home_goals is not none %}<a href="{{ url_for('career_match', career_id=career.id, fixture_id=f.id) }}">{{ f.home_goals }}-{{ f.away_goals }}</a>{% if f.home_goals == f.away_goals %} <span class="muted">(pen.)</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td class="{{ 'career-mine-team' if f.winner_club_id == f.away_club_id else '' }}">{{ f.away_name }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

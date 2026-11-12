@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}En directo · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Partido en directo</h1>
+    <p class="muted">{{ career.name }} · Tú decides las jugadas clave. Supertécnicas: te quedan
+      <strong>{{ e.super[e.mi_lado] }}</strong>, al rival {{ e.super['away' if e.mi_lado == 'home' else 'home'] }}.</p>
+  </div>
+</div>
+{% set seccion = '' %}{% include "career/_nav.html" %}
+
+<section class="card career-live">
+  <div class="career-scoreline">
+    <span class="{{ 'career-mine-team' if e.mi_lado == 'home' else '' }}">{{ e.nombres.home }}</span>
+    <strong>{{ e.marcador.home }} — {{ e.marcador.away }}</strong>
+    <span class="{{ 'career-mine-team' if e.mi_lado == 'away' else '' }}">{{ e.nombres.away }}</span>
+  </div>
+
+  {% if e.ultimo %}
+  <div class="duel-result {{ 'duel-good' if e.ultimo.bueno else 'duel-bad' }}">
+    {% for t in e.ultimo.tecnicas %}{% if rotulos.get(t) %}<img src="{{ rotulos[t] }}" alt="{{ t }}" class="duel-rotulo">{% endif %}{% endfor %}
+    <p>{{ e.ultimo.frase }}{% if e.ultimo.leida %} <span class="muted">(la defensa le leyó la jugada)</span>{% endif %}</p>
+  </div>
+  {% endif %}
+
+  {% if descanso %}
+  <h2 class="section-title-sm">⏸ Descanso</h2>
+  <form method="post" class="career-halftime">
+    <input type="hidden" name="descanso" value="1">
+    <p><strong>Mentalidad para la 2ª parte</strong></p>
+    <div class="duel-options">
+      {% for k, nombre in mentalidades.items() %}
+      <label class="btn btn-ghost"><input type="radio" name="mentalidad" value="{{ k }}" {{ 'checked' if k == 'equilibrada' }}> {{ nombre }}</label>
+      {% endfor %}
+    </div>
+    <p class="muted">Ofensiva: tus ataques +10 %, pero los suyos +5 %. Defensiva: los suyos −10 %, los tuyos −5 %.</p>
+    <p><strong>Cambios</strong> <span class="muted">(hasta {{ n_cambios }}; el que entra juega en el puesto del que sale)</span></p>
+    {% for i in range(n_cambios) %}
+    <div class="career-sub">
+      <select name="sale_{{ i }}" aria-label="Sale">
+        <option value="">— sale —</option>
+        {% for pid in e.mis_huecos %}<option value="{{ pid }}">{{ e.jugadores[pid].nombre }}</option>{% endfor %}
+      </select>
+      <span>⇄</span>
+      <select name="entra_{{ i }}" aria-label="Entra">
+        <option value="">— entra —</option>
+        {% for j in banquillo %}<option value="{{ j.id }}">{{ j.personaje }} ({{ j.rol or j.posicion }} {{ j.media }}{% if j.penal %}, cansado{% endif %})</option>{% endfor %}
+      </select>
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit" style="margin-top:12px;">▶ Empezar la 2ª parte</button>
+  </form>
+  {% elif d %}
+  <p class="muted">Jugada {{ e.actual + 1 }} de {{ total }} · minuto {{ d.jugada.minuto }}'</p>
+  <h2 class="section-title-sm">
+    {% if d.fase == 'regate' %}{{ '¡Atacas! ¿Cómo regateas?' if d.ataco else '¡Te atacan! ¿Cómo robas?' }}
+    {% else %}{{ '¡Tienes el tiro! ¿Cómo disparas?' if d.ataco else '¡Tiro a puerta! ¿Cómo paras?' }}{% endif %}
+  </h2>
+  <div class="duel-vs">
+    {% for j, rotulo in [(d.yo, 'Tú'), (d.rival, 'Rival')] %}
+    <div class="duel-player {{ 'duel-me' if loop.first else '' }}">
+      {% if j.sprite_url %}<img src="{{ j.sprite_url }}" alt="" class="player-sprite">{% endif %}
+      <strong>{{ j.nombre }} <span title="{{ nombre_elemento.get(j.elemento, '') }}">{{ emoji_elemento.get(j.elemento, '') }}</span></strong>
+      <span class="muted">{{ rotulo }}{% if not loop.first %} · {% for n, v in d.opciones_rival %}{{ n }} {{ v }}{{ ' / ' if not loop.last }}{% endfor %}{% endif %}</span>
+    </div>
+    {% if loop.first %}<span class="duel-vs-label">VS</span>{% endif %}
+    {% endfor %}
+  </div>
+  {% if d.ventaja %}<p class="{{ 'career-up' if d.ventaja > 0 else 'career-down' }}">
+    {{ 'Tu elemento gana al suyo: +10 %' if d.ventaja > 0 else 'Su elemento gana al tuyo: −10 %' }}</p>{% endif %}
+  <form method="post" class="duel-options">
+    {% for k, nombre, valor in d.opciones %}
+    <button class="btn btn-primary" name="eleccion" value="{{ k }}" type="submit">{{ nombre }} <span class="duel-stat">{{ valor }}</span></button>
+    {% endfor %}
+    {% if d.tecnica %}
+    <button class="btn btn-secondary duel-super" name="eleccion" value="super" type="submit"
+            {{ 'disabled' if not d.super_quedan }}>✨ {{ d.tecnica[0] }}{% if d.tecnica[2] > 1 %} Nv.{{ d.tecnica[2] }}{% endif %} <span class="duel-stat">{{ d.tecnica[1] }}</span></button>
+    {% endif %}
+  </form>
+  <p class="muted">Cada opción usa una stat de tu jugador. La defensa puede "leer" una opción de ataque
+    (anticipar lee la velocidad, la entrada lee la habilidad; la estirada lee el tiro colocado, blocar el potente):
+    si acierta, ataca con desventaja. Si repites siempre lo mismo, el rival te acaba leyendo. Elementos: fuego gana a bosque,
+    bosque a viento, viento a montaña y montaña a fuego. Las supertécnicas suben de nivel cuanto más salen. La supertécnica gana seguro, salvo que el rival use una más fuerte.</p>
+  <form method="post" action="{{ url_for('career_play', career_id=career.id) }}">
+    <input type="hidden" name="rapido" value="1">
+    <button class="btn btn-ghost btn-sm" type="submit" data-loading-text="Simulando…">Simular el resto</button>
+  </form>
+  {% elif pen %}
+  <p class="muted">Empate: tanda de penaltis · {{ e.nombres.home }} {{ pen.goles.home }} - {{ pen.goles.away }} {{ e.nombres.away }}
+    {% if pen.numero > 5 %}· muerte súbita{% endif %}</p>
+  <h2 class="section-title-sm">{{ '¡Tiras tú! ¿A dónde?' if pen.chuto else '¡Para tu portero! ¿A dónde se tira?' }}
+    <span class="muted">(penalti {{ pen.numero }})</span></h2>
+  <div class="duel-vs">
+    {% for j, rotulo in [(pen.tirador, 'Tira'), (pen.portero, 'Portero')] %}
+    <div class="duel-player {{ 'duel-me' if (loop.first and pen.chuto) or (not loop.first and not pen.chuto) else '' }}">
+      {% if j.sprite_url %}<img src="{{ j.sprite_url }}" alt="" class="player-sprite">{% endif %}
+      <strong>{{ j.nombre }}</strong>
+      <span class="muted">{{ rotulo }} · {{ 'Potencia ' ~ j.stats.potencia if loop.first else 'Agilidad ' ~ j.stats.agilidad }}</span>
+    </div>
+    {% if loop.first %}<span class="duel-vs-label">VS</span>{% endif %}
+    {% endfor %}
+  </div>
+  <form method="post" class="duel-options">
+    {% for k, n in [('izquierda', '⬅ Izquierda'), ('centro', '⬆ Centro'), ('derecha', 'Derecha ➡')] %}
+    <button class="btn btn-primary" name="penalti" value="{{ k }}" type="submit">{{ n }}</button>
+    {% endfor %}
+  </form>
+  <p class="muted">Si el portero se tira al otro lado, casi siempre es gol. Si acierta el lado, lo para
+    a menudo (más cuanto más ágil es frente a la potencia del que tira).</p>
+  {% else %}
+  <h2 class="section-title-sm">¡Final del partido!</h2>
+  <form method="post" action="{{ url_for('career_play', career_id=career.id) }}">
+    <button class="btn btn-primary" type="submit" data-loading-text="Cerrando la jornada…">Ver el partido y la jornada</button>
+  </form>
+  {% endif %}
+
+  {% if e.log %}
+  <h2 class="section-title-sm">Jugadas</h2>
+  <ul class="career-timeline">{% for l in e.log | reverse %}<li>{{ l }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endblock %}

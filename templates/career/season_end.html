@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Fin de temporada · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Temporada {{ r.temporada }}-{{ (r.temporada + 1) % 100 }} terminada</h1>
+    <p class="muted">{{ career.name }} · {{ club.name }} acabó <strong>{{ puesto }}º</strong> en {{ club.country }} {{ club.division }}ª
+      {% if division_nueva < club.division %}· <strong class="career-up">¡asciende a {{ division_nueva }}ª!</strong>
+      {% elif division_nueva > club.division %}· <strong class="career-down">desciende a {{ division_nueva }}ª</strong>{% endif %}</p>
+  </div>
+</div>
+{% set seccion = '' %}{% include "career/_nav.html" %}
+
+{% if directiva %}
+<section class="card career-board">
+  <h2 class="section-title-sm">La directiva</h2>
+  <p>Te pedían: <strong>{{ directiva.objetivo }}</strong> ({{ directiva.meta }}º o mejor) · acabaste {{ directiva.puesto }}º ·
+    {% if directiva.veredicto == 'cumplido' %}<strong class="career-up">objetivo cumplido</strong>
+    {% elif directiva.veredicto == 'casi' %}<strong class="career-down">te has quedado cerca</strong>
+    {% else %}<strong class="career-down">objetivo fallado</strong>{% endif %}</p>
+  <p class="muted">Confianza {{ directiva.confianza }} · Reputación {{ directiva.reputacion }}</p>
+  {% if directiva.despedido %}
+  <p class="career-down"><strong>Estás despedido.</strong> Te llaman otros clubes: elige uno para la nueva temporada.</p>
+  <a href="{{ url_for('career_choose', career_id=career.id) }}" class="btn btn-primary">Ver ofertas</a>
+  {% elif directiva.ofertas %}
+  <p class="career-up">Has destacado: te quieren
+    {% for c in directiva.ofertas %}<strong>{{ nombres_club[c] }}</strong>{{ ', ' if not loop.last }}{% endfor %}.
+    Puedes aceptar desde el Resumen o quedarte.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<div class="two-col">
+  <section class="card">
+    <h2 class="section-title-sm">Campeones</h2>
+    <table class="simple-table"><tbody>
+      {% for liga, campeon in r.campeones.items() %}<tr><td class="muted">{{ liga }}</td><td><strong>{{ campeon }}</strong></td></tr>{% endfor %}
+    </tbody></table>
+    {% if copas %}
+    <h2 class="section-title-sm">Copas</h2>
+    <table class="simple-table"><tbody>
+      {% for copa, campeon in copas.items() %}<tr><td class="muted">{{ copa }}</td><td><strong>{{ campeon }}</strong></td></tr>{% endfor %}
+    </tbody></table>
+    {% endif %}
+    <h2 class="section-title-sm">Suben a 1ª</h2>
+    <p>{{ r.suben | join(', ') }}</p>
+    <h2 class="section-title-sm">Bajan a 2ª</h2>
+    <p>{{ r.bajan | join(', ') }}</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title-sm">Evolución de tu plantilla</h2>
+    {% if r.mejoras %}
+    <table class="simple-table"><tbody>
+      {% for nombre, antes, despues in r.mejoras %}
+      <tr><td>{{ nombre }}</td><td class="muted">{{ antes }}</td>
+        <td><strong class="{{ 'career-up' if despues > antes else 'career-down' }}">{{ despues }}</strong>
+          ({{ '%+d' % (despues - antes) }})</td></tr>
+      {% endfor %}
+    </tbody></table>
+    {% else %}<p class="muted">Nadie ha cambiado de media.</p>{% endif %}
+  </section>
+</div>
+
+<section class="card" style="margin-top:16px;">
+  <h2 class="section-title-sm">Premios</h2>
+  {% if galardones.mejor %}<p>🏆 <strong>Mejor jugador del año:</strong> {{ galardones.mejor.personaje }}
+    ({{ galardones.mejor.club }}) · nota {{ galardones.mejor.nota }} en {{ galardones.mejor.partidos }} partidos</p>{% endif %}
+  <table class="simple-table"><tbody>
+    {% for liga, j in galardones.pichichis.items() %}
+    <tr><td class="muted">Máximo goleador · {{ liga }}</td><td><strong>{{ j.personaje }}</strong> ({{ j.club }})</td><td>{{ j.goles }} goles</td></tr>
+    {% endfor %}
+  </tbody></table>
+</section>
+
+<div class="two-col" style="margin-top:16px;">
+  <section class="card">
+    <h2 class="section-title-sm">Tus cuentas</h2>
+    <table class="simple-table"><tbody>
+      {% for concepto, m in (cierre.desglose or {}).items() %}
+      <tr><td>{{ concepto }}</td><td class="career-up">+{{ m | meuros }}</td></tr>
+      {% endfor %}
+      <tr><td>Salarios</td><td class="career-down">−{{ cierre.salarios | meuros }}</td></tr>
+      <tr><td><strong>Balance</strong></td><td><strong>{{ '%+.1f' % (cierre.ingresos - cierre.salarios) }} M€</strong></td></tr>
+    </tbody></table>
+    <p class="muted">Premios con cifras reales: lo que paga cada liga por el puesto, las copas nacionales y la Copa de Europa (como la Champions).</p>
+    {% if cierre.se_van %}<p><strong>Se van libres</strong> (no renovaste): {{ cierre.se_van | join(', ') }}</p>{% endif %}
+    {% if r.retirados %}<p><strong>Se retiran:</strong>
+      {% for n, edad in r.retirados %}{{ n }} ({{ edad }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    {% if cierre.canteranos %}<p>🌱 <strong>Suben de la cantera:</strong> {{ cierre.canteranos | join(', ') }}</p>{% endif %}
+    {% if cierre.llegan %}<p><strong>Para completar la plantilla llegan</strong> (agentes libres): {{ cierre.llegan | join(', ') }}</p>{% endif %}
+  </section>
+  <section class="card">
+    <h2 class="section-title-sm">En el resto del mundo</h2>
+    <p>{{ r.n_retirados }} jugadores se retiran{% if r.juveniles %} y {{ r.juveniles }} vuelven como juveniles{% endif %}.</p>
+    <p>{{ cierre.traspasos_bots }} traspasos entre clubes este verano (los ves en Ofertas → Traspasos cerrados).</p>
+  </section>
+</div>
+
+<a href="{{ url_for('career_home', career_id=career.id) }}" class="btn btn-primary" style="margin-top:16px;">
+  Ir a la temporada {{ r.temporada + 1 }}-{{ (r.temporada + 2) % 100 }}</a>
+{% endblock %}

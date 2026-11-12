@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Historia · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Historia del míster</h1>
+    <p class="muted">{{ career.name }} · {{ temporadas | length }} temporada{{ 's' if temporadas | length != 1 }} terminada{{ 's' if temporadas | length != 1 }}
+      · {{ titulos }} título{{ 's' if titulos != 1 }}{% if career.reputation is not none %} · reputación {{ career.reputation }}{% endif %}</p>
+  </div>
+</div>
+{% set seccion = 'historia' %}{% include "career/_nav.html" %}
+
+<h2 class="section-title-sm">Temporadas</h2>
+<div class="card career-table-wrap">
+  {% if temporadas %}
+  <table class="simple-table">
+    <thead><tr><th>Temporada</th><th>Club</th><th>Liga</th><th>Puesto</th><th>Objetivo</th><th>Títulos</th></tr></thead>
+    <tbody>
+      {% for t in temporadas %}
+      <tr><td>{{ t.season }}-{{ '%02d' % ((t.season + 1) % 100) }}</td><td>{{ t.club_name }}</td><td class="muted">{{ t.league }}</td>
+        <td><strong>{{ t.puesto }}º</strong></td>
+        <td>{% if t.objetivo %}{{ t.objetivo }} · <span class="{{ 'career-up' if t.veredicto == 'cumplido' else 'career-down' }}">{{ {'cumplido': 'cumplido', 'casi': 'casi', 'fallado': 'fallado'}.get(t.veredicto, '') }}</span>{% endif %}</td>
+        <td>{% for x in t.titulos %}🏆 {{ x }}{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">Aún no has terminado ninguna temporada.</p>{% endif %}
+</div>
+
+<div class="two-col">
+  <section class="card career-table-wrap">
+    <h2 class="section-title-sm">Máximos goleadores con tus clubes</h2>
+    <table class="simple-table"><tbody>
+      {% for j in marcas.goles if j.n %}<tr><td><a href="{{ url_for('career_player', career_id=career.id, cp_id=j.id) }}">{{ j.personaje }}</a></td><td><strong>{{ j.n }}</strong></td></tr>
+      {% else %}<tr><td class="muted">Sin goles todavía.</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+  <section class="card career-table-wrap">
+    <h2 class="section-title-sm">Más partidos con tus clubes</h2>
+    <table class="simple-table"><tbody>
+      {% for j in marcas.partidos %}<tr><td><a href="{{ url_for('career_player', career_id=career.id, cp_id=j.id) }}">{{ j.personaje }}</a></td><td><strong>{{ j.n }}</strong></td></tr>
+      {% else %}<tr><td class="muted">Sin partidos todavía.</td></tr>{% endfor %}
+    </tbody></table>
+    {% if goleada and goleada.dif > 0 %}
+    <p class="muted">Mayor victoria: <a href="{{ url_for('career_match', career_id=career.id, fixture_id=goleada.id) }}">{{ goleada.home_name }} {{ goleada.home_goals }}-{{ goleada.away_goals }} {{ goleada.away_name }}</a> ({{ goleada.season }})</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{# Clubes de una carrera por liga. Con elegir=True cada club lleva un botón para escogerlo. #}
+{% for liga, clubes in ligas %}
+<section class="card career-league">
+  <h2 class="section-title-sm">{{ liga }}</h2>
+  <table class="simple-table career-clubs-table">
+    <thead><tr><th>Club</th><th>Prestigio</th><th>Once ideal</th><th></th></tr></thead>
+    <tbody>
+      {% for c in clubes %}
+      <tr>
+        <td><a href="{{ url_for('career_club', career_id=career.id, club_id=c.id) }}">{{ c.name }}</a>
+          {% if c.id == career.user_club_id %}<span class="career-mine">tu club</span>{% endif %}</td>
+        <td class="career-stars" aria-label="{{ c.stars }} estrellas">{{ '★' * c.stars }}<span class="career-stars-off">{{ '★' * (5 - c.stars) }}</span></td>
+        <td><strong>{{ c.once_media }}</strong></td>
+        <td>
+          {% if elegir %}
+          <form method="post" action="{{ url_for('career_choose', career_id=career.id) }}">
+            <input type="hidden" name="club_id" value="{{ c.id }}">
+            <button class="btn btn-primary btn-sm" type="submit">Elegir</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}

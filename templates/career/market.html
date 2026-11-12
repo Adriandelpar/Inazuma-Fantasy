@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Mercado · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Mercado</h1>
+    <p class="muted">{{ career.name }} · Busca jugadores de otros clubes o agentes libres y negocia su fichaje.</p>
+  </div>
+</div>
+{% set seccion = 'mercado' %}{% include "career/_nav.html" %}
+
+<form method="get" class="card career-filters">
+  <label>Nombre <input name="q" value="{{ q }}" placeholder="Axel, Mark…"></label>
+  <label>Puesto
+    <select name="pos">
+      <option value="">Todos</option>
+      {% for p in ['GK', 'DF', 'MF', 'FW'] %}<option value="{{ p }}" {{ 'selected' if p == pos }}>{{ p }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Media mínima <input type="number" name="min" value="{{ min_media or '' }}" min="40" max="99"></label>
+  <label>Media máxima <input type="number" name="max" value="{{ max_media or '' }}" min="40" max="99"></label>
+  <label class="career-check"><input type="checkbox" name="libres" value="1" {{ 'checked' if solo_libres }}> Solo agentes libres</label>
+  <button class="btn btn-primary" type="submit">Buscar</button>
+</form>
+
+<div class="card career-table-wrap">
+  <table class="simple-table career-squad">
+    <thead><tr><th></th><th>Jugador</th><th>Pos.</th><th>Media</th><th><abbr title="Potencial">Pot.</abbr></th><th>Edad</th><th>Club</th><th>Valor</th></tr></thead>
+    <tbody>
+      {% for j in jugadores %}
+      <tr>
+        <td>{% if j.sprite_url %}<img src="{{ j.sprite_url }}" alt="" class="career-sprite" loading="lazy">{% endif %}</td>
+        <td><a href="{{ url_for('career_player', career_id=career.id, cp_id=j.id) }}">{{ j.personaje }}</a></td>
+        <td><span class="career-pos career-pos-{{ j.posicion | lower }}" title="{{ rol_nombre.get(j.rol, j.posicion) }}">{{ j.rol or j.posicion }}</span>{% if j.roles_extra %}<span class="career-extra" title="También rinde al 100 % de {{ j.roles_extra.replace(',', ', ') }}">/{{ j.roles_extra.replace(',', '/') }}</span>{% endif %}</td>
+        <td><strong>{{ j.media }}</strong></td>
+        <td class="muted">{{ j.pot_txt }}</td>
+        <td>{{ j.age or '' }}</td>
+        <td>{{ j.club_name or 'Libre' }}</td>
+        <td>{{ j.valor | meuros }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="empty-state">Nadie coincide con la búsqueda.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if jugadores | length >= 60 %}<p class="muted">Se muestran los 60 mejores; afina la búsqueda para ver otros.</p>{% endif %}
+</div>
+{% endblock %}

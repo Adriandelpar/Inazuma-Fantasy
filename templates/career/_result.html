@@ -1,0 +1,12 @@
+{# Un partido de la lista de mi club: jornada, casa/fuera, rival y resultado. #}
+<tr>
+  <td class="muted">J{{ f.round }}</td>
+  <td class="muted">{{ 'Casa' if f.en_casa else 'Fuera' }}</td>
+  <td>{{ f.rival }}{% if f.comp_nombre %} <span class="career-comp">🏆 {{ f.comp_nombre }}</span>{% endif %}</td>
+  <td>
+    {% if f.home_goals is not none %}
+    <a href="{{ url_for('career_match', career_id=career.id, fixture_id=f.id) }}" class="career-score career-res-{{ f.resultado | lower }}">
+      {{ f.home_goals }}-{{ f.away_goals }}</a>
+    {% else %}<span class="muted">—</span>{% endif %}
+  </td>
+</tr>

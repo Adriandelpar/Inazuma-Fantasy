@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}{{ club.name }} · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ club.name }}</h1>
+    <p class="muted">{{ career.name }} · Temporada {{ temporada }}-{{ (temporada + 1) % 100 }} ·
+      {{ club.country }} {{ club.division }}ª · <strong>{{ puesto }}º</strong> con {{ tabla[puesto - 1].pts }} pts</p>
+  </div>
+  <a href="{{ url_for('careers') }}" class="btn btn-ghost">← Mis carreras</a>
+</div>
+{% set seccion = 'resumen' %}{% include "career/_nav.html" %}
+
+{% if eventos %}
+<section class="card career-board">
+  <h2 class="section-title-sm">📨 Vestuario</h2>
+  {% for ev in eventos %}
+  <div class="career-event">
+    <p>{% if ev.player_id %}<a href="{{ url_for('career_player', career_id=career.id, cp_id=ev.player_id) }}">{{ ev.text }}</a>{% else %}{{ ev.text }}{% endif %}</p>
+    <form method="post" action="{{ url_for('career_event', career_id=career.id, event_id=ev.id) }}" class="career-offer-form">
+      {% for k, texto in ev.opciones.items() %}
+      <button class="btn {{ 'btn-primary' if loop.first else 'btn-ghost' }} btn-sm" type="submit" name="opcion" value="{{ k }}">{{ texto }}</button>
+      {% endfor %}
+    </form>
+  </div>
+  {% endfor %}
+  <p class="muted">Si no contestas en 3 jornadas, se toma la peor opción. La moral (😀/😠 en tu plantilla) suma o resta media en los partidos.</p>
+</section>
+{% endif %}
+
+{# Directiva (career_board.py) #}
+<section class="card career-board">
+  <div class="career-board-goal">
+    <span class="muted">La directiva te pide</span>
+    <strong>{{ career.board_goal_text }}</strong>
+    {% if tabla[puesto - 1].pj %}<span class="{{ 'career-up' if puesto <= career.board_goal else 'career-down' }}">
+      vas {{ puesto }}º {{ '✔' if puesto <= career.board_goal else '(te piden ' ~ career.board_goal ~ 'º o mejor)' }}</span>
+    {% else %}<span class="muted">({{ career.board_goal }}º o mejor)</span>{% endif %}
+  </div>
+  <div class="career-board-bar" title="Confianza de la directiva: a 0 te echan">
+    <span class="muted">Confianza</span>
+    <div class="career-meter"><div class="career-meter-fill {{ 'career-meter-bad' if career.confidence < 30 else 'career-meter-mid' if career.confidence < 55 else '' }}"
+         style="width: {{ career.confidence }}%"></div></div>
+    <strong>{{ career.confidence }}</strong>
+  </div>
+  <div class="career-board-bar" title="Tu reputación como míster: decide qué clubes te llaman">
+    <span class="muted">Reputación</span>
+    <div class="career-meter"><div class="career-meter-fill career-meter-rep" style="width: {{ career.reputation }}%"></div></div>
+    <strong>{{ career.reputation }}</strong>
+  </div>
+  {% if rival %}<p class="muted">Tu rival: <strong>{{ rival.name }}</strong> 🔥 (contra él, ganar o perder cuenta el doble).</p>{% endif %}
+  {% if career.confidence < 30 %}<p class="career-down">La directiva está muy descontenta: si sigues perdiendo, te echan.</p>{% endif %}
+  {% if llaman %}
+  <div class="career-alert">
+    <strong>Te quieren de entrenador:</strong>
+    {% for c in llaman %}
+    <form method="post" action="{{ url_for('career_choose', career_id=career.id) }}" class="career-inline">
+      <a href="{{ url_for('career_club', career_id=career.id, club_id=c.id) }}">{{ c.name }}</a>
+      <span class="muted">({{ c.country }} {{ c.division }}ª)</span>
+      <input type="hidden" name="club_id" value="{{ c.id }}">
+      <button class="btn btn-secondary btn-sm" type="submit"
+              onclick="return confirm('¿Dejar {{ club.name }} y entrenar al {{ c.name }}?')">Irme allí</button>
+    </form>{{ ' · ' if not loop.last }}
+    {% endfor %}
+    <span class="muted">La oferta dura hasta el final de la temporada.</span>
+  </div>
+  {% endif %}
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h2 class="section-title-sm">Próximo partido</h2>
+    {% if proximo %}
+      <p class="career-next">{% if proximo.comp_nombre %}🏆 {{ proximo.comp_nombre }}{% else %}J{{ proximo.round }}{% endif %}
+        · {{ 'en casa contra' if proximo.en_casa else 'fuera, contra' }} <strong>{{ proximo.rival }}</strong></p>
+      {% if proximo.derbi %}<p class="career-down">🔥 Partido de rivalidad: la directiva lo mira el doble.</p>{% endif %}
+    {% elif ronda %}
+      <p class="muted">Tu liga ya ha terminado; quedan jornadas en otras ligas.</p>
+    {% else %}
+      <p>La temporada ha terminado. Has acabado <strong>{{ puesto }}º</strong>.</p>
+      <form method="post" action="{{ url_for('career_new_season', career_id=career.id) }}">
+        <button class="btn btn-primary" type="submit" data-loading-text="Cerrando la temporada…">
+          Empezar temporada {{ temporada + 1 }}-{{ (temporada + 2) % 100 }}</button>
+      </form>
+      <p class="muted">Se hacen los ascensos y descensos, se cobran los premios, todos cumplen un año y se sortea el calendario nuevo.</p>
+    {% endif %}
+    {% if ronda %}
+    <form method="post" action="{{ url_for('career_play', career_id=career.id) }}">
+      {% if proximo and proximo.comp_nombre and proximo.round == ronda %}
+      <button class="btn btn-primary" type="submit" data-loading-text="Jugando…">▶ Jugar partido de copa</button>
+      {% else %}
+      <button class="btn btn-primary" type="submit" data-loading-text="Jugando la jornada…">▶ Jugar jornada {{ ronda }}</button>
+      {% endif %}
+      <button class="btn btn-ghost" type="submit" name="rapido" value="1" data-loading-text="Simulando…"
+              title="Sin duelos: tu partido se simula entero">⏩ Simular</button>
+      <button class="btn btn-ghost" type="submit" name="rapido" value="1" formaction="{{ url_for('career_sim_until', career_id=career.id) }}"
+              data-loading-text="Simulando…" title="Simula jornadas hasta una copa, tu rival, asuntos del vestuario o la directiva (como mucho 10)">⏭ Hasta lo importante</button>
+    </form>
+    <p class="muted">{% if proximo and proximo.comp_nombre and proximo.round == ronda %}Se juegan las eliminatorias de esta
+      ronda; la jornada de liga va después.{% else %}Se juega la jornada en las 8 ligas a la vez.{% endif %}
+      Tu equipo sale con tu alineación (o la automática si no has elegido).</p>
+    {% endif %}
+
+    {% if acaban %}
+    <div class="career-alert">
+      <strong>Contratos que acaban esta temporada:</strong>
+      {% for j in acaban %}<a href="{{ url_for('career_player', career_id=career.id, cp_id=j.id) }}">{{ j.personaje }}</a> ({{ j.media }}){{ ', ' if not loop.last }}{% endfor %}.
+      Si no los renuevas desde su ficha, se irán libres al cerrar la temporada.
+    </div>
+    {% endif %}
+
+    <h2 class="section-title-sm">Últimos resultados</h2>
+    {% if ultimos %}
+    <table class="simple-table career-fixtures">
+      <tbody>{% for f in ultimos %}{% include "career/_result.html" %}{% endfor %}</tbody>
+    </table>
+    {% else %}<p class="muted">Aún no has jugado ningún partido.</p>{% endif %}
+  </section>
+
+  <section class="card career-table-wrap">
+    <h2 class="section-title-sm">Clasificación · {{ club.country }} {{ club.division }}ª</h2>
+    {% set resaltar = club.id %}{% include "career/_table.html" %}
+  </section>
+</div>
+{% endblock %}

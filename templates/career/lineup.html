@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Alineación · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Alineación</h1>
+    <p class="muted">{{ career.name }} ·
+      {% if es_auto %}Ahora mismo: <strong>automática</strong> (cada jornada sale el mejor once).
+      {% else %}Ahora mismo: <strong>la tuya</strong>, en {{ nombre_formacion.get(career.formation, career.formation) }}.{% endif %}</p>
+  </div>
+</div>
+{% set seccion = 'alineacion' %}{% include "career/_nav.html" %}
+
+<nav class="career-league-pick" aria-label="Formación">
+  {% for f in formaciones %}
+  <a href="{{ url_for('career_lineup', career_id=career.id, f=f) }}"
+     class="btn btn-sm {{ 'btn-primary' if f == formacion else 'btn-ghost' }}">{{ nombre_formacion.get(f, f) }}</a>
+  {% endfor %}
+</nav>
+
+<form method="post" class="career-lineup" id="career-lineup-form">
+  <input type="hidden" name="formation" value="{{ formacion }}">
+  {% for h in huecos %}<input type="hidden" name="slot_{{ loop.index0 }}" value="{{ h.elegido }}">{% endfor %}
+
+  <div class="career-lineup-layout">
+    <div>
+      {# Los jugadores los coloca static/career-lineup.js con los datos de career-lineup-data. #}
+      <div class="pitch career-pitch" id="career-pitch" role="group"
+           aria-label="Campo: arrastra un jugador sobre otro, o tócalos uno detrás de otro, para cambiarlos">
+        <div class="pitch-halfway-line"></div>
+        <div class="pitch-center-circle"></div>
+        <div class="pitch-box pitch-box-top"></div>
+        <div class="pitch-box pitch-box-bottom"></div>
+      </div>
+      <p class="career-lineup-total">Media del once: <strong id="career-media-once">{{ media_once }}</strong></p>
+    </div>
+
+    <aside class="card career-bench-card">
+      <h2 class="section-title-sm">Banquillo</h2>
+      <p class="muted career-help">Arrastra un jugador encima de otro para cambiarlos, o tócalos uno detrás de otro.
+        El número es su media <em>en ese hueco</em>: fuera de su puesto natural rinde menos
+        (un lateral de carrilero pierde 1, un central de delantero 10, en la portería 30), salvo en sus
+        puestos secundarios, donde rinde igual. Si juega 8 partidos en un puesto cercano, lo aprende.
+        Cambiar de formación arriba te propone el mejor once para ella.</p>
+      <div class="career-bench" id="career-bench" role="group" aria-label="Banquillo"></div>
+      {% if bajas %}<p class="career-down">Bajas: {% for j in bajas %}{{ j.personaje }} {{ '🚑 ' ~ j.injured ~ ' j.' if j.injured else '🟥' }}{{ ', ' if not loop.last }}{% endfor %}.
+        Si están en el once, el día del partido entra el mejor suplente.</p>{% endif %}
+      {% if cansados %}<p class="career-down">Cansados: {% for j in cansados %}{{ j.personaje }} 🔋{{ j.fatigue }}% (−{{ '%.0f' % j.penal }}){{ ', ' if not loop.last }}{% endfor %}.
+        Rinden menos: dales descanso. Cada partido cansa y en cada jornada de liga se recuperan; las copas entre semana cansan más.</p>{% endif %}
+    </aside>
+  </div>
+
+  <div class="page-header-actions career-lineup-actions">
+    <button class="btn btn-primary" type="submit">Guardar alineación</button>
+    <button class="btn btn-ghost" type="submit" name="auto" value="1">Volver a automática</button>
+    <span class="career-down" id="career-lineup-dirty" hidden>Tienes cambios sin guardar.</span>
+  </div>
+</form>
+
+<section class="card" style="margin-top:16px;">
+  <h2 class="section-title-sm">Entrenamiento</h2>
+  <form method="post" action="{{ url_for('career_training', career_id=career.id) }}" class="career-offer-form">
+    {% for k, nombre in entrenamientos.items() %}
+    <button class="btn {{ 'btn-primary' if k == entreno else 'btn-ghost' }} btn-sm" type="submit" name="training" value="{{ k }}">{{ nombre }}</button>
+    {% endfor %}
+  </form>
+  <p class="muted">Suave: se recuperan antes del cansancio y se lesionan menos, pero mejoran más despacio.
+    Duro: mejoran un 30 % más rápido, pero se cansan y se lesionan más. Normal: en medio.</p>
+</section>
+
+<script type="application/json" id="career-lineup-data">{{ campo | tojson }}</script>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='career-lineup.js') }}" defer></script>
+{% endblock %}

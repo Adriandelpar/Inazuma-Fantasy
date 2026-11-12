@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ club.name }} · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ club.name }}</h1>
+    <p class="muted">
+      {{ club.country }} · {{ club.division }}ª ·
+      <span class="career-stars" aria-label="{{ club.stars }} estrellas">{{ '★' * club.stars }}<span class="career-stars-off">{{ '★' * (5 - club.stars) }}</span></span>
+      · Once ideal <strong>{{ once_media }}</strong>
+      {% if es_mio %}· <span class="career-mine">tu club</span>{% endif %}
+    </p>
+  </div>
+  <div class="page-header-actions">
+    {% if not career.user_club_id %}
+    <form method="post" action="{{ url_for('career_choose', career_id=career.id) }}">
+      <input type="hidden" name="club_id" value="{{ club.id }}">
+      <button class="btn btn-primary" type="submit">Elegir este club</button>
+    </form>
+    <a href="{{ url_for('career_choose', career_id=career.id) }}" class="btn btn-ghost">← Todos los clubes</a>
+    {% endif %}
+  </div>
+</div>
+{% set seccion = 'plantilla' if es_mio else '' %}{% include "career/_nav.html" %}
+
+<div class="card career-table-wrap">
+  <table class="simple-table career-squad">
+    <thead><tr><th></th><th>Jugador</th><th>Pos.</th><th>Media</th><th><abbr title="Potencial">Pot.</abbr></th><th>Edad</th>{% if es_mio %}<th>Contrato</th><th>Salario</th>{% endif %}<th>Juego</th></tr></thead>
+    <tbody>
+      {% for j in jugadores %}
+      <tr class="{{ 'career-pos-break' if not loop.first and j.posicion != jugadores[loop.index0 - 1].posicion else '' }}">
+        <td>{% if j.sprite_url %}<img src="{{ j.sprite_url }}" alt="" class="career-sprite" loading="lazy">{% endif %}</td>
+        <td><a href="{{ url_for('career_player', career_id=career.id, cp_id=j.id) }}">{{ j.personaje }}</a>
+          {% if j.listed %}<span class="career-mine">en venta</span>{% endif %}
+          {% if j.canterano %}<span title="Canterano">🌱</span>{% endif %}
+          {% if j.injured %}<span title="Lesionado {{ j.injured }} jornadas">🚑{{ j.injured }}</span>{% elif j.suspended %}<span title="Sancionado">🟥</span>{% endif %}
+          {% if j.form %}<span class="{{ 'career-up' if j.form > 0 else 'career-down' }}" title="Forma">{{ '▲' if j.form > 0 else '▼' }}{{ j.form | abs }}</span>{% endif %}
+          {% if j.fatigue and j.fatigue > 40 %}<span class="career-down" title="Cansancio: rinde menos">🔋{{ j.fatigue }}%</span>{% endif %}
+          {% if es_mio and j.moral %}<span class="{{ 'career-up' if j.moral > 0 else 'career-down' }}" title="Moral">{{ '😀' if j.moral > 0 else '😠' }}{{ j.moral | abs }}</span>{% endif %}</td>
+        <td><span class="career-pos career-pos-{{ j.posicion | lower }}" title="{{ rol_nombre.get(j.rol, j.posicion) }}">{{ j.rol or j.posicion }}</span>{% if j.roles_extra %}<span class="career-extra" title="También rinde al 100 % de {{ j.roles_extra.replace(',', ', ') }}">/{{ j.roles_extra.replace(',', '/') }}</span>{% endif %}</td>
+        <td><strong>{{ j.media }}</strong></td>
+        <td class="muted">{{ j.pot_txt }}</td>
+        <td>{{ j.age or '' }}</td>
+        {% if es_mio %}
+        <td class="{{ 'career-down' if j.contract_until and j.contract_until <= temporada else '' }}">
+          {{ j.contract_until ~ '-' ~ '%02d' % ((j.contract_until + 1) % 100) if j.contract_until else '—' }}</td>
+        <td class="muted career-nowrap">{{ j.salary | meuros if j.salary else '—' }}</td>
+        {% endif %}
+        <td class="muted">{{ j.juego | display_season }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if cedidos %}
+<h2 class="section-title-sm">Cedidos</h2>
+<div class="card"><p>{% for c in cedidos %}<a href="{{ url_for('career_player', career_id=career.id, cp_id=c.id) }}">{{ c.personaje }}</a>
+  ({{ c.media }}, {{ c.age }} años) en el {{ c.club }}{{ ', ' if not loop.last }}{% endfor %}. Vuelven al cerrar la temporada.</p></div>
+{% endif %}
+{% endblock %}

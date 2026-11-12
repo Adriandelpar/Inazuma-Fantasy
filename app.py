@@ -49,6 +49,9 @@ app.secret_key = os.environ.get(
 app.url_map.converters["league"] = LeagueSlugConverter
 
 app.teardown_appcontext(close_db)
+# Sin inicio de sesión: en local se entra siempre con el mismo usuario (ver core.py).
+from core import entrar_usuario_local
+app.before_request(entrar_usuario_local)
 app.context_processor(inject_user)
 app.template_filter("display_season")(display_season_filter)
 app.template_filter("euros")(euros_filter)
@@ -66,8 +69,12 @@ from market_routes import register_market_routes
 from team_routes import register_team_routes
 from gameweeks_routes import register_gameweeks_routes
 from tasks_routes import register_tasks_routes
+from career_routes import register_career_routes
 
 register_auth_routes(app)
+register_career_routes(app)
+from career_market_routes import register_career_market_routes
+register_career_market_routes(app)
 register_admin_routes(app)
 register_leagues_routes(app)
 register_market_routes(app)

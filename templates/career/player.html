@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}{{ j.personaje }} · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="career-player-head">
+    {% if j.sprite_url %}<img src="{{ j.sprite_url }}" alt="" class="player-sprite">{% endif %}
+    <div>
+      <h1>{{ j.personaje }}</h1>
+      <p class="muted">
+        <span class="career-pos career-pos-{{ j.posicion | lower }}" title="{{ rol_nombre.get(j.rol, j.posicion) }}">{{ j.rol or j.posicion }}</span>{% if j.roles_extra %}<span class="career-extra" title="También rinde al 100 % de {{ j.roles_extra.replace(',', ', ') }}">/{{ j.roles_extra.replace(',', '/') }}</span>{% endif %}
+        · Media <strong>{{ j.media }}</strong> · Potencial {{ j.pot_txt }}{% if '-' in j.pot_txt %} <span title="No lo conoces bien: manda al ojeador para estrechar el rango">❔</span>{% endif %}{% if j.age %} · {{ j.age }} años{% endif %}
+        · {{ j.juego | display_season }}</p>
+      <p>
+        {% if j.club_id %}<a href="{{ url_for('career_club', career_id=career.id, club_id=j.club_id) }}">{{ j.club_name }}</a>
+          {% if titular %}· titular{% else %}· suplente{% endif %}
+        {% elif j.retired %}<span class="career-down">Retirado</span>{% else %}Agente libre{% endif %}
+        · Valor de mercado <strong>{{ valor | meuros }}</strong>
+        {% if j.listed %}· <span class="career-mine">en venta</span>{% endif %}
+        {% if j.loan_from %}· cedido por {{ j.loan_from_name }} hasta final de temporada{% endif %}
+        {% if j.canterano %}· 🌱 canterano{% endif %}
+      </p>
+      <p class="muted">Puesto natural: {{ rol_nombre.get(j.rol, j.posicion) }}{% if j.roles_extra %} · también rinde al 100 % de
+        {% for r in j.roles_extra.split(',') %}{{ rol_nombre.get(r, r) | lower }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}
+        {% for r, n in j.aprendiendo %}· aprendiendo {{ rol_nombre.get(r, r) | lower }} ({{ n }}/{{ j.aprender_n }} partidos){% endfor %}
+      </p>
+    </div>
+  </div>
+</div>
+{% set seccion = '' %}{% include "career/_nav.html" %}
+
+{% if j.puede_ojear %}
+<form method="post" action="{{ url_for('career_scout', career_id=career.id, cp_id=j.id) }}" class="career-offer-form" style="margin-bottom:12px;">
+  <button class="btn btn-secondary btn-sm" type="submit">🔍 Mandar al ojeador (0,2 M€)</button>
+  <span class="muted">Estrecha el rango de su potencial; con dos informes lo sabrás exacto.</span>
+</form>
+{% endif %}
+{% if cedido_mio %}
+<section class="card"><p>Es tuyo, cedido al <strong>{{ j.club_name }}</strong>. Vuelve al cerrar la temporada.</p></section>
+{% elif j.retired %}
+<section class="card"><p class="muted">Se ha retirado. Puede que vuelva más adelante como juvenil.</p></section>
+{% elif es_mio %}
+<section class="card">
+  <h2 class="section-title-sm">Es de tu plantilla</h2>
+  <p>Contrato hasta <strong>{{ j.contract_until }}-{{ '%02d' % ((j.contract_until + 1) % 100) if j.contract_until else '' }}</strong>
+    · Salario {{ j.salary | meuros if j.salary else '—' }} por temporada</p>
+  {% if j.contract_until and j.contract_until <= temporada %}
+  <p class="career-down">Su contrato acaba esta temporada: si no lo renuevas, se irá libre.</p>
+  <form method="post" action="{{ url_for('career_renew', career_id=career.id, cp_id=j.id) }}" class="career-offer-form">
+    <button class="btn btn-primary" type="submit">Renovar 3 temporadas por {{ renovacion | meuros }}/temporada</button>
+  </form>
+  {% endif %}
+  <p class="muted">Si lo pones en venta, los clubes te harán ofertas al jugar las jornadas con el mercado abierto.
+    Por tus mejores jugadores también pueden llegar ofertas sin ponerlos en venta.</p>
+  <div class="page-header-actions">
+  <form method="post" action="{{ url_for('career_toggle_listed', career_id=career.id, cp_id=j.id) }}">
+    <button class="btn {{ 'btn-ghost' if j.listed else 'btn-primary' }}" type="submit">
+      {{ 'Quitar de la venta' if j.listed else 'Poner en venta' }}</button>
+  </form>
+  <form method="post" action="{{ url_for('career_loan', career_id=career.id, cp_id=j.id) }}">
+    <button class="btn btn-secondary" type="submit" title="Se va hasta final de temporada a un club donde sea titular">Ceder</button>
+  </form>
+  </div>
+  <p class="muted">Ceder: se va hasta final de temporada a un club donde sea titular. Hasta los 25 años
+    un jugador crece más cuantos más partidos juega, así que ceder a los jóvenes que no juegan les ayuda.</p>
+</section>
+{% else %}
+<section class="card">
+  <h2 class="section-title-sm">{{ 'Fichar' if not j.club_id else 'Hacer una oferta a ' ~ j.club_name }}</h2>
+  <p class="muted">
+    {% if j.club_id %}El club tiene un precio en la cabeza: suele ser algo más que su valor, bastante más si es titular.
+      Si te quedas cerca te contraoferta; si te quedas muy lejos, rechaza. Cada oferta que le hagas le vuelve un poco más exigente.
+    {% else %}Es agente libre: solo pagas la prima de fichaje (el 70 % de su valor).{% endif %}</p>
+  <form method="post" action="{{ url_for('career_offer', career_id=career.id, cp_id=j.id) }}" class="career-offer-form">
+    <label>Oferta (millones de €)
+      <input type="number" name="amount" step="any" min="0.01"
+             value="{{ '%.2f' % (valor * (0.7 if not j.club_id else 1)) }}" required></label>
+    <button class="btn btn-primary" type="submit">Ofrecer</button>
+  </form>
+</section>
+{% endif %}
+
+{% if j.supertecnicas %}
+<h2 class="section-title-sm">Supertécnicas {% if j.elemento_txt %}<span class="muted">· elemento {{ j.elemento_txt }}</span>{% endif %}</h2>
+<div class="card career-table-wrap">
+  <table class="simple-table"><tbody>
+    {% for tipo, nombre, nivel, usos in j.supertecnicas %}
+    <tr><td class="muted">{{ tipo }}</td><td>{{ nombre }}</td>
+      <td>{% if nivel > 1 %}<strong>Nv.{{ nivel }}</strong>{% else %}Nv.1{% endif %}</td>
+      <td class="muted">{{ usos }} {{ 'vez' if usos == 1 else 'veces' }} en partido</td></tr>
+    {% endfor %}
+  </tbody></table>
+  <p class="muted">Suben de nivel cuanto más salen en partido (nivel 2 a las 3 veces, 3 a las 8, 4 a las 15): cada nivel las hace más fuertes en los duelos.</p>
+</div>
+{% endif %}
+
+{% if historial %}
+<h2 class="section-title-sm">Historial</h2>
+<div class="card career-table-wrap">
+  <table class="simple-table career-standings">
+    <thead><tr><th>Temporada</th><th>Club</th><th>PJ</th><th>Goles</th><th>Asist.</th><th>Nota</th></tr></thead>
+    <tbody>
+      {% for h in historial %}
+      <tr><td>{{ h.season }}-{{ '%02d' % ((h.season + 1) % 100) }}</td><td>{{ h.club }}</td><td>{{ h.partidos }}</td>
+        <td>{{ h.goles }}</td><td>{{ h.asistencias }}</td><td>{{ h.nota }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if ofertas %}
+<h2 class="section-title-sm">Negociaciones por este jugador</h2>
+<div class="card career-table-wrap">
+  <table class="simple-table">
+    <tbody>
+      {% for o in ofertas %}
+      <tr>
+        <td class="muted">{{ o.season }} · J{{ o.round or '–' }}</td>
+        <td>{{ 'Tú ofreces' if o.from_user else o.buyer_name ~ ' ofrece' }} <strong>{{ o.amount | meuros }}</strong></td>
+        <td>{% include "career/_offer_status.html" %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

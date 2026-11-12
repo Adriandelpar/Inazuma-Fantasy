@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Inazuma Fantasy{% endblock %}</title>
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <title>{% block title %}Inazuma Eleven: Hermes{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/icono-hermes.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -12,12 +12,13 @@
 </head>
 <body>
   <header class="navbar">
-    <a href="{{ url_for('index') }}" class="navbar-brand">⚡ Inazuma Fantasy</a>
+    <a href="{{ url_for('index') }}" class="navbar-brand">⚡ Inazuma Eleven: Hermes</a>
     {% if current_user.id %}
     <button type="button" class="navbar-toggle" id="navbarToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbarLinks">☰</button>
     {% set path = request.path %}
     <nav class="navbar-links" id="navbarLinks">
       <a href="{{ url_for('leagues') }}" class="nav-link nav-link-leagues{{ ' active' if path.startswith('/leagues') else '' }}">Mis ligas</a>
+      <a href="{{ url_for('careers') }}" class="nav-link{{ ' active' if path.startswith('/career') else '' }}">Carrera</a>
       <a href="{{ url_for('draft.index') }}" class="nav-link nav-link-draft{{ ' active' if path.startswith('/draft') else '' }}">Draft</a>
       {% if current_user.is_admin %}<a href="{{ url_for('admin_leagues') }}" class="nav-link nav-link-admin{{ ' active' if path.startswith('/admin') else '' }}">Admin</a>{% endif %}
       <a href="{{ url_for('profile') }}" class="navbar-user">
@@ -28,7 +29,6 @@
         {% endif %}
         {{ current_user.username }}
       </a>
-      <a href="{{ url_for('logout') }}" class="btn btn-ghost">Salir</a>
     </nav>
     {% endif %}
   </header>

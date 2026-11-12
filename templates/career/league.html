@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Clasificación · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Clasificación</h1>
+    <p class="muted">{{ career.name }} · Temporada {{ temporada }}-{{ (temporada + 1) % 100 }}
+      {% if ronda %}· próxima jornada {{ ronda }}{% else %}· terminada{% endif %}</p>
+  </div>
+</div>
+{% set seccion = 'liga' %}{% include "career/_nav.html" %}
+
+{% if temporadas | length > 1 %}
+<nav class="career-league-pick" aria-label="Temporada">
+  {% for t in temporadas %}
+  <a href="{{ url_for('career_league', career_id=career.id, l=elegida, t=t) }}"
+     class="btn btn-sm {{ 'btn-primary' if t == temporada else 'btn-ghost' }}">{{ t }}-{{ (t + 1) % 100 }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+<nav class="career-league-pick" aria-label="Liga">
+  {% for pais, div in ligas %}
+  <a href="{{ url_for('career_league', career_id=career.id, l=loop.index0, t=temporada) }}"
+     class="btn btn-sm {{ 'btn-primary' if loop.index0 == elegida else 'btn-ghost' }}">{{ pais }} {{ div }}ª</a>
+  {% endfor %}
+</nav>
+
+<div class="card career-table-wrap">
+  {% set resaltar = career.user_club_id %}{% include "career/_table.html" %}
+</div>
+{% endblock %}

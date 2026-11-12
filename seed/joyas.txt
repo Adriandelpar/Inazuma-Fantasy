@@ -1,0 +1,4 @@
+# Personajes con potencial alto garantizado, uno por línea (nombre tal cual sale en el juego).
+# Las líneas que empiezan por # se ignoran.
+Rubú
+Meteo Garnet

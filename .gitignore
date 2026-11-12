@@ -16,3 +16,10 @@ static/sprites/
 # por partes (sprites, sonidos...). GitHub rechaza cualquier archivo de más
 # de 100MB, así que mejor que ni lo intente.
 *.zip
+
+# Copias de seguridad, entornos y builds locales (modo carrera / app de escritorio)
+*.bak*
+venv-win/
+build/
+dist/
+*.spec

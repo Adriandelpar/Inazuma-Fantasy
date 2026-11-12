@@ -1,4 +1,45 @@
-# ⚡ Inazuma Fantasy
+# ⚡ Inazuma Eleven: Hermes
+
+> **Proyecto de fans, sin ánimo de lucro.** No tiene relación con Level-5 ni con los dueños de
+> *Inazuma Eleven*: los personajes, nombres, supertécnicas, rótulos y logos son suyos.
+> Este repositorio es un **fork de [YellowAlberto/Inazuma-Fantasy](https://github.com/YellowAlberto/Inazuma-Fantasy)**:
+> el fantasy original es suyo; aquí se añade un **modo carrera para un jugador** y la app de escritorio.
+
+## Modo carrera (lo nuevo de este fork)
+
+Eliges un club real de la temporada 2026-27 (8 ligas: España, Inglaterra, Italia y Alemania, 1ª y 2ª)
+y los personajes de Inazuma Eleven se reparten al azar entre todos los clubes en cada partida.
+
+- **Partido en directo con duelos**: en las jugadas clave eliges regatear o robar, tirar o parar; cada
+  opción usa una stat y la defensa puede "leerte". **Supertécnicas** reales que ganan el duelo salvo
+  otra más fuerte y que **suben de nivel** con el uso, **elementos** (fuego > bosque > viento > montaña),
+  una IA que aprende tus costumbres, descanso con **cambios y mentalidad** y **tandas de penaltis**.
+- **Directiva**: objetivo por temporada, confianza que sube y baja, **despido** y ofertas de otros
+  clubes según tu reputación. Rival de liga, historia del míster y palmarés.
+- **Gestión**: alineación arrastrando sobre el campo (17 formaciones, puestos concretos, jugadores
+  polivalentes que aprenden puestos), **cansancio y rotación**, entrenamiento, forma, lesiones,
+  sanciones, **moral y vestuario** (te piden minutos, renovaciones, subidas).
+- **Mercado**: negociación con el club y con el jugador, cesiones, cantera, **potencial oculto**
+  con ojeadores, fichajes entre clubes de la IA, ventanas de verano e invierno.
+- **Economía con premios reales** de ligas, copas y Copa de Europa, ayudas por descenso.
+- **Evolución**: edades, crecimiento según edad y rendimiento, declive, retiradas y juveniles.
+- **Valoraciones** calculadas con las stats reales de la wiki de Inazuma Eleven (`tools/`).
+- **App de escritorio** (`hermes.py`, ventana propia con pywebview) y **`.exe` para Windows**
+  con `crear_exe_windows.bat` (PyInstaller).
+
+### Jugar
+
+```bash
+python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt pywebview
+python hermes.py
+```
+
+Los sprites de los personajes no van en el repositorio (`static/sprites/`, ver `.gitignore`).
+
+---
+
+## Fantasy original (YellowAlberto)
 
 Un simulador de manager hecho con **Python puro (Flask)**, en el podras fichar y alinear a personajes de Inazuma Eleven, jugar jornadas
 contra tus amigos y competir en la clasificación.

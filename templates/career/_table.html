@@ -1,0 +1,15 @@
+{# Clasificación de una liga. `tabla` de career.clasificacion; `resaltar` = id del club del usuario. #}
+<table class="simple-table career-standings">
+  <thead><tr><th>#</th><th>Club</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead>
+  <tbody>
+    {% for t in tabla %}
+    <tr class="{{ 'career-row-mine' if t.club_id == resaltar else '' }}">
+      <td>{{ loop.index }}</td>
+      <td><a href="{{ url_for('career_club', career_id=career.id, club_id=t.club_id) }}">{{ t.name }}</a></td>
+      <td>{{ t.pj }}</td><td>{{ t.g }}</td><td>{{ t.e }}</td><td>{{ t.p }}</td>
+      <td>{{ '%+d' % (t.gf - t.gc) if t.pj else 0 }}</td>
+      <td><strong>{{ t.pts }}</strong></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

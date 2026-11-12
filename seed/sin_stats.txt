@@ -1,0 +1,1226 @@
+# Personajes sin stats en la wiki: su media sale de las stats del seed + fama.
+# media	nombre	juegos. Si alguno está mal, corrígelo en seed/ajustes.txt
+90	Cao Cao	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash, Inazuma Eleven: Victory Road
+90	Xavier Schiller	Inazuma Eleven Ares, Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+88	Bellatrix	Inazuma Eleven 2: Firestorm / Blizzard
+87	Aiden Froste	Inazuma Eleven Ares
+86	Cerise Blossom	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+86	Ciro Zealon	Inazuma Eleven: Victory Road
+86	Gandares Baran	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+86	Ivan Allegrov	Inazuma Eleven Orion
+86	Lumina	Inazuma Eleven: Victory Road
+85	Cate Heckel	Inazuma Eleven: Victory Road
+85	Harald Monet	Inazuma Eleven: Victory Road
+85	Orisa Namir	Inazuma Eleven: Victory Road
+85	Ruger Baran	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+84	Atol Lasalle	Inazuma Eleven: Victory Road
+84	Duske Grayling	Inazuma Eleven Ares
+84	Kiko Calavento	Inazuma Eleven Ares
+83	Buddy Fury	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+83	Toyo Yamanouchi	Inazuma Eleven: Victory Road
+80	Blaine Westbrook	Inazuma Eleven: Victory Road
+80	Kai Yoshizaki	Inazuma Eleven: Victory Road
+80	Riza Nagivar	Inazuma Eleven: Victory Road
+79	Gamma	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+79	Kazimir Stormblade	Inazuma Eleven: Victory Road
+79	Kenard Montemar	Inazuma Eleven: Victory Road
+79	Maxime Dassier	Inazuma Eleven Ares
+79	Nino Nango	Inazuma Eleven Ares
+79	Yekaterina Stronov	Inazuma Eleven Orion
+78	Alistar Montero	Inazuma Eleven: Victory Road
+78	Govin Castlehoven	Inazuma Eleven: Victory Road
+78	Patrie Ambrosia	Inazuma Eleven: Victory Road
+78	Ringo Saturn	Inazuma Eleven GO: Light / Shadow
+77	Elijah Singleton	Inazuma Eleven: Victory Road
+77	Floramira Pagotta	Inazuma Eleven: Victory Road
+77	Theon Stillcliffe	Inazuma Eleven: Victory Road
+76	Antoni Valls	Inazuma Eleven Ares
+76	Gustav Nikolsky	Inazuma Eleven Orion
+76	Mama Sigdale	Inazuma Eleven: Victory Road
+76	Quinque Flores	Inazuma Eleven GO: Light / Shadow
+76	Solomon Owle	Inazuma Eleven Ares
+76	Syd Faircrest	Inazuma Eleven: Victory Road
+76	Triton Nettuno	Inazuma Eleven GO: Light / Shadow
+76	Volk Lorius	Inazuma Eleven: Victory Road
+75	Bud Bloome	Inazuma Eleven Ares
+75	Ciel Natcherall	Inazuma Eleven: Victory Road
+75	Garci Stormdale	Inazuma Eleven: Victory Road
+75	Kaien Spiradawn	Inazuma Eleven: Victory Road
+75	Piers Thornton	Inazuma Eleven Ares
+75	Rael Abbeybogy	Inazuma Eleven: Victory Road
+75	Riggs Fornstrut	Inazuma Eleven: Victory Road
+75	Rohan Snatchett	Inazuma Eleven: Victory Road
+75	Starla Thorn	Inazuma Eleven: Victory Road
+74	Arran Realis	Inazuma Eleven: Victory Road
+74	Damon Valiant	Inazuma Eleven GO: Light / Shadow
+74	Hadrian Diesel	Inazuma Eleven Ares
+74	Infinity Beyond	Inazuma Eleven GO: Light / Shadow
+74	Jordi Belloch	Inazuma Eleven Ares
+74	Juliet	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+74	Kyo Seestar	Inazuma Eleven: Victory Road
+74	Ruelle Neurivieu	Inazuma Eleven: Victory Road
+74	Sirius Starsky	Inazuma Eleven GO: Light / Shadow
+74	Soji Okita	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+74	Umbren Lightwood	Inazuma Eleven: Victory Road
+73	Asten Royds	Inazuma Eleven: Victory Road
+73	Drexel Kixley	Inazuma Eleven: Victory Road
+73	Ed Ison	Inazuma Eleven GO: Light / Shadow
+73	Gigy Maharaja	Inazuma Eleven: Victory Road
+73	Lennox Portsman	Inazuma Eleven: Victory Road
+73	Lenox Grinder	Inazuma Eleven: Victory Road
+73	Leon Ohnepart	Inazuma Eleven GO: Light / Shadow
+73	Marinus Courier	Inazuma Eleven: Victory Road
+73	Miriam Sharpe	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+73	Par Scal	Inazuma Eleven GO: Light / Shadow
+73	Penn Minim	Inazuma Eleven GO: Light / Shadow
+73	Quebec	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+73	Solan Brightmoor	Inazuma Eleven: Victory Road
+73	Vex Frieden	Inazuma Eleven: Victory Road
+73	Wolfe Whyte	Inazuma Eleven GO: Light / Shadow
+72	Albion Lumina	Inazuma Eleven GO: Light / Shadow
+72	Blain Chills	Inazuma Eleven GO: Light / Shadow
+72	Dawsey Geistfeld	Inazuma Eleven: Victory Road
+72	Felix Higgins	Inazuma Eleven GO: Light / Shadow
+72	Geraldo Enrique	Inazuma Eleven Ares
+72	Kaz Bloomfield	Inazuma Eleven: Victory Road
+72	Kia Tanner	Inazuma Eleven Ares
+72	Leo Segarra	Inazuma Eleven Ares
+72	Maxtor Lunde	Inazuma Eleven 3: Lightning Bolt / Bomb Blast / Team Ogre Attacks!
+72	Ophelia Ennercourt	Inazuma Eleven: Victory Road
+72	Pearl Gates	Inazuma Eleven GO: Light / Shadow
+72	Reed Maind	Inazuma Eleven GO: Light / Shadow
+72	Roman Ballista	Inazuma Eleven GO: Light / Shadow
+72	Ross Siddon	Inazuma Eleven Ares
+72	Sergi Hernández	Inazuma Eleven Ares
+71	Antonia Felicier	Inazuma Eleven: Victory Road
+71	Bob Sled	Inazuma Eleven GO: Light / Shadow
+71	Braveon Halvors	Inazuma Eleven Ares
+71	Cameron Cambridge	Inazuma Eleven GO: Light / Shadow
+71	Cinnamon Dougherty	Inazuma Eleven: Victory Road
+71	Connor Fuschius	Inazuma Eleven GO: Light / Shadow
+71	Dante Diavolo	Inazuma Eleven 3: Lightning Bolt / Bomb Blast / Team Ogre Attacks!
+71	Drako Bonner	Inazuma Eleven: Victory Road
+71	Eliza Florence	Inazuma Eleven: Victory Road
+71	Geert Vandevijf	Inazuma Eleven GO: Light / Shadow
+71	Gunwoo Yang	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+71	Hudson Headland	Inazuma Eleven: Victory Road
+71	Imogen Greenbourne	Inazuma Eleven: Victory Road
+71	Jewel Tremaine	Inazuma Eleven: Victory Road
+71	Jon Himmel	Inazuma Eleven GO: Light / Shadow
+71	Keepie Upshire	Inazuma Eleven: Victory Road
+71	Kiona Blackwell	Inazuma Eleven: Victory Road
+71	Konrad Hardin	Inazuma Eleven Ares
+71	Lawton Dappermann	Inazuma Eleven: Victory Road
+71	Liu Bei	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+71	Percy Hurst	Inazuma Eleven Ares
+71	Rolland Bowlby	Inazuma Eleven Ares
+71	Salvador Castell	Inazuma Eleven Ares
+71	Sandra Fischer	Inazuma Eleven Ares
+71	Valentin Eisner	Inazuma Eleven Ares
+71	Yoshinobu Tokugawa	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+70	Adamas Quarell	Inazuma Eleven: Victory Road
+70	Adelina Gearhart	Inazuma Eleven: Victory Road
+70	Anastasia Mingler	Inazuma Eleven: Victory Road
+70	Annalisa Cubon	Inazuma Eleven: Victory Road
+70	Assad Gais	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+70	Aurelio Auditus	Inazuma Eleven: Victory Road
+70	Basil Wanderbilt	Inazuma Eleven: Victory Road
+70	Big	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+70	Brook Bold	Inazuma Eleven GO: Light / Shadow
+70	Caius Rushford	Inazuma Eleven: Victory Road
+70	Callis Jove	Inazuma Eleven GO: Light / Shadow
+70	Carlton Lawstrom	Inazuma Eleven: Victory Road
+70	Chicory Bellflower	Inazuma Eleven: Victory Road
+70	Clementine Weston	Inazuma Eleven: Victory Road
+70	Cleo Balbot	Inazuma Eleven: Victory Road
+70	Cyber Calekman	Inazuma Eleven GO: Light / Shadow
+70	César Montalbán	Inazuma Eleven Ares
+70	Deor Rummond	Inazuma Eleven: Victory Road
+70	Dion Arbiter	Inazuma Eleven: Victory Road
+70	Fenric Wulfgang	Inazuma Eleven: Victory Road
+70	Flam Berger	Inazuma Eleven GO: Light / Shadow
+70	Froclan Junn	Inazuma Eleven: Victory Road
+70	Galia Flair	Inazuma Eleven: Victory Road
+70	Glorian Flaunt	Inazuma Eleven: Victory Road
+70	Goldy	Inazuma Eleven: Victory Road
+70	Holden Monday	Inazuma Eleven: Victory Road
+70	Joon-Ho Hwang	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+70	Jorna Privinski	Inazuma Eleven: Victory Road
+70	Kiyora Asakiri	Inazuma Eleven: Victory Road
+70	Launce Berton	Inazuma Eleven GO: Light / Shadow
+70	Laymark Starwyn	Inazuma Eleven: Victory Road
+70	Leticia Legatus	Inazuma Eleven: Victory Road
+70	Noctis Dunn	Inazuma Eleven: Victory Road
+70	Pike Pollack	Inazuma Eleven GO: Light / Shadow
+70	Quetzalcoatlus	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+70	Selene Trance	Inazuma Eleven: Victory Road
+70	Solren Dawnwright	Inazuma Eleven Ares
+70	Staton Folhard	Inazuma Eleven: Victory Road
+70	Terracotta Warrior 11	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+70	Vera Presswell	Inazuma Eleven: Victory Road
+70	Viki Devine	Inazuma Eleven: Victory Road
+70	Zelane Whitlow	Inazuma Eleven: Victory Road
+69	Anson Barker	Inazuma Eleven: Victory Road
+69	Avery Rarecard	Inazuma Eleven GO: Light / Shadow
+69	Benton Zellner	Inazuma Eleven: Victory Road
+69	Bill Steakspear	Inazuma Eleven
+69	Brandt	Inazuma Eleven: Victory Road
+69	Breeze Windward	Inazuma Eleven GO: Light / Shadow
+69	Breppo Terrey	Inazuma Eleven: Victory Road
+69	Brick DeVille	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+69	Budan Ashwell	Inazuma Eleven: Victory Road
+69	Caesar Pike	Inazuma Eleven Ares
+69	Celina Lavelle	Inazuma Eleven: Victory Road
+69	Chancer Cosgrave	Inazuma Eleven: Victory Road
+69	Chilton Churner	Inazuma Eleven: Victory Road
+69	Corbin Brickham	Inazuma Eleven Ares
+69	Crimson Wiseman	Inazuma Eleven GO: Light / Shadow
+69	Ebiss Marlowe	Inazuma Eleven: Victory Road
+69	Elater Clicka	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+69	Elmer Trommel	Inazuma Eleven: Victory Road
+69	Faust Fennrick	Inazuma Eleven: Victory Road
+69	Fletch Blitzen	Inazuma Eleven GO: Light / Shadow
+69	Gene Ghiskhan	Inazuma Eleven GO: Light / Shadow
+69	Gordon Bolt	Inazuma Eleven GO: Light / Shadow
+69	Griz Munkie	Inazuma Eleven GO: Light / Shadow
+69	Harper Evans	Inazuma Eleven: Victory Road
+69	Hathea Calmell	Inazuma Eleven: Victory Road
+69	Itor Sheerman	Inazuma Eleven: Victory Road
+69	Lenora Graves	Inazuma Eleven: Victory Road
+69	Liliane Alban	Inazuma Eleven: Victory Road
+69	Manny Saboy	Inazuma Eleven GO: Light / Shadow
+69	Marcelline Memoir	Inazuma Eleven: Victory Road
+69	Marcol Leapstone	Inazuma Eleven: Victory Road
+69	Masaichi Motoyoshi	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+69	Mirina Mackrell	Inazuma Eleven: Victory Road
+69	Norwin Naeve	Inazuma Eleven: Victory Road
+69	Obert Deance	Inazuma Eleven: Victory Road
+69	Peridot Runehart	Inazuma Eleven: Victory Road
+69	Quip Netley	Inazuma Eleven: Victory Road
+69	Reamond Lockhard	Inazuma Eleven: Victory Road
+69	Reubel Kauntless	Inazuma Eleven: Victory Road
+69	Richard Roake	Inazuma Eleven GO: Light / Shadow
+69	Ronaldo Ramallets	Inazuma Eleven Ares
+69	Sambas Soya	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+69	Serban Bacha	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+69	Sheila Threadwell	Inazuma Eleven: Victory Road
+69	Synthian Volkel	Inazuma Eleven: Victory Road
+69	Terracotta Warrior 5	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+69	Terracotta Warrior 7	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+69	Toshihito Ishida	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+69	Truman Newton	Inazuma Eleven Orion
+69	Vashan Morell	Inazuma Eleven: Victory Road
+69	Vicente Olsean	Inazuma Eleven: Victory Road
+69	Zuzu Intel	Inazuma Eleven: Victory Road
+68	Amara Winslow	Inazuma Eleven: Victory Road
+68	Aren Yarrow	Inazuma Eleven Ares
+68	Asbe Stostumi	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+68	Ashlan Panoptos	Inazuma Eleven: Victory Road
+68	Augusto Gomez	Inazuma Eleven Ares
+68	Aysen DeMacon	Inazuma Eleven: Victory Road
+68	Berg	Inazuma Eleven: Victory Road
+68	Berta Brunche	Inazuma Eleven: Victory Road
+68	Brannon Chalant	Inazuma Eleven: Victory Road
+68	Candido Glow	Inazuma Eleven GO: Light / Shadow
+68	Celer Lightfoot	Inazuma Eleven GO: Light / Shadow
+68	Clarisse Luxe	Inazuma Eleven: Victory Road
+68	Corin Cainver	Inazuma Eleven Ares
+68	Crag Bolderin	Inazuma Eleven: Victory Road
+68	Crester Lipp	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+68	Dan Bowsun	Inazuma Eleven Ares
+68	Dane Upchurch	Inazuma Eleven Ares
+68	Delta	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+68	Doyle Coco	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+68	Eddy O'Ryan	Inazuma Eleven Ares
+68	Elyse Reign	Inazuma Eleven: Victory Road
+68	Everest Brightwell	Inazuma Eleven Ares
+68	Flynt Pine	Inazuma Eleven GO: Light / Shadow
+68	Fred Ferrell	Inazuma Eleven
+68	Frie Sorbet	Inazuma Eleven: Victory Road
+68	Gieve & Tik	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+68	Guy-Jean Harvestman	Inazuma Eleven GO: Light / Shadow
+68	Hail Homestead	Inazuma Eleven: Victory Road
+68	Holly Blue	Inazuma Eleven GO: Light / Shadow
+68	Hugh Handy	Inazuma Eleven GO: Light / Shadow
+68	Isaac Celise	Inazuma Eleven GO: Light / Shadow
+68	Jimmy Nigh	Inazuma Eleven Ares
+68	Joaquín Coronado	Inazuma Eleven GO: Light / Shadow
+68	Jory Jinx	Inazuma Eleven: Victory Road
+68	Kean Aimes	Inazuma Eleven: Victory Road
+68	Love Stirling	Inazuma Eleven: Victory Road
+68	Lunk Ironbrow	Inazuma Eleven Ares
+68	Margot Napier	Inazuma Eleven: Victory Road
+68	Moray Delmar	Inazuma Eleven: Victory Road
+68	Orphion Ordain	Inazuma Eleven Ares
+68	Orson Riffe	Inazuma Eleven GO: Light / Shadow
+68	Primavera Bluefield	Inazuma Eleven: Victory Road
+68	Prudence Witt	Inazuma Eleven: Victory Road
+68	Rory Tigre	Inazuma Eleven GO: Light / Shadow
+68	Rynor Rushenfort	Inazuma Eleven: Victory Road
+68	Seraph Sharpe	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+68	Soren Uphigh	Inazuma Eleven GO: Light / Shadow
+68	Stran Linemont	Inazuma Eleven: Victory Road
+68	Summers Laughlin	Inazuma Eleven: Victory Road
+68	Swae Talltree	Inazuma Eleven: Victory Road
+68	Sylvar Verdis	Inazuma Eleven Ares
+68	Therion Daywick	Inazuma Eleven Ares
+68	Trump Dealer	Inazuma Eleven GO: Light / Shadow
+68	Tye Foon	Inazuma Eleven GO: Light / Shadow
+68	Verity Quick	Inazuma Eleven GO: Light / Shadow
+68	Vesuvion Bubo	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+67	Björn Brocken	Inazuma Eleven Ares
+67	Boyle Egger	Inazuma Eleven GO: Light / Shadow
+67	Burleigh Carpenter	Inazuma Eleven Ares
+67	Buzz Cutt	Inazuma Eleven GO: Light / Shadow
+67	Cain Cavalier	Inazuma Eleven GO: Light / Shadow
+67	Callum Rocke	Inazuma Eleven GO: Light / Shadow
+67	Clara Schott	Inazuma Eleven GO: Light / Shadow
+67	Corvus Cardson	Inazuma Eleven GO: Light / Shadow
+67	Delia Sykes	Inazuma Eleven GO: Light / Shadow
+67	Don Capo	Inazuma Eleven GO: Light / Shadow
+67	Drever Olflaire	Inazuma Eleven: Victory Road
+67	Eugene Peabody	Inazuma Eleven GO: Light / Shadow
+67	Evelyn Hale	Inazuma Eleven: Victory Road
+67	Griffit Valiance	Inazuma Eleven Ares
+67	Hefton Bulk	Inazuma Eleven Ares
+67	Ivan Mercer	Inazuma Eleven: Victory Road
+67	Jack O'Nonne	Inazuma Eleven GO: Light / Shadow
+67	June Davidson	Inazuma Eleven: Victory Road
+67	Kik O'Round	Inazuma Eleven GO: Light / Shadow
+67	Kitty Spinster	Inazuma Eleven GO: Light / Shadow
+67	Kudon Kanran	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+67	Larveo Antlion	Inazuma Eleven GO: Light / Shadow
+67	Margie Frostveil	Inazuma Eleven: Victory Road
+67	Moe Tivation	Inazuma Eleven GO: Light / Shadow
+67	Nizo Koda	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+67	Orfreya Newcomb	Inazuma Eleven: Victory Road
+67	Oz Rater	Inazuma Eleven GO: Light / Shadow
+67	Romulus Fulmen	Inazuma Eleven GO: Light / Shadow
+67	Rundeep Stillwater	Inazuma Eleven GO: Light / Shadow
+67	Rutheo Wheyston	Inazuma Eleven: Victory Road
+67	Sergei Chernov	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+67	Stewart Vanguard	Inazuma Eleven 2: Firestorm / Blizzard
+67	Susen Faircourt	Inazuma Eleven: Victory Road
+67	Terracotta Warrior 4	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+67	Trevor Cook	Inazuma Eleven Ares
+67	Vinda Koral	Inazuma Eleven: Victory Road
+67	Wolfe Redwood	Inazuma Eleven Ares
+67	Yarkin Cittey	Inazuma Eleven: Victory Road
+66	Acker Reese	Inazuma Eleven Ares
+66	Alix La Fontaine	Inazuma Eleven: Victory Road
+66	André Pinson	Inazuma Eleven 3: Lightning Bolt / Bomb Blast / Team Ogre Attacks!
+66	Billy Miller	Inazuma Eleven Ares
+66	Elara Silvane	Inazuma Eleven: Victory Road
+66	Eleanor Estrella	Inazuma Eleven: Victory Road
+66	Falco Peregrine	Inazuma Eleven GO: Light / Shadow
+66	Geoff Nory	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+66	Gregory Smith	Inazuma Eleven
+66	Jazzmine Skylark	Inazuma Eleven: Victory Road
+66	Kaeo Springfield	Inazuma Eleven: Victory Road
+66	Looke Raundoff	Inazuma Eleven: Victory Road
+66	Meriwether Beaumont	Inazuma Eleven Ares
+66	Neville Merchant	Inazuma Eleven Ares
+66	Puffet Vearn	Inazuma Eleven: Victory Road
+66	Rocky McCanns	Inazuma Eleven GO: Light / Shadow
+66	Talim Muskel	Inazuma Eleven: Victory Road
+66	Targan Snowbringer	Inazuma Eleven: Victory Road
+66	Thierry Reyes	Inazuma Eleven: Victory Road
+66	Trevin Seabourne	Inazuma Eleven: Victory Road
+66	Yelena Poplawska	Inazuma Eleven: Victory Road
+66	Zander Warmington	Inazuma Eleven: Victory Road
+65	Av Antguard	Inazuma Eleven GO: Light / Shadow
+65	Cliff Parker	Inazuma Eleven Ares
+65	Colette Brushmont	Inazuma Eleven: Victory Road
+65	Fergus Lougdon	Inazuma Eleven: Victory Road
+65	Huxley Tagg	Inazuma Eleven: Victory Road
+65	Iskandar Tarusian	Inazuma Eleven: Victory Road
+65	Lacie Pawford	Inazuma Eleven: Victory Road
+65	Luke Blank	Inazuma Eleven Ares
+65	Ricky Shee	Inazuma Eleven GO: Light / Shadow
+65	Sheldon Bugg	Inazuma Eleven GO: Light / Shadow
+64	Basile Hardy	Inazuma Eleven Ares
+64	Colton Sharps	Inazuma Eleven: Victory Road
+64	Darian Moonward	Inazuma Eleven: Victory Road
+64	Garrick Loventhal	Inazuma Eleven: Victory Road
+64	Hilary Prentice	Inazuma Eleven Ares
+64	Ivor Shield	Inazuma Eleven Ares
+64	Jazmine Carmine	Inazuma Eleven: Victory Road
+64	Josep Anglesola	Inazuma Eleven Ares
+64	Maddock Jackson	Inazuma Eleven: Victory Road
+64	Martino Leone	Inazuma Eleven: Victory Road
+64	Revea Ristair	Inazuma Eleven: Victory Road
+64	Rondula Flehl	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+64	Sebastian Fortwright	Inazuma Eleven Ares
+64	Warden Watchford	Inazuma Eleven Ares
+63	Boone Wretman	Inazuma Eleven: Victory Road
+63	Burke Forzane	Inazuma Eleven: Victory Road
+63	Clement Mariner	Inazuma Eleven: Victory Road
+63	Electra Faraday	Inazuma Eleven Ares
+63	Galad Worden	Inazuma Eleven Ares
+63	Jenny Okutba	Inazuma Eleven: Victory Road
+63	Mickey Way	Inazuma Eleven Ares
+63	Nikas Himmelstein	Inazuma Eleven: Victory Road
+63	Plumian Whitlock	Inazuma Eleven Ares
+63	Raika Shinohara	Inazuma Eleven: Victory Road
+63	Thaddeus Bellefax	Inazuma Eleven: Victory Road
+62	Adriano Donati	Inazuma Eleven Ares
+62	Alaric Durnham	Inazuma Eleven Ares
+62	Aurel Ashdown	Inazuma Eleven Ares
+62	Darren Gouger	Inazuma Eleven Ares
+62	Milan McGrath	Inazuma Eleven: Victory Road
+62	Milo Rankin	Inazuma Eleven: Victory Road
+62	Talon Lewis	Inazuma Eleven: Victory Road
+62	Tobin Harveston	Inazuma Eleven Ares
+61	Beatriz Friebel	Inazuma Eleven Ares
+61	Bunny Cottontail	Inazuma Eleven Ares
+61	Cade Shelby	Inazuma Eleven: Victory Road
+61	Cygnus Starkey	Inazuma Eleven Ares
+61	Fivier Saviola	Inazuma Eleven GO: Light / Shadow
+61	Hawky Savard	Inazuma Eleven: Victory Road
+61	Hortensia Raintree	Inazuma Eleven: Victory Road
+61	Lars Dijkstra	Inazuma Eleven GO: Light / Shadow
+61	Queen of Dragons	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+61	Reid Rivers	Inazuma Eleven Ares
+61	Sampa Eonius	Inazuma Eleven: Victory Road
+61	Sentry Scarborough	Inazuma Eleven: Victory Road
+61	Taliesin Greenhunt	Inazuma Eleven: Victory Road
+61	Viorain Maleby	Inazuma Eleven: Victory Road
+60	Ari Zimmerman	Inazuma Eleven Ares
+60	Bodhi Field	Inazuma Eleven: Victory Road
+60	Chase Winthrop	Inazuma Eleven: Victory Road
+60	Gerard Carbonell	Inazuma Eleven Ares
+60	Hayden Whyrl	Inazuma Eleven GO: Light / Shadow
+60	Holt Northam	Inazuma Eleven Ares
+60	Larry Lyre	Inazuma Eleven Ares
+60	Nino Gamberini	Inazuma Eleven: Victory Road
+60	Oleander Meadows	Inazuma Eleven Ares
+60	Sven Johansson	Inazuma Eleven GO: Light / Shadow
+60	eshin	Inazuma Eleven: Victory Road
+59	Autry Rogers	Inazuma Eleven: Victory Road
+59	Carles Ripoll	Inazuma Eleven Ares
+59	Dario Highton	Inazuma Eleven: Victory Road
+59	Elior March	Inazuma Eleven Ares
+59	Fedrin Fennley	Inazuma Eleven Ares
+59	Hairy	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+59	Kaos Dao	Inazuma Eleven: Victory Road
+59	Peake Fletcher	Inazuma Eleven: Victory Road
+59	Tai Richter	Inazuma Eleven: Victory Road
+58	Armin Marshall	Inazuma Eleven: Victory Road
+58	Charis Benzaie	Inazuma Eleven: Victory Road
+58	Driss	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+58	Erdem Barath	Inazuma Eleven: Victory Road
+58	Florent Shorleigh	Inazuma Eleven: Victory Road
+58	Kendrick Townsend	Inazuma Eleven: Victory Road
+58	Leif Bolt	Inazuma Eleven Ares
+58	Lucian Skye	Inazuma Eleven Ares
+58	Lycus Foxworth	Inazuma Eleven: Victory Road
+58	Mengmeng Wang	Inazuma Eleven: Victory Road
+58	Ogar Circes	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+58	Skip Flashman	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+58	Tinkel Urmia	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+57	Conant Ó Briain	Inazuma Eleven GO: Light / Shadow
+57	Conley Quiver	Inazuma Eleven: Victory Road
+57	Davin Bullock	Inazuma Eleven: Victory Road
+57	Denzel Harvest	Inazuma Eleven: Victory Road
+57	Eamon Cattrall	Inazuma Eleven: Victory Road
+57	Edmond Pias	Inazuma Eleven: Victory Road
+57	Everard Valiant	Inazuma Eleven GO: Light / Shadow
+57	Hugh Pronghorn	Inazuma Eleven: Victory Road
+57	Judie Cassios	Inazuma Eleven: Victory Road
+57	Kain Vijet	Inazuma Eleven: Victory Road
+57	Maine Alsop	Inazuma Eleven: Victory Road
+57	Maribelle Flanmir	Inazuma Eleven: Victory Road
+57	Marisol Cavallo	Inazuma Eleven: Victory Road
+57	Maximus Cordray	Inazuma Eleven: Victory Road
+57	Raven Vale	Inazuma Eleven Ares
+57	Raylon Highmoor	Inazuma Eleven Ares
+57	Robart Anderson	Inazuma Eleven: Victory Road
+56	Amelia Rainwalker	Inazuma Eleven: Victory Road
+56	Everett Shipman	Inazuma Eleven: Victory Road
+56	Joan Asensi	Inazuma Eleven Ares
+56	Joey Beat	Inazuma Eleven: Victory Road
+56	Kelvin Steelborne	Inazuma Eleven: Victory Road
+56	Lemmy Stretchen	Inazuma Eleven: Victory Road
+56	Marsha Ark	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+56	Meridia Althoff	Inazuma Eleven: Victory Road
+56	Ming Chow	Inazuma Eleven: Victory Road
+56	Oliver Golightly	Inazuma Eleven Ares
+56	Ryoma Sakamoto	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+56	Silasar Noirmont	Inazuma Eleven Ares
+56	Willow Proude	Inazuma Eleven Ares
+56	Winsor Compete	Inazuma Eleven: Victory Road
+56	Xavi Casals	Inazuma Eleven Ares
+55	Flynn Duval	Inazuma Eleven: Victory Road
+55	Olson Carchis	Inazuma Eleven: Victory Road
+55	Oscar Pio	Inazuma Eleven Ares
+55	Othello Go	Inazuma Eleven GO: Light / Shadow
+55	Sikuvot Shivan	Inazuma Eleven: Victory Road
+55	Zayn Pinegrove	Inazuma Eleven: Victory Road
+53	Adamant Walhalla	Inazuma Eleven GO: Light / Shadow
+53	Clay Moor	Inazuma Eleven GO: Light / Shadow
+53	Dax Prescott	Inazuma Eleven: Victory Road
+53	Morris Moore	Inazuma Eleven GO: Light / Shadow
+53	Salvador Addin	Inazuma Eleven GO: Light / Shadow
+53	Sata	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+53	Vivian Doosley	Inazuma Eleven GO: Light / Shadow
+52	Astro Ceres	Inazuma Eleven GO: Light / Shadow
+52	Blake Wintry	Inazuma Eleven GO: Light / Shadow
+52	Cooper Nikos	Inazuma Eleven GO: Light / Shadow
+52	Duke Dartmouth	Inazuma Eleven GO: Light / Shadow
+52	Iapetus Pierce	Inazuma Eleven GO: Light / Shadow
+52	Joshua Bleak	Inazuma Eleven GO: Light / Shadow
+52	Nix Pluto	Inazuma Eleven GO: Light / Shadow
+52	Omega Elysium	Inazuma Eleven GO: Light / Shadow
+52	Puck Fishley	Inazuma Eleven GO: Light / Shadow
+52	Ricky Shea	Inazuma Eleven GO: Light / Shadow
+52	Robert Affett	Inazuma Eleven GO: Light / Shadow
+52	Sean Muller	Inazuma Eleven GO: Light / Shadow
+52	Sempiterno Bliss	Inazuma Eleven GO: Light / Shadow
+52	Themis Law	Inazuma Eleven GO: Light / Shadow
+52	Yule Hoarfrost	Inazuma Eleven GO: Light / Shadow
+51	Aris Tottle	Inazuma Eleven GO: Light / Shadow
+51	Auberon Ouranos	Inazuma Eleven GO: Light / Shadow
+51	Bayonet Gunne	Inazuma Eleven GO: Light / Shadow
+51	Beacon Noor	Inazuma Eleven GO: Light / Shadow
+51	Bucky Woodchuck	Inazuma Eleven GO: Light / Shadow
+51	Cinereous Slate	Inazuma Eleven GO: Light / Shadow
+51	Dar Wynne	Inazuma Eleven GO: Light / Shadow
+51	Enimaux	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+51	Matt Chetty	Inazuma Eleven GO: Light / Shadow
+51	Nixon Earlnight	Inazuma Eleven GO: Light / Shadow
+51	Nogo Sarikid	Inazuma Eleven GO: Light / Shadow
+51	Punkie Mahican	Inazuma Eleven GO: Light / Shadow
+51	Skeeter Hawk	Inazuma Eleven GO: Light / Shadow
+50	A'ddah	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	A'kra	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Abbie Sentridge	Inazuma Eleven: Victory Road
+50	Abel Bumpkin	Inazuma Eleven GO: Light / Shadow
+50	Actie Verran	Inazuma Eleven: Victory Road
+50	Adal Miramond	Inazuma Eleven: Victory Road
+50	Adelaide Plainhart	Inazuma Eleven: Victory Road
+50	Adele Lettante	Inazuma Eleven: Victory Road
+50	Aeron Rushmore	Inazuma Eleven: Victory Road
+50	Agil Surefall	Inazuma Eleven: Victory Road
+50	Ah Dackchin	Inazuma Eleven: Victory Road
+50	Aila Pavey	Inazuma Eleven: Victory Road
+50	Aimee Porteret	Inazuma Eleven: Victory Road
+50	Akela Portner	Inazuma Eleven: Victory Road
+50	Alanna Ordelyne	Inazuma Eleven: Victory Road
+50	Alara Belmont	Inazuma Eleven: Victory Road
+50	Alden Songwood	Inazuma Eleven: Victory Road
+50	Aldus Ogden	Inazuma Eleven: Victory Road
+50	Alexei Einmeister	Inazuma Eleven: Victory Road
+50	Allegra Langton	Inazuma Eleven: Victory Road
+50	Alonzo Readdie	Inazuma Eleven: Victory Road
+50	Alphonse Wreckenbach	Inazuma Eleven: Victory Road
+50	Altair Aldrin	Inazuma Eleven: Victory Road
+50	Alvaro Ventura	Inazuma Eleven: Victory Road
+50	Alyra Verselle	Inazuma Eleven: Victory Road
+50	Alzen Wasruff	Inazuma Eleven: Victory Road
+50	Amadeus Lyland	Inazuma Eleven: Victory Road
+50	Amara Myles	Inazuma Eleven: Victory Road
+50	Amita Rudd	Inazuma Eleven: Victory Road
+50	Ana Santini	Inazuma Eleven: Victory Road
+50	Aniki	Inazuma Eleven: Victory Road
+50	Annie Glenvale	Inazuma Eleven: Victory Road
+50	Aram Manton	Inazuma Eleven: Victory Road
+50	Arby Trayton	Inazuma Eleven: Victory Road
+50	Archie Medes	Inazuma Eleven GO: Light / Shadow
+50	Aretha Rumbell	Inazuma Eleven: Victory Road
+50	Argion Boneback	Inazuma Eleven: Victory Road
+50	Argus Gin	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Aria Fondue	Inazuma Eleven: Victory Road
+50	Arin Fairey	Inazuma Eleven: Victory Road
+50	Arlo Galbrash	Inazuma Eleven: Victory Road
+50	Armani Armure	Inazuma Eleven: Victory Road
+50	Art Izan	Inazuma Eleven GO: Light / Shadow
+50	Art Turner	Inazuma Eleven GO: Light / Shadow
+50	Arwena Lark	Inazuma Eleven: Victory Road
+50	Ash Cagger	Inazuma Eleven GO: Light / Shadow
+50	Ashe Connelly	Inazuma Eleven: Victory Road
+50	Asher Norwood	Inazuma Eleven: Victory Road
+50	Asuna Sugami	Inazuma Eleven: Victory Road
+50	Aubrey McCoy	Inazuma Eleven: Victory Road
+50	Audreen Slumberey	Inazuma Eleven: Victory Road
+50	Aura Tempesta	Inazuma Eleven: Victory Road
+50	Ava Ehrenreich	Inazuma Eleven: Victory Road
+50	Avan Floane	Inazuma Eleven: Victory Road
+50	Aveline Morrin	Inazuma Eleven Ares
+50	Ayla Bordaire	Inazuma Eleven: Victory Road
+50	Aylin Terpheis	Inazuma Eleven: Victory Road
+50	Azam Darjeel	Inazuma Eleven: Victory Road
+50	Azure Marcet	Inazuma Eleven: Victory Road
+50	Ballmer Netting	Inazuma Eleven: Victory Road
+50	Bam Buschutt	Inazuma Eleven: Victory Road
+50	Bang Revell	Inazuma Eleven: Victory Road
+50	Banner Weaving	Inazuma Eleven: Victory Road
+50	Barcley Dover	Inazuma Eleven: Victory Road
+50	Barley Coldholt	Inazuma Eleven: Victory Road
+50	Barnaby Livergain	Inazuma Eleven: Victory Road
+50	Barney Snellman	Inazuma Eleven: Victory Road
+50	Barrac Kuda	Inazuma Eleven: Victory Road
+50	Barrett Mistbarrow	Inazuma Eleven: Victory Road
+50	Barry Cade	Inazuma Eleven Ares
+50	Barry Tone	Inazuma Eleven GO: Light / Shadow
+50	Bartholomew Blitzer	Inazuma Eleven: Victory Road
+50	Bastian Brineford	Inazuma Eleven: Victory Road
+50	Batton Farrow	Inazuma Eleven: Victory Road
+50	Bayard Boreas	Inazuma Eleven: Victory Road
+50	Beatrice Estiletto	Inazuma Eleven: Victory Road
+50	Beatrix Hunny	Inazuma Eleven GO: Light / Shadow
+50	Bechet Ardevout	Inazuma Eleven: Victory Road
+50	Bellie Jerant	Inazuma Eleven: Victory Road
+50	Belton McGirdle	Inazuma Eleven: Victory Road
+50	Benji Near	Inazuma Eleven GO: Light / Shadow
+50	Benoni Espinoza	Inazuma Eleven: Victory Road
+50	Berdy Caster	Inazuma Eleven: Victory Road
+50	Berlinda Glitz	Inazuma Eleven: Victory Road
+50	Bernadine Banquet	Inazuma Eleven: Victory Road
+50	Beryl Granger	Inazuma Eleven: Victory Road
+50	Biijiro Onoda	Inazuma Eleven: Victory Road
+50	Blakey Itchifoot	Inazuma Eleven GO: Light / Shadow
+50	Blendon Frugel	Inazuma Eleven: Victory Road
+50	Blossom Laine	Inazuma Eleven: Victory Road
+50	Blue Cleverley	Inazuma Eleven: Victory Road
+50	Bobbie Pompon	Inazuma Eleven GO: Light / Shadow
+50	Bowen Fleurmett	Inazuma Eleven: Victory Road
+50	Bowie Buffoon	Inazuma Eleven: Victory Road
+50	Bracker Grippe	Inazuma Eleven: Victory Road
+50	Brandan Broomdorf	Inazuma Eleven: Victory Road
+50	Brandy Ryehart	Inazuma Eleven: Victory Road
+50	Bren Techner	Inazuma Eleven: Victory Road
+50	Brenae Ackermann	Inazuma Eleven: Victory Road
+50	Brianna Summing	Inazuma Eleven: Victory Road
+50	Bridget Steepen	Inazuma Eleven: Victory Road
+50	Brie Brillante	Inazuma Eleven: Victory Road
+50	Britson Farago	Inazuma Eleven: Victory Road
+50	Brooke Reedman	Inazuma Eleven: Victory Road
+50	Bunette Volane	Inazuma Eleven: Victory Road
+50	Burley Billabong	Inazuma Eleven: Victory Road
+50	Byrd Stryke	Inazuma Eleven GO: Light / Shadow
+50	Caddy Chamomile	Inazuma Eleven: Victory Road
+50	Caellum Orison	Inazuma Eleven: Victory Road
+50	Calem Backstrom	Inazuma Eleven: Victory Road
+50	Calina Breezer	Inazuma Eleven: Victory Road
+50	Calix Virtus	Inazuma Eleven: Victory Road
+50	Callista Norton	Inazuma Eleven: Victory Road
+50	Calvin Sixwood	Inazuma Eleven: Victory Road
+50	Candace Mardipanz	Inazuma Eleven: Victory Road
+50	Cane Fangley	Inazuma Eleven: Victory Road
+50	Capricia Saiz	Inazuma Eleven: Victory Road
+50	Carlisle Laimlight	Inazuma Eleven: Victory Road
+50	Carly Veneer	Inazuma Eleven: Victory Road
+50	Carole Meine	Inazuma Eleven: Victory Road
+50	Cash Tempest	Inazuma Eleven GO: Light / Shadow
+50	Casper Forman	Inazuma Eleven: Victory Road
+50	Caspian Hearken	Inazuma Eleven: Victory Road
+50	Cassia Bladecroft	Inazuma Eleven: Victory Road
+50	Cassiel Longstaff	Inazuma Eleven: Victory Road
+50	Castor Fatica	Inazuma Eleven: Victory Road
+50	Catalina Riven	Inazuma Eleven: Victory Road
+50	Cecilia Alabaster	Inazuma Eleven: Victory Road
+50	Cecily Noire	Inazuma Eleven: Victory Road
+50	Ceram Longicorn	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Charlet Namora	Inazuma Eleven: Victory Road
+50	Charlotte Graceslowe	Inazuma Eleven: Victory Road
+50	Charr Lightning	Inazuma Eleven GO: Light / Shadow
+50	Chat Baltauk	Inazuma Eleven: Victory Road
+50	Chaunce Gambell	Inazuma Eleven: Victory Road
+50	Chayce Golana	Inazuma Eleven: Victory Road
+50	Cheery Allende	Inazuma Eleven: Victory Road
+50	Chesney Horse	Inazuma Eleven Ares
+50	Chiana Fielder	Inazuma Eleven: Victory Road
+50	Choco Racketfeld	Inazuma Eleven: Victory Road
+50	Cid Drewend	Inazuma Eleven: Victory Road
+50	Circe Roundella	Inazuma Eleven: Victory Road
+50	Clarissa Gimmich	Inazuma Eleven: Victory Road
+50	Claudette Clackenoff	Inazuma Eleven: Victory Road
+50	Cleara Sounds	Inazuma Eleven: Victory Road
+50	Cleon Balogh	Inazuma Eleven: Victory Road
+50	Clyde Dalen	Inazuma Eleven: Victory Road
+50	Cobb Hightail	Inazuma Eleven: Victory Road
+50	Coby Cogsworth	Inazuma Eleven: Victory Road
+50	Coco Lajoie	Inazuma Eleven: Victory Road
+50	Cocoa Bounce	Inazuma Eleven: Victory Road
+50	Codey Presto	Inazuma Eleven: Victory Road
+50	Cognus Sention	Inazuma Eleven: Victory Road
+50	Colin Urlane	Inazuma Eleven GO: Light / Shadow
+50	Colleen Evenholm	Inazuma Eleven: Victory Road
+50	Colm Dawdlin	Inazuma Eleven: Victory Road
+50	Colter Fairburn	Inazuma Eleven: Victory Road
+50	Consy Gin	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Cora Inkton	Inazuma Eleven: Victory Road
+50	Coraline Quisittor	Inazuma Eleven: Victory Road
+50	Corday Dremin	Inazuma Eleven: Victory Road
+50	Cordelia Collison	Inazuma Eleven: Victory Road
+50	Cornelia Hoopett	Inazuma Eleven: Victory Road
+50	Cornelius Roes	Inazuma Eleven GO: Light / Shadow
+50	Corwin Lockhart	Inazuma Eleven: Victory Road
+50	Corwin Lumen	Inazuma Eleven Ares
+50	Cosette Lyricotte	Inazuma Eleven: Victory Road
+50	Cosmo Starward	Inazuma Eleven: Victory Road
+50	Credence Throwe	Inazuma Eleven: Victory Road
+50	Cressida Octavia	Inazuma Eleven: Victory Road
+50	Crest Vertall	Inazuma Eleven: Victory Road
+50	Cristensen Blance	Inazuma Eleven: Victory Road
+50	Crow Icarus	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Culinaro Brons	Inazuma Eleven: Victory Road
+50	Curia Caldwell	Inazuma Eleven: Victory Road
+50	Curven Rallye	Inazuma Eleven: Victory Road
+50	Cuthbert Obelidge	Inazuma Eleven: Victory Road
+50	Cyrus Veil	Inazuma Eleven: Victory Road
+50	Damian Stonewell	Inazuma Eleven: Victory Road
+50	Damion Duform	Inazuma Eleven: Victory Road
+50	Danica Wynn	Inazuma Eleven: Victory Road
+50	Darrell Dignard	Inazuma Eleven: Victory Road
+50	Dart H. Cylon	Inazuma Eleven GO: Light / Shadow
+50	Dasher Ballard	Inazuma Eleven: Victory Road
+50	Dashiell Fass	Inazuma Eleven: Victory Road
+50	Davey Lockers	Inazuma Eleven: Victory Road
+50	Davis Tarvish	Inazuma Eleven: Victory Road
+50	Dazziel Spinwick	Inazuma Eleven: Victory Road
+50	Deacon Pewter	Inazuma Eleven: Victory Road
+50	Diana Whispervelt	Inazuma Eleven: Victory Road
+50	Dias Mondragon	Inazuma Eleven GO: Light / Shadow
+50	Didar Valmont	Inazuma Eleven: Victory Road
+50	Dina Kingston	Inazuma Eleven: Victory Road
+50	Dirk Anlace	Inazuma Eleven GO: Light / Shadow
+50	Divar Deepwell	Inazuma Eleven: Victory Road
+50	Dizzy Fumbleton	Inazuma Eleven: Victory Road
+50	Domino Guerrera	Inazuma Eleven: Victory Road
+50	Donovan Brasswagon	Inazuma Eleven: Victory Road
+50	Douglass Serve	Inazuma Eleven: Victory Road
+50	Draven Savager	Inazuma Eleven: Victory Road
+50	Dreamer Havenridge	Inazuma Eleven: Victory Road
+50	Drew Serkell	Inazuma Eleven GO: Light / Shadow
+50	Drewey Fournell	Inazuma Eleven: Victory Road
+50	Dry Karwack	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Duarte Wilde	Inazuma Eleven: Victory Road
+50	Dunk Highfield	Inazuma Eleven: Victory Road
+50	Dyne Amic	Inazuma Eleven: Victory Road
+50	Eames Rapport	Inazuma Eleven: Victory Road
+50	Eamond Everwing	Inazuma Eleven Ares
+50	Ecole Linwood	Inazuma Eleven: Victory Road
+50	Eddi Losse	Inazuma Eleven: Victory Road
+50	Eden Snowbell	Inazuma Eleven: Victory Road
+50	Edgard Loathe	Inazuma Eleven: Victory Road
+50	Edith Endenwald	Inazuma Eleven: Victory Road
+50	Edmin Streator	Inazuma Eleven: Victory Road
+50	Edmund Boon	Inazuma Eleven: Victory Road
+50	Edton Prentt	Inazuma Eleven: Victory Road
+50	Edvan Trodden	Inazuma Eleven: Victory Road
+50	Eilidh Innes	Inazuma Eleven: Victory Road
+50	Eldon Compayne	Inazuma Eleven: Victory Road
+50	Eli Hoopsen	Inazuma Eleven: Victory Road
+50	Elian Kitronic	Inazuma Eleven: Victory Road
+50	Ellie Fumble	Inazuma Eleven: Victory Road
+50	Elon Entremet	Inazuma Eleven: Victory Road
+50	Elric Spiech	Inazuma Eleven: Victory Road
+50	Emery Hillmere	Inazuma Eleven: Victory Road
+50	Emi Blanchett	Inazuma Eleven: Victory Road
+50	Emil Tait	Inazuma Eleven: Victory Road
+50	Emory Plainwood	Inazuma Eleven: Victory Road
+50	Enna Flashette	Inazuma Eleven: Victory Road
+50	Erina Haberdash	Inazuma Eleven: Victory Road
+50	Ernest Etson	Inazuma Eleven GO: Light / Shadow
+50	Ernesta Beauregard	Inazuma Eleven: Victory Road
+50	Esteban Range	Inazuma Eleven GO: Light / Shadow
+50	Eugenio Provost	Inazuma Eleven: Victory Road
+50	Evander Greenvale	Inazuma Eleven: Victory Road
+50	Eviden Tracer	Inazuma Eleven: Victory Road
+50	Evon Newground	Inazuma Eleven: Victory Road
+50	Ezekiel Gravendirge	Inazuma Eleven: Victory Road
+50	Ezra Bachmann	Inazuma Eleven: Victory Road
+50	Ezrail Corbell	Inazuma Eleven: Victory Road
+50	Fabricius Cator	Inazuma Eleven: Victory Road
+50	Fang Arzola	Inazuma Eleven: Victory Road
+50	Farah Tigressa	Inazuma Eleven: Victory Road
+50	Faris Creed	Inazuma Eleven: Victory Road
+50	Farran Corsa	Inazuma Eleven: Victory Road
+50	Felicia Felton	Inazuma Eleven: Victory Road
+50	Feodor Wayte	Inazuma Eleven: Victory Road
+50	Ferdy Fenwick	Inazuma Eleven: Victory Road
+50	Fergat Silverpine	Inazuma Eleven: Victory Road
+50	Feriando Hidery	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Fermin Dealitz	Inazuma Eleven: Victory Road
+50	Ferron Rockfort	Inazuma Eleven: Victory Road
+50	Fifi Frostkin	Inazuma Eleven: Victory Road
+50	Figgo Balpark	Inazuma Eleven: Victory Road
+50	Finck Zaplan	Inazuma Eleven: Victory Road
+50	Finley Brooks	Inazuma Eleven: Victory Road
+50	Finn Boyle	Inazuma Eleven GO: Light / Shadow
+50	Finnard Grit	Inazuma Eleven: Victory Road
+50	Finnes Grapplefeld	Inazuma Eleven: Victory Road
+50	Fiona Leroux	Inazuma Eleven: Victory Road
+50	Fitzbon Vivant	Inazuma Eleven: Victory Road
+50	Fizz Kablooey	Inazuma Eleven: Victory Road
+50	Flanko Midspringle	Inazuma Eleven: Victory Road
+50	Flash Lighton	Inazuma Eleven: Victory Road
+50	Flaurine Woodwind	Inazuma Eleven: Victory Road
+50	Floyn Circuits	Inazuma Eleven: Victory Road
+50	Focas Quayle	Inazuma Eleven: Victory Road
+50	Foster Bracewell	Inazuma Eleven: Victory Road
+50	Fouad Togenick	Inazuma Eleven: Victory Road
+50	Francesca Fintootle	Inazuma Eleven: Victory Road
+50	Francis Shoe	Inazuma Eleven GO: Light / Shadow
+50	Frey Fielding	Inazuma Eleven Ares
+50	Frey Granzburn	Inazuma Eleven: Victory Road
+50	Frosty Patissier	Inazuma Eleven GO: Light / Shadow
+50	Fuyo Catcher	Inazuma Eleven: Victory Road
+50	Gael Vehemaint	Inazuma Eleven: Victory Road
+50	Gaffer Mason	Inazuma Eleven Ares
+50	Galina Chilvers	Inazuma Eleven: Victory Road
+50	Garrison Hayfield	Inazuma Eleven: Victory Road
+50	Garvin Cliffmarch	Inazuma Eleven Ares
+50	Gavin Mallory	Inazuma Eleven: Victory Road
+50	Gemma Coombs	Inazuma Eleven: Victory Road
+50	Gentino Sorella	Inazuma Eleven: Victory Road
+50	Geri Spears	Inazuma Eleven: Victory Road
+50	Gibson Forte	Inazuma Eleven: Victory Road
+50	Gideon Poe	Inazuma Eleven Ares
+50	Gilbert Kraft	Inazuma Eleven: Victory Road
+50	Gildred Gainstead	Inazuma Eleven: Victory Road
+50	Giles Farmer	Inazuma Eleven Ares
+50	Giovanni Buston	Inazuma Eleven: Victory Road
+50	Giselle Roque	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Gloria Somdenn	Inazuma Eleven: Victory Road
+50	Godfrey Shahmann	Inazuma Eleven: Victory Road
+50	Gon Vyrall	Inazuma Eleven: Victory Road
+50	Grace Starlet	Inazuma Eleven: Victory Road
+50	Graye Earlnest	Inazuma Eleven: Victory Road
+50	Grayson Tiltwood	Inazuma Eleven: Victory Road
+50	Greef Lonbrusch	Inazuma Eleven: Victory Road
+50	Griffin Fastwell	Inazuma Eleven: Victory Road
+50	Grotley Bogwash	Inazuma Eleven Ares
+50	Grub Munsch	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Gusmin Strelbard	Inazuma Eleven: Victory Road
+50	Gusto Reitonly	Inazuma Eleven: Victory Road
+50	Gwen Slinga	Inazuma Eleven GO: Light / Shadow
+50	Habib Liomont	Inazuma Eleven: Victory Road
+50	Hanah Keller	Inazuma Eleven: Victory Road
+50	Hank Saw	Inazuma Eleven GO: Light / Shadow
+50	Hanz Boll	Inazuma Eleven: Victory Road
+50	Hapleigh Mistakian	Inazuma Eleven: Victory Road
+50	Hardan Kempton	Inazuma Eleven: Victory Road
+50	Harold Oldings	Inazuma Eleven GO: Light / Shadow
+50	Harolde Narcissus	Inazuma Eleven: Victory Road
+50	Harrey Tagebard	Inazuma Eleven: Victory Road
+50	Harris Gridley	Inazuma Eleven: Victory Road
+50	Hazel Woodrow	Inazuma Eleven: Victory Road
+50	Hazlo Prophyle	Inazuma Eleven: Victory Road
+50	He Liu	Inazuma Eleven: Victory Road
+50	Healan Masson	Inazuma Eleven: Victory Road
+50	Heathcliff Humbold	Inazuma Eleven: Victory Road
+50	Heather Lovella	Inazuma Eleven: Victory Road
+50	Hedrick Wilspin	Inazuma Eleven: Victory Road
+50	Heezbie Heindyu	Inazuma Eleven GO: Light / Shadow
+50	Helen Deavor	Inazuma Eleven: Victory Road
+50	Helena Harwood	Inazuma Eleven Ares
+50	Henrietta Kettingham	Inazuma Eleven: Victory Road
+50	Hercule Gaillard	Inazuma Eleven: Victory Road
+50	Hernan Rippett	Inazuma Eleven: Victory Road
+50	Heron Champs	Inazuma Eleven: Victory Road
+50	Hexine Cantation	Inazuma Eleven: Victory Road
+50	Hiatt Heddon	Inazuma Eleven: Victory Road
+50	Hildy Tattleswell	Inazuma Eleven: Victory Road
+50	Histrion Etcher	Inazuma Eleven: Victory Road
+50	Hobie Chartwood	Inazuma Eleven: Victory Road
+50	Hop Sadler	Inazuma Eleven: Victory Road
+50	Hope Astor	Inazuma Eleven: Victory Road
+50	Horatio Tickner	Inazuma Eleven: Victory Road
+50	Hovard Schulder	Inazuma Eleven: Victory Road
+50	Hulk Flounder	Inazuma Eleven GO: Light / Shadow
+50	Ian Spike	Inazuma Eleven GO: Light / Shadow
+50	Iggy Motte	Inazuma Eleven Ares
+50	Ignacio Gerhardt	Inazuma Eleven: Victory Road
+50	Inga Calmari	Inazuma Eleven: Victory Road
+50	Iris Nightwood	Inazuma Eleven: Victory Road
+50	Iro Armussel	Inazuma Eleven: Victory Road
+50	Isanna Countenford	Inazuma Eleven: Victory Road
+50	Isolde Bourgeon	Inazuma Eleven: Victory Road
+50	Ivar Trialton	Inazuma Eleven: Victory Road
+50	Ivo Woodward	Inazuma Eleven: Victory Road
+50	Ivy Celeste	Inazuma Eleven: Victory Road
+50	Iwan Gahana	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Iza Improvelli	Inazuma Eleven: Victory Road
+50	Izekiel Truth	Inazuma Eleven: Victory Road
+50	Jack Sawyer	Inazuma Eleven Ares
+50	Jackie Mulligan	Inazuma Eleven: Victory Road
+50	Jackson Bover	Inazuma Eleven: Victory Road
+50	Jagur Meister	Inazuma Eleven GO: Light / Shadow
+50	Jakell Wardly	Inazuma Eleven: Victory Road
+50	Jakob Serveraw	Inazuma Eleven: Victory Road
+50	Janet Hollilocks	Inazuma Eleven: Victory Road
+50	Jaslyn Warbleton	Inazuma Eleven: Victory Road
+50	Jasper Chatterly	Inazuma Eleven: Victory Road
+50	Javor Bonnaire	Inazuma Eleven: Victory Road
+50	Jaxon Taggart	Inazuma Eleven: Victory Road
+50	Jayce Chorden	Inazuma Eleven: Victory Road
+50	Jayden Durance	Inazuma Eleven: Victory Road
+50	Jella Fisker	Inazuma Eleven: Victory Road
+50	Jensen Nariopoulos	Inazuma Eleven: Victory Road
+50	Jeremy Yung	Inazuma Eleven: Victory Road
+50	Jerome Knight	Inazuma Eleven: Victory Road
+50	Jester Biggs	Inazuma Eleven: Victory Road
+50	Jett Allegri	Inazuma Eleven: Victory Road
+50	Jewelyn Plunkett	Inazuma Eleven: Victory Road
+50	Jodi Green	Inazuma Eleven Ares
+50	Johann Storm	Inazuma Eleven GO: Light / Shadow
+50	Josephine	Inazuma Eleven: Victory Road
+50	Joyce Deckard	Inazuma Eleven: Victory Road
+50	Jubilee Meriday	Inazuma Eleven: Victory Road
+50	Judeau Garb	Inazuma Eleven: Victory Road
+50	Judis Nitcher	Inazuma Eleven: Victory Road
+50	Julietta Belamy	Inazuma Eleven: Victory Road
+50	Juniper Cushionne	Inazuma Eleven: Victory Road
+50	Justine Gardenet	Inazuma Eleven: Victory Road
+50	KOTA	Inazuma Eleven: Victory Road
+50	Kairo Reaser	Inazuma Eleven: Victory Road
+50	Kali Seaborn	Inazuma Eleven: Victory Road
+50	Kara Okenridge	Inazuma Eleven: Victory Road
+50	Karina Rosenqueen	Inazuma Eleven: Victory Road
+50	Kata Caballo	Inazuma Eleven: Victory Road
+50	Keira Donnell	Inazuma Eleven: Victory Road
+50	Kellan Beatley	Inazuma Eleven: Victory Road
+50	Kendra Pierce	Inazuma Eleven: Victory Road
+50	Kenneth Frostner	Inazuma Eleven: Victory Road
+50	Keyston Typewright	Inazuma Eleven: Victory Road
+50	Kieran Knavenly	Inazuma Eleven: Victory Road
+50	Kipp Sycamore	Inazuma Eleven: Victory Road
+50	Kipper Marino	Inazuma Eleven: Victory Road
+50	Kippoji Ani	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Knox Loxley	Inazuma Eleven Ares
+50	Kohara Staley	Inazuma Eleven: Victory Road
+50	Krome Tallic	Inazuma Eleven: Victory Road
+50	Kujira Torikawa	Inazuma Eleven: Victory Road
+50	Kurtis Loafinn	Inazuma Eleven: Victory Road
+50	Kurtz Armishaw	Inazuma Eleven: Victory Road
+50	Kye Sendon	Inazuma Eleven: Victory Road
+50	Kyle Flaggard	Inazuma Eleven: Victory Road
+50	Lace Tangler	Inazuma Eleven: Victory Road
+50	Lachlan Hartwood	Inazuma Eleven: Victory Road
+50	Landon Crosser	Inazuma Eleven: Victory Road
+50	Landric Delphin	Inazuma Eleven: Victory Road
+50	Laurence Stumbleton	Inazuma Eleven: Victory Road
+50	Lawrence Leepson	Inazuma Eleven GO: Light / Shadow
+50	Lazaro Coveton	Inazuma Eleven: Victory Road
+50	Leander Courtman	Inazuma Eleven: Victory Road
+50	Leero Pard	Inazuma Eleven: Victory Road
+50	Lesath Tine	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Lester Bawlund	Inazuma Eleven: Victory Road
+50	Leston Thoreau	Inazuma Eleven: Victory Road
+50	Lev Langvil	Inazuma Eleven: Victory Road
+50	Levy Vales	Inazuma Eleven: Victory Road
+50	Liam Tossarawn	Inazuma Eleven: Victory Road
+50	Lila Glosswood	Inazuma Eleven: Victory Road
+50	Lilia Charmont	Inazuma Eleven: Victory Road
+50	Lindalyn Berny	Inazuma Eleven: Victory Road
+50	Link Whitstone	Inazuma Eleven: Victory Road
+50	Linton Judson	Inazuma Eleven: Victory Road
+50	Lior Morrissey	Inazuma Eleven: Victory Road
+50	Liron Suesskind	Inazuma Eleven: Victory Road
+50	Lisa Lovetluke	Inazuma Eleven: Victory Road
+50	Liselotte Heartsway	Inazuma Eleven: Victory Road
+50	Lita Vault	Inazuma Eleven: Victory Road
+50	Livia Marsquall	Inazuma Eleven: Victory Road
+50	Lockin Somnal	Inazuma Eleven: Victory Road
+50	Lorcan Oxfield	Inazuma Eleven: Victory Road
+50	Lorenzo Dellart	Inazuma Eleven: Victory Road
+50	Lotus	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Louise Basson	Inazuma Eleven: Victory Road
+50	Lucan Thorpe	Inazuma Eleven GO: Light / Shadow
+50	Luceus Cloudstrider	Inazuma Eleven: Victory Road
+50	Ludeau	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Lydia Trailwood	Inazuma Eleven: Victory Road
+50	Lyla Loveland	Inazuma Eleven: Victory Road
+50	Lyra Nazar	Inazuma Eleven: Victory Road
+50	Lysander Trimore	Inazuma Eleven: Victory Road
+50	Machaela Thevert	Inazuma Eleven: Victory Road
+50	Macy Drapeley	Inazuma Eleven: Victory Road
+50	Madeline Milke	Inazuma Eleven: Victory Road
+50	Mako Carcher	Inazuma Eleven: Victory Road
+50	Manila Brickit	Inazuma Eleven: Victory Road
+50	Manni Lamasque	Inazuma Eleven: Victory Road
+50	Manon Matopia	Inazuma Eleven: Victory Road
+50	Marcel Leapman	Inazuma Eleven: Victory Road
+50	Marcus Maan	Inazuma Eleven GO: Light / Shadow
+50	Margo Versier	Inazuma Eleven: Victory Road
+50	Maris Hollowwood	Inazuma Eleven: Victory Road
+50	Marius Harlow	Inazuma Eleven: Victory Road
+50	Marjorette Pompom	Inazuma Eleven: Victory Road
+50	Marjorie Piperplume	Inazuma Eleven: Victory Road
+50	Marlin Sharkey	Inazuma Eleven: Victory Road
+50	Masala Mettler	Inazuma Eleven: Victory Road
+50	Massimo Donati	Inazuma Eleven Ares
+50	Mateo Potensio	Inazuma Eleven: Victory Road
+50	Matilde Pendlebury	Inazuma Eleven: Victory Road
+50	Maxter Gin	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	May Fayeux	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Mayen Harmet	Inazuma Eleven: Victory Road
+50	Medwin Silvers	Inazuma Eleven: Victory Road
+50	Meg Imai	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Megal O'Donn	Inazuma Eleven: Victory Road
+50	Megpie O'Neering	Inazuma Eleven: Victory Road
+50	Memo Rize	Inazuma Eleven: Victory Road
+50	Merrick Seawell	Inazuma Eleven Ares
+50	Mesa Bute	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Micco Chantelle	Inazuma Eleven: Victory Road
+50	Mickey Schmitt	Inazuma Eleven GO: Light / Shadow
+50	Mika Upton	Inazuma Eleven: Victory Road
+50	Millicent Vociere	Inazuma Eleven: Victory Road
+50	Mina Veyance	Inazuma Eleven: Victory Road
+50	Minerva Elderbright	Inazuma Eleven: Victory Road
+50	Minna Smallwood	Inazuma Eleven: Victory Road
+50	Mint Royle	Inazuma Eleven GO: Light / Shadow
+50	Minty Shuttlebrook	Inazuma Eleven: Victory Road
+50	Mira Fiendish	Inazuma Eleven: Victory Road
+50	Mira Lysander	Inazuma Eleven: Victory Road
+50	Mireille Modelle	Inazuma Eleven: Victory Road
+50	Miriam Masheene	Inazuma Eleven: Victory Road
+50	Mirko Harding	Inazuma Eleven: Victory Road
+50	Misia Cheveuse	Inazuma Eleven: Victory Road
+50	Misty Aul	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Moby Tidbitt	Inazuma Eleven: Victory Road
+50	Monica Kinbird	Inazuma Eleven: Victory Road
+50	Montaña Tábano	Inazuma Eleven GO: Light / Shadow
+50	Montgomery Marchand	Inazuma Eleven: Victory Road
+50	Montoodle Wixley	Inazuma Eleven: Victory Road
+50	Mora Grimmoir	Inazuma Eleven: Victory Road
+50	Morrigan Shutterly	Inazuma Eleven: Victory Road
+50	Murray Hollowpot	Inazuma Eleven: Victory Road
+50	Nadia Watershed	Inazuma Eleven: Victory Road
+50	Nance Meridian	Inazuma Eleven: Victory Road
+50	Nasser Pryce	Inazuma Eleven: Victory Road
+50	Nathaniel Whitewood	Inazuma Eleven: Victory Road
+50	Naya Prism	Inazuma Eleven: Victory Road
+50	Nelvin Dustrie	Inazuma Eleven: Victory Road
+50	Nero Night	Inazuma Eleven GO: Light / Shadow
+50	Nettie Neuralyn	Inazuma Eleven: Victory Road
+50	Neve Paisley	Inazuma Eleven: Victory Road
+50	Newman Wiford	Inazuma Eleven: Victory Road
+50	Nico Kensee	Inazuma Eleven: Victory Road
+50	Nicolas Pirrant	Inazuma Eleven: Victory Road
+50	Niles Gawkerson	Inazuma Eleven: Victory Road
+50	Niro Vannaburg	Inazuma Eleven: Victory Road
+50	Nivea Etoile	Inazuma Eleven: Victory Road
+50	Noah Nymous	Inazuma Eleven GO: Light / Shadow
+50	Noelle Harmon	Inazuma Eleven: Victory Road
+50	Nolan Ashby	Inazuma Eleven: Victory Road
+50	Norah Noshawn	Inazuma Eleven: Victory Road
+50	Norah Queensby	Inazuma Eleven: Victory Road
+50	Norma Paranon	Inazuma Eleven: Victory Road
+50	Normon Peeveton	Inazuma Eleven: Victory Road
+50	Nova Holloway	Inazuma Eleven: Victory Road
+50	Octavia Carroll	Inazuma Eleven: Victory Road
+50	Octavian Da Lua	Inazuma Eleven: Victory Road
+50	Odell Farley	Inazuma Eleven: Victory Road
+50	Olan Ackroyd	Inazuma Eleven: Victory Road
+50	Olivier Gourmand	Inazuma Eleven: Victory Road
+50	Oralyn Everfable	Inazuma Eleven: Victory Road
+50	Ord Ayshus	Inazuma Eleven GO: Light / Shadow
+50	Ordin Scriben	Inazuma Eleven: Victory Road
+50	Orel Knighter	Inazuma Eleven GO: Light / Shadow
+50	Orin Wildwood	Inazuma Eleven: Victory Road
+50	Orlando Sterlight	Inazuma Eleven: Victory Road
+50	Oscar	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Ottis Quisley	Inazuma Eleven: Victory Road
+50	Ouijane Boarden	Inazuma Eleven: Victory Road
+50	Pacey Hawker	Inazuma Eleven Ares
+50	Paco Dermott	Inazuma Eleven GO: Light / Shadow
+50	Papilla Revert	Inazuma Eleven: Victory Road
+50	Paris Sight	Inazuma Eleven GO: Light / Shadow
+50	Patrice Kampanee	Inazuma Eleven: Victory Road
+50	Pattie Whitfield	Inazuma Eleven: Victory Road
+50	Paxton Plumfield	Inazuma Eleven: Victory Road
+50	Penelope Mozartin	Inazuma Eleven: Victory Road
+50	Pennie Pound	Inazuma Eleven: Victory Road
+50	Pentra Chek	Inazuma Eleven GO: Light / Shadow
+50	Petra Cornerstone	Inazuma Eleven: Victory Road
+50	Phoebe Soarsky	Inazuma Eleven: Victory Road
+50	Pierce Castleton	Inazuma Eleven: Victory Road
+50	Pietro Olley	Inazuma Eleven: Victory Road
+50	Pillan Hallstead	Inazuma Eleven: Victory Road
+50	Pina Propp	Inazuma Eleven: Victory Road
+50	Pinn Persica	Inazuma Eleven: Victory Road
+50	Plato Mail	Inazuma Eleven GO: Light / Shadow
+50	Plume Hathaway	Inazuma Eleven: Victory Road
+50	Ponny Grace	Inazuma Eleven: Victory Road
+50	Pradip Lurning	Inazuma Eleven: Victory Road
+50	Praiseton Strongshout	Inazuma Eleven: Victory Road
+50	Preston Digitate	Inazuma Eleven GO: Light / Shadow
+50	Pristin Florynce	Inazuma Eleven: Victory Road
+50	Proteus Flavout	Inazuma Eleven: Victory Road
+50	Puerita Cakeley	Inazuma Eleven: Victory Road
+50	Queintas Quillmere	Inazuma Eleven Ares
+50	Rafton Calmers	Inazuma Eleven: Victory Road
+50	Ralya Chersey	Inazuma Eleven: Victory Road
+50	Randon Datta	Inazuma Eleven: Victory Road
+50	Randy Teastock	Inazuma Eleven: Victory Road
+50	Ravyn Grooves	Inazuma Eleven: Victory Road
+50	Raya Sixstring	Inazuma Eleven: Victory Road
+50	Raymond Galak	Inazuma Eleven: Victory Road
+50	Readon Booke	Inazuma Eleven: Victory Road
+50	Recco Rectenwald	Inazuma Eleven: Victory Road
+50	Regis Tunesmith	Inazuma Eleven: Victory Road
+50	Renee Sirensong	Inazuma Eleven: Victory Road
+50	Res Ord	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Rex Less	Inazuma Eleven GO: Light / Shadow
+50	Rhianna Wardholdt	Inazuma Eleven: Victory Road
+50	Rhys Semanrime	Inazuma Eleven GO: Light / Shadow
+50	Ricemond Chowen	Inazuma Eleven: Victory Road
+50	Richter Poole	Inazuma Eleven: Victory Road
+50	Rick Wall	Inazuma Eleven Ares
+50	Ricky Regomen	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Rico Falsettis	Inazuma Eleven: Victory Road
+50	Ripley Swaydon	Inazuma Eleven: Victory Road
+50	Rita Bloggs	Inazuma Eleven GO: Light / Shadow
+50	Rith McCal	Inazuma Eleven GO: Light / Shadow
+50	Rockin Sunshaide	Inazuma Eleven: Victory Road
+50	Rockson Grohl	Inazuma Eleven: Victory Road
+50	Rocky Hardcastle	Inazuma Eleven Ares
+50	Roderick Sawsbury	Inazuma Eleven: Victory Road
+50	Rolanda Tempest	Inazuma Eleven GO: Light / Shadow
+50	Romain Romanze	Inazuma Eleven: Victory Road
+50	Romica Glimmerly	Inazuma Eleven: Victory Road
+50	Ronan Strongwood	Inazuma Eleven: Victory Road
+50	Rondo Harmond	Inazuma Eleven: Victory Road
+50	Rowland Brightwood	Inazuma Eleven: Victory Road
+50	Roxy Roarke	Inazuma Eleven: Victory Road
+50	Ruckus Dinglestar	Inazuma Eleven: Victory Road
+50	Rudgar Dennings	Inazuma Eleven: Victory Road
+50	Rufery Faire	Inazuma Eleven: Victory Road
+50	Russ Radcliff	Inazuma Eleven: Victory Road
+50	Ruy Roosalot	Inazuma Eleven: Victory Road
+50	Ryden Waverley	Inazuma Eleven: Victory Road
+50	Ryker Strive	Inazuma Eleven: Victory Road
+50	Rylan Spiker	Inazuma Eleven: Victory Road
+50	Sabine Jellis	Inazuma Eleven: Victory Road
+50	Sadley Lonsom	Inazuma Eleven: Victory Road
+50	Safine Papillonia	Inazuma Eleven: Victory Road
+50	Sahl Saltzman	Inazuma Eleven: Victory Road
+50	Salpida Longwheel	Inazuma Eleven: Victory Road
+50	Sami Wampovich	Inazuma Eleven: Victory Road
+50	Sandi Bay	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Santi Lite	Inazuma Eleven: Victory Road
+50	Sara Lyle	Inazuma Eleven: Victory Road
+50	Sas	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Seb Rosa	Inazuma Eleven GO: Light / Shadow
+50	Selen Dippity	Inazuma Eleven: Victory Road
+50	Selena Sopralis	Inazuma Eleven: Victory Road
+50	Selina Goldpyre	Inazuma Eleven: Victory Road
+50	Seon Gulliver	Inazuma Eleven: Victory Road
+50	Seph T. Forst	Inazuma Eleven: Victory Road
+50	Serene Goldwell	Inazuma Eleven: Victory Road
+50	Sett Lightning	Inazuma Eleven GO: Light / Shadow
+50	Seyon Shore	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Shawl Creedstern	Inazuma Eleven: Victory Road
+50	Shena Ennigans	Inazuma Eleven: Victory Road
+50	Shiryu Hanabusa	Inazuma Eleven: Victory Road
+50	Sienna Fairborn	Inazuma Eleven: Victory Road
+50	Silky Fersken	Inazuma Eleven: Victory Road
+50	Singer Long	Inazuma Eleven GO: Light / Shadow
+50	Slater Verbenbaum	Inazuma Eleven: Victory Road
+50	Smarty	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Smiles Thrussell	Inazuma Eleven: Victory Road
+50	Somnal Brightmore	Inazuma Eleven: Victory Road
+50	Sona Sondheim	Inazuma Eleven: Victory Road
+50	Sonata Cherub	Inazuma Eleven: Victory Road
+50	Sophia Goston	Inazuma Eleven: Victory Road
+50	Soria Bordeau	Inazuma Eleven: Victory Road
+50	Starry Durant	Inazuma Eleven: Victory Road
+50	Stellan Checkman	Inazuma Eleven: Victory Road
+50	Sten Fanborough	Inazuma Eleven: Victory Road
+50	Stouton Savant	Inazuma Eleven: Victory Road
+50	Stratos Merrill	Inazuma Eleven: Victory Road
+50	Suchart Chaowarat	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Sylas Saxton	Inazuma Eleven: Victory Road
+50	Synch Rogram	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Talia Jester	Inazuma Eleven: Victory Road
+50	Talken Bigby	Inazuma Eleven: Victory Road
+50	Tally McIntosh	Inazuma Eleven: Victory Road
+50	Tarvon Runnel	Inazuma Eleven Ares
+50	Taxter Coilschmidt	Inazuma Eleven: Victory Road
+50	Teagan Leafhart	Inazuma Eleven: Victory Road
+50	Tempest Liebkind	Inazuma Eleven: Victory Road
+50	Tendance Chausefutt	Inazuma Eleven: Victory Road
+50	Tenison Onsera	Inazuma Eleven: Victory Road
+50	Teodorus Toxsin	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Terra Hillcroft	Inazuma Eleven: Victory Road
+50	Terracotta Warrior 1	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Tessa Rapperton	Inazuma Eleven: Victory Road
+50	Thalia Petras	Inazuma Eleven: Victory Road
+50	Theo Divine	Inazuma Eleven GO: Light / Shadow
+50	Thompson Hummings	Inazuma Eleven: Victory Road
+50	Tiffany Fencourt	Inazuma Eleven: Victory Road
+50	Timmit Bower	Inazuma Eleven: Victory Road
+50	Tina Hopkins	Inazuma Eleven: Victory Road
+50	Tish Badum	Inazuma Eleven GO: Light / Shadow
+50	Tito De Core	Inazuma Eleven: Victory Road
+50	Tobias Thumpern	Inazuma Eleven: Victory Road
+50	Tobin Tempelhof	Inazuma Eleven: Victory Road
+50	Torric Brawnstone	Inazuma Eleven: Victory Road
+50	Torwyn Endeavor	Inazuma Eleven: Victory Road
+50	Trace Combe	Inazuma Eleven: Victory Road
+50	Trad Askenburg	Inazuma Eleven: Victory Road
+50	Trane Levitt	Inazuma Eleven: Victory Road
+50	Trappy Zeum	Inazuma Eleven GO: Light / Shadow
+50	Trebor Donders	Inazuma Eleven: Victory Road
+50	Trew Talif	Inazuma Eleven: Victory Road
+50	Trey Faste	Inazuma Eleven GO: Light / Shadow
+50	Trice Topper	Inazuma Eleven Ares
+50	Trip Cresta	Inazuma Eleven: Victory Road
+50	Tris Baylor	Inazuma Eleven: Victory Road
+50	Tristan Brookwood	Inazuma Eleven: Victory Road
+50	Trix Rosenblum	Inazuma Eleven: Victory Road
+50	Trixie Bren	Inazuma Eleven: Victory Road
+50	Tuff Weedon	Inazuma Eleven GO: Light / Shadow
+50	Tufton Frizzell	Inazuma Eleven: Victory Road
+50	Tulip	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Tyko Wondo	Inazuma Eleven GO: Light / Shadow
+50	Udom Kaochuea	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Uriah Goldfield	Inazuma Eleven: Victory Road
+50	Valentine Lovejoy	Inazuma Eleven: Victory Road
+50	Vane Nishmont	Inazuma Eleven: Victory Road
+50	Vearn Dashwood	Inazuma Eleven: Victory Road
+50	Verdy Golnuts	Inazuma Eleven: Victory Road
+50	Vergil Turnaraud	Inazuma Eleven: Victory Road
+50	Verica Nyman	Inazuma Eleven: Victory Road
+50	Veronica Camry	Inazuma Eleven: Victory Road
+50	Vincent Melodin	Inazuma Eleven: Victory Road
+50	Vivi DeHues	Inazuma Eleven: Victory Road
+50	Vivian Calder	Inazuma Eleven: Victory Road
+50	Vivienne Starling	Inazuma Eleven: Victory Road
+50	Volbert Brackenbal	Inazuma Eleven: Victory Road
+50	Wagner Waltz	Inazuma Eleven: Victory Road
+50	Waldo Gibbons	Inazuma Eleven Ares
+50	Wale Gambon	Inazuma Eleven: Victory Road
+50	Wander Treeday	Inazuma Eleven: Victory Road
+50	Watt Ownes	Inazuma Eleven: Victory Road
+50	Watta Kicker	Inazuma Eleven GO: Light / Shadow
+50	Wendy Stitchilton	Inazuma Eleven: Victory Road
+50	Wentworth Wiggins	Inazuma Eleven: Victory Road
+50	Wheyland Schultz	Inazuma Eleven: Victory Road
+50	Whitney Blackrock	Inazuma Eleven: Victory Road
+50	Wilhelmina Goforth	Inazuma Eleven: Victory Road
+50	Willard Headdon	Inazuma Eleven: Victory Road
+50	Willem Durrmore	Inazuma Eleven: Victory Road
+50	Wily Wimpinberg	Inazuma Eleven: Victory Road
+50	Windell Balding	Inazuma Eleven 2: Firestorm / Blizzard
+50	Wing Hyland	Inazuma Eleven: Victory Road
+50	Winifred Wardrow	Inazuma Eleven: Victory Road
+50	Wren Habilton	Inazuma Eleven: Victory Road
+50	Wryn Twincrest	Inazuma Eleven Ares
+50	Wyatt Stockaway	Inazuma Eleven: Victory Road
+50	Yarden Forsman	Inazuma Eleven: Victory Road
+50	Yetzy Klaus	Inazuma Eleven: Victory Road
+50	Yohannes Drummand	Inazuma Eleven: Victory Road
+50	Yongjin Seo	Inazuma Eleven GO Galaxy: Big Bang / Supernova
+50	Yuki Oolong	Inazuma Eleven GO Chrono Stones: Wildfire / Thunderflash
+50	Zacharias Klutchett	Inazuma Eleven: Victory Road
+50	Zackory Wart	Inazuma Eleven: Victory Road
+50	Zain Blizzard	Inazuma Eleven: Victory Road
+50	Zaydan Smythe	Inazuma Eleven: Victory Road
+50	Zinnia Crylic	Inazuma Eleven: Victory Road
+50	Zoey Tippings	Inazuma Eleven: Victory Road
+50	Zora Selwick	Inazuma Eleven: Victory Road
+50	Zuna Yokochenko	Inazuma Eleven: Victory Road

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Ofertas · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Ofertas</h1>
+    <p class="muted">{{ career.name }} · Las ofertas que no contestes caducan al jugar la siguiente jornada.</p>
+  </div>
+</div>
+{% set seccion = 'ofertas' %}{% include "career/_nav.html" %}
+
+<h2 class="section-title-sm">Te quieren comprar</h2>
+<div class="card career-table-wrap">
+  {% if recibidas %}
+  <table class="simple-table">
+    <tbody>
+      {% for o in recibidas %}
+      <tr>
+        <td><a href="{{ url_for('career_player', career_id=career.id, cp_id=o.player_id) }}">{{ o.personaje }}</a>
+          <span class="muted">{{ o.posicion }} {{ o.media }}</span></td>
+        <td>{{ o.buyer_name }} ofrece <strong>{{ o.amount | meuros }}</strong></td>
+        <td>
+          <form method="post" action="{{ url_for('career_answer_offer', career_id=career.id, offer_id=o.id) }}" class="career-offer-form">
+            <button class="btn btn-primary btn-sm" name="accion" value="aceptar" type="submit" formnovalidate>Aceptar</button>
+            <button class="btn btn-ghost btn-sm" name="accion" value="rechazar" type="submit" formnovalidate>Rechazar</button>
+            <input type="number" name="contra" step="any" min="0.01" value="{{ '%.1f' % (o.amount * 1.1) }}"
+                   aria-label="Contraoferta en millones">
+            <button class="btn btn-secondary btn-sm" name="accion" value="contraofertar" type="submit">Pedir más</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">Ninguna ahora mismo. Pon jugadores en venta desde su ficha para recibir ofertas.</p>{% endif %}
+</div>
+
+<h2 class="section-title-sm">En venta</h2>
+<div class="card career-table-wrap">
+  {% if en_venta %}
+  <table class="simple-table"><tbody>
+    {% for j in en_venta %}
+    <tr>
+      <td><a href="{{ url_for('career_player', career_id=career.id, cp_id=j.id) }}">{{ j.personaje }}</a></td>
+      <td class="muted">{{ j.posicion }} {{ j.media }}</td>
+      <td>{{ j.valor | meuros }}</td>
+      <td>
+        <form method="post" action="{{ url_for('career_toggle_listed', career_id=career.id, cp_id=j.id) }}" class="career-inline">
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button class="btn btn-ghost btn-sm" type="submit">Quitar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody></table>
+  {% else %}<p class="muted">No tienes a nadie en venta.</p>{% endif %}
+</div>
+
+<h2 class="section-title-sm">Tus ofertas</h2>
+<div class="card career-table-wrap">
+  {% if enviadas %}
+  <table class="simple-table"><tbody>
+    {% for o in enviadas %}
+    <tr>
+      <td class="muted">{{ o.season }} · J{{ o.round or '–' }}</td>
+      <td><a href="{{ url_for('career_player', career_id=career.id, cp_id=o.player_id) }}">{{ o.personaje }}</a>
+        <span class="muted">({{ o.seller_name or 'libre' }})</span></td>
+      <td>{{ o.amount | meuros }}</td>
+      <td>{% include "career/_offer_status.html" %}</td>
+    </tr>
+    {% endfor %}
+  </tbody></table>
+  {% else %}<p class="muted">Aún no has hecho ninguna. Busca jugadores en el Mercado.</p>{% endif %}
+</div>
+
+<h2 class="section-title-sm">Traspasos cerrados</h2>
+<div class="card career-table-wrap">
+  {% if traspasos %}
+  <table class="simple-table"><tbody>
+    {% for o in traspasos %}
+    <tr><td class="muted">{{ o.season }}</td><td>{{ o.personaje }}</td>
+      <td>{{ o.seller_name or 'Libre' }} → {{ o.buyer_name }}</td><td><strong>{{ o.amount | meuros }}</strong></td></tr>
+    {% endfor %}
+  </tbody></table>
+  {% else %}<p class="muted">Ninguno todavía.</p>{% endif %}
+</div>
+{% endblock %}

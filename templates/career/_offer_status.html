@@ -1,0 +1,20 @@
+{# Estado de una oferta `o`; si es una contraoferta a tu compra, botón para aceptarla. #}
+{% if o.status == 'countered' %}
+  Te piden <strong>{{ o.counter_amount | meuros }}</strong>
+  <form method="post" action="{{ url_for('career_accept_counter', career_id=career.id, offer_id=o.id) }}" class="career-inline">
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <button class="btn btn-primary btn-sm" type="submit">Aceptar</button>
+  </form>
+{% elif o.status == 'agreed' %}
+  <span class="career-up">Club de acuerdo.</span> {{ o.personaje or 'El jugador' }} pide unos <strong>{{ o.salary_ask | meuros }}</strong>/año
+  {% if o.salary_offer %}<span class="muted">(le ofreciste {{ o.salary_offer | meuros }}, {{ o.tries }}/3 intentos)</span>{% endif %}
+  <form method="post" action="{{ url_for('career_contract', career_id=career.id, offer_id=o.id) }}" class="career-offer-form">
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <label>Salario/año (M€) <input type="number" name="sueldo" step="any" min="0.01" value="{{ '%.2f' % o.salary_ask }}"></label>
+    <label>Años <select name="anos">{% for a in range(1, 6) %}<option value="{{ a }}" {{ 'selected' if a == 3 }}>{{ a }}</option>{% endfor %}</select></label>
+    <button class="btn btn-primary btn-sm" type="submit">Ofrecer contrato</button>
+  </form>
+{% elif o.status == 'accepted' %}<span class="career-up">Aceptada</span>
+{% elif o.status == 'rejected' %}<span class="career-down">Rechazada</span>{% if o.counter_amount and not o.from_user %} (pediste {{ o.counter_amount | meuros }}){% endif %}
+{% elif o.status == 'expired' %}<span class="muted">Caducada</span>
+{% else %}<span class="muted">Pendiente</span>{% endif %}
