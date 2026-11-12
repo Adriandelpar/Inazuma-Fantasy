@@ -30,8 +30,9 @@
 
 {% if j.puede_ojear %}
 <form method="post" action="{{ url_for('career_scout', career_id=career.id, cp_id=j.id) }}" class="career-offer-form" style="margin-bottom:12px;">
-  <button class="btn btn-secondary btn-sm" type="submit">🔍 Mandar al ojeador (0,2 M€)</button>
-  <span class="muted">Estrecha el rango de su potencial; con dos informes lo sabrás exacto.</span>
+  <button class="btn btn-secondary btn-sm" type="submit">🔍 Mandar al ojeador ({{ ojeo_coste | meuros }})</button>
+  <span class="muted">Estrecha el rango de su potencial; con dos informes lo sabrás exacto. El valor que ves es una
+    estimación con lo que sabes de él: el club negocia con lo que vale de verdad. En los penaltis sabrás a dónde suele tirar.</span>
 </form>
 {% endif %}
 {% if cedido_mio %}

@@ -730,7 +730,7 @@ def subir_canteranos(conn, carrera):
 # (no centrado, para que no se pueda deducir). Ojear cuesta dinero y estrecha el rango; a los tuyos
 # (y a tus cedidos) los conoces del todo.
 ANCHO_RANGO = {0: 8, 1: 3}      # nivel de ojeo -> media anchura del rango (nivel 2: exacto)
-OJEO_COSTE = 0.2                # M€ por ojeo
+OJEO_COSTE = 1.0                # M€ por ojeo (con 0,2 se podía ojear a todo el mundo sin pensarlo)
 OJEO_MAX = 2
 
 
@@ -747,6 +747,13 @@ def rango_potencial(j, nivel, conocido=False):
     bajo = j["potencial"] - zlib.crc32(f"{j['id']}-{nivel}".encode()) % (2 * ancho + 1)
     bajo = max(min(j["media"], j["potencial"]), bajo)  # el potencial puede ser menor que la media (veteranos)
     return bajo, min(99, max(bajo + 2 * ancho, j["potencial"]))
+
+
+def valor_visible(j, nivel, conocido=False):
+    """Valor de mercado que TÚ ves: con el centro del rango de potencial que conoces. Con el potencial
+    real, un joven caro delataba su potencial y el ojeador sobraba. Los clubes negocian con el real."""
+    bajo, alto = rango_potencial(j, nivel, conocido)
+    return valor(j["media"], (bajo + alto) // 2, j.get("age"))
 
 
 def texto_potencial(j, nivel, conocido=False):

@@ -79,7 +79,7 @@ def register_career_market_routes(app):
         jugadores = rows_to_list(db.execute(" ".join(sql), args))
         ojeos = m.niveles_ojeo(db, career_id)
         for j in jugadores:
-            j["valor"] = m.valor(j["media"], j["potencial"], j.get("age"))
+            j["valor"] = m.valor_visible(j, ojeos.get(j["id"], 0))
             j["pot_txt"] = m.texto_potencial(j, ojeos.get(j["id"], 0))
         return render_template("career/market.html", career=carrera, jugadores=jugadores,
                                q=q, pos=pos, min_media=min_media, max_media=max_media,
@@ -130,7 +130,8 @@ def register_career_market_routes(app):
                                temporada=temporada,
                                renovacion=round(max(j["salary"] or 0, m.salario(j["media"], j["potencial"], j.get("stars")))
                                                 * m.RENOVACION_SUBIDA, 3),
-                               valor=m.valor(j["media"], j["potencial"], j.get("age")), ofertas=ofertas)
+                               valor=m.valor_visible(j, nivel_ojeo, conocido), ofertas=ofertas,
+                               ojeo_coste=m.OJEO_COSTE)
 
     @app.route("/career/<int:career_id>/jugador/<int:cp_id>/ojear", methods=["POST"])
     @login_required
