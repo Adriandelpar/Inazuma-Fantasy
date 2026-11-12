@@ -2365,3 +2365,18 @@ a.card:hover, .league-card:hover {
 .duel-bar-btn:disabled { opacity: 1; cursor: default; }
 .duel-bar-btn:disabled:not(.duel-chosen) { opacity: 0.45; }
 .duel-perfect { color: #ffc83c; letter-spacing: 0.05em; }
+
+/* Jugada en el campo: mini-campo y caminos (templates/career/live.html, fase "ruta") */
+.duel-pitch { position: relative; height: 250px; max-width: 640px; margin: 8px auto 14px; border-radius: 12px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, #1f7a3d 0 12.5%, #23873f 12.5% 25%); border: 2px solid rgba(255, 255, 255, 0.55); }
+.duel-pitch::after { content: ""; position: absolute; right: 0; top: 25%; bottom: 25%; width: 15%; border: 2px solid rgba(255, 255, 255, 0.55); border-right: 0; }
+.pitch-token { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; text-align: center;
+  font-size: 0.72rem; line-height: 1.15; color: #fff; text-shadow: 0 1px 2px #000; width: 110px; z-index: 1; }
+.pitch-token img { width: 54px; height: 54px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); }
+.pitch-token small { opacity: 0.85; }
+.pt-rival span { color: #ffd0d0; }
+.pt-yo { left: 22%; top: 50%; } .pt-def { left: 46%; top: 50%; } .pt-c1 { left: 60%; top: 20%; } .pt-c2 { left: 60%; top: 80%; } .pt-gk { left: 91%; top: 50%; }
+.duel-routes { display: grid; gap: 10px; max-width: 640px; margin: 0 auto 12px; }
+.duel-routes .btn { display: grid; gap: 2px; text-align: left; padding: 10px 14px; font-weight: 400; }
+.duel-routes .btn span { font-size: 0.85rem; opacity: 0.92; }
+.duel-routes .career-up, .duel-routes .career-down { color: inherit; font-weight: 700; opacity: 1; }

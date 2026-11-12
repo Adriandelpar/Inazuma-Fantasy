@@ -53,11 +53,48 @@
     {% endfor %}
     <button class="btn btn-primary" type="submit" style="margin-top:12px;">▶ Empezar la 2ª parte</button>
   </form>
+  {% elif d and d.ruta %}
+  {# Jugada en el campo (career_duels.ruta): eliges el camino antes de los duelos #}
+  {% macro ficha(j, clase, etiqueta) %}<div class="pitch-token {{ clase }}">
+    {% if j.sprite_url %}<img src="{{ j.sprite_url }}" alt="">{% endif %}
+    <span>{{ j.nombre }} {{ emoji_elemento.get(j.elemento, '') }}</span><small>{{ etiqueta }}</small></div>{% endmacro %}
+  {% macro elem(v) %}{% if v > 0 %}<span class="career-up">▲ elemento a favor</span>{% elif v < 0 %}<span class="career-down">▼ elemento en contra</span>{% endif %}{% endmacro %}
+  <p class="muted">Jugada {{ e.actual + 1 }} de {{ total }} · minuto {{ d.jugada.minuto }}'</p>
+  <h2 class="section-title-sm">¡Atacas! ¿Por dónde va la jugada?</h2>
+  <div class="duel-pitch" aria-hidden="true">
+    {{ ficha(d.yo, 'pt-yo', 'tiene el balón ⚽') }}
+    {{ ficha(d.rival, 'pt-def pt-rival', 'defensa') }}
+    {% for c in d.companeros %}{{ ficha(c.j, 'pt-c' ~ loop.index, 'compañero') }}{% endfor %}
+    {{ ficha(d.portero, 'pt-gk pt-rival', 'portero') }}
+  </div>
+  <form method="post" class="duel-routes">
+    <button class="btn btn-primary" type="submit" name="ruta" value="regate">
+      <strong>🏃 Regatear a {{ d.rival.nombre }}</strong>
+      <span>Tú: velocidad {{ d.yo.stats.agilidad }} / habilidad {{ d.yo.stats.tecnica }} · Él: anticipar {{ d.rival.stats.presion }} / entrada {{ d.rival.stats.fisico }} {{ elem(d.ventaja_regate) }}</span>
+      <span>Si te vas, tiras solo: +{{ (d.regate_bono * 100) | round | int }} % en el tiro.</span></button>
+    {% for c in d.companeros %}
+    <button class="btn btn-primary" type="submit" name="ruta" value="pase:{{ c.j.id }}">
+      <strong>🅿 Pasar a {{ c.j.nombre }} {{ emoji_elemento.get(c.j.elemento, '') }}</strong>
+      <span>Su tiro: colocado {{ c.j.stats.control }} / potente {{ c.j.stats.potencia }} {{ elem(c.ventaja) }}{% if c.tecnica %} · ✨ {{ c.tecnica[0] }}{% endif %}</span>
+      <span>El pase es más seguro que el regate, pero tira él.</span></button>
+    {% endfor %}
+    <button class="btn btn-secondary" type="submit" name="ruta" value="lejos">
+      <strong>💥 Tirar de lejos</strong>
+      <span>Tu tiro: colocado {{ d.yo.stats.control }} / potente {{ d.yo.stats.potencia }} {{ elem(d.ventaja_tiro) }}</span>
+      <span>Sin pasar por el defensa, pero el tiro sale con −{{ (d.lejos * 100) | round | int }} %.</span></button>
+  </form>
+  <p class="muted">Portero: estirada {{ d.portero.stats.agilidad }} / blocar {{ d.portero.stats.fisico }}. Mira quién tiene mejor tiro,
+    el elemento a favor o una supertécnica, y si el defensa es demasiado fuerte para regatearle.</p>
+  <form method="post" action="{{ url_for('career_play', career_id=career.id) }}">
+    <input type="hidden" name="rapido" value="1">
+    <button class="btn btn-ghost btn-sm" type="submit" data-loading-text="Simulando…">Simular el resto</button>
+  </form>
   {% elif d %}
   <p class="muted">Jugada {{ e.actual + 1 }} de {{ total }} · minuto {{ d.jugada.minuto }}'</p>
   <h2 class="section-title-sm">
     {% if d.fase == 'regate' %}{{ '¡Atacas! ¿Cómo regateas?' if d.ataco else '¡Te atacan! ¿Cómo robas?' }}
-    {% else %}{{ '¡Tienes el tiro! ¿Cómo disparas?' if d.ataco else '¡Tiro a puerta! ¿Cómo paras?' }}{% endif %}
+    {% elif d.fase == 'pase' %}{{ ('Pase a ' ~ d.receptor.nombre ~ ': ¿cómo se la das?') if d.ataco else ('¡' ~ d.rival.nombre ~ ' busca a ' ~ d.receptor.nombre ~ '! ¿Cómo cortas el pase?') }}
+    {% else %}{{ '¡Tienes el tiro! ¿Cómo disparas?' if d.ataco else '¡Tiro a puerta! ¿Cómo paras?' }}{% if d.via == 'lejos' %} <span class="muted">(desde lejos: −20 % para el que tira)</span>{% elif d.via == 'regate' %} <span class="muted">(solo ante el portero: +8 % para el que tira)</span>{% endif %}{% endif %}
   </h2>
   <div class="duel-vs">
     {% for j, rotulo in [(d.yo, 'Tú'), (d.rival, 'Rival')] %}
@@ -91,7 +128,7 @@
     Cuanto más al centro, mejor; fuera de la zona, la jugada sale mal. La zona es más ancha cuanto mejor es tu jugador frente al rival.
     La supertécnica tiene una zona estrecha: si aciertas gana seguro (salvo otra más fuerte); si fallas, la gastas.</p>
   <p class="muted">Cada opción usa una stat de tu jugador. La defensa puede "leer" una opción de ataque
-    (anticipar lee la velocidad, la entrada lee la habilidad; la estirada lee el tiro colocado, blocar el potente):
+    (anticipar lee la velocidad, la entrada lee la habilidad; la estirada lee el tiro colocado, blocar el potente; en el pase, cortar lee el pase raso y marcar el pase alto):
     si acierta, ataca con desventaja. Si repites siempre lo mismo, el rival te acaba leyendo. Elementos: fuego gana a bosque,
     bosque a viento, viento a montaña y montaña a fuego. Las supertécnicas suben de nivel cuanto más salen. La supertécnica gana seguro, salvo que el rival use una más fuerte.</p>
   <form method="post" action="{{ url_for('career_play', career_id=career.id) }}">
@@ -136,5 +173,5 @@
 </section>
 {% endblock %}
 {% block extra_scripts %}
-{% if d %}<script src="{{ url_for('static', filename='career-duel.js') }}" defer></script>{% endif %}
+{% if d and not d.ruta %}<script src="{{ url_for('static', filename='career-duel.js') }}" defer></script>{% endif %}
 {% endblock %}

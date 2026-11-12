@@ -421,6 +421,8 @@ def register_career_routes(app):
                            for i in range(career_duels.CAMBIOS)]
                 career_duels.descanso(db, carrera, request.form.get("mentalidad", ""),
                                       [(a, b) for a, b in cambios if a and b])
+            elif request.form.get("ruta"):
+                career_duels.ruta(db, career_id, request.form["ruta"])
             elif request.form.get("penalti"):
                 career_duels.penalti(db, career_id, request.form["penalti"])
             else:
