@@ -760,8 +760,10 @@ def evolucion_jornada(conn, career_id, jugaron, rng, club_entreno=None, ritmo=1.
     for j in conn.execute("SELECT id, club_id, media, potencial, age FROM career_players WHERE career_id = ?"
                           " AND retired = 0 AND age IS NOT NULL", (career_id,)):
         d = cambio_esperado(j["media"], j["potencial"], j["age"], j["id"] in jugaron, jugaron.get(j["id"]))
-        if d > 0 and club_entreno and j["club_id"] == club_entreno:
-            d *= ritmo
+        if club_entreno and j["club_id"] == club_entreno:
+            # entrenar duro también frena el declive de los veteranos (y suave lo acelera): si no,
+            # con una plantilla mayor el entrenamiento suave salía gratis
+            d *= ritmo if d > 0 else 2 - ritmo
         if d and rng.random() < abs(d) / JORNADAS_TEMPORADA:
             cambios.append((max(40, j["media"] + (1 if d > 0 else -1)), j["id"]))
     conn.executemany("UPDATE career_players SET media = ? WHERE id = ?", cambios)

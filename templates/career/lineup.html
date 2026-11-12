@@ -53,6 +53,8 @@
   <div class="page-header-actions career-lineup-actions">
     <button class="btn btn-primary" type="submit">Guardar alineación</button>
     <button class="btn btn-ghost" type="submit" name="auto" value="1">Volver a automática</button>
+    {% if cansados %}<button class="btn btn-secondary" type="submit" formaction="{{ url_for('career_rotate', career_id=career.id) }}"
+            title="Cambia a los cansados por el suplente que rinda más en su puesto">🔋 Descansar a los cansados</button>{% endif %}
     <span class="career-down" id="career-lineup-dirty" hidden>Tienes cambios sin guardar.</span>
   </div>
 </form>
@@ -64,8 +66,8 @@
     <button class="btn {{ 'btn-primary' if k == entreno else 'btn-ghost' }} btn-sm" type="submit" name="training" value="{{ k }}">{{ nombre }}</button>
     {% endfor %}
   </form>
-  <p class="muted">Suave: se recuperan antes del cansancio y se lesionan menos, pero mejoran más despacio.
-    Duro: mejoran un 30 % más rápido, pero se cansan y se lesionan más. Normal: en medio.</p>
+  <p class="muted">Suave: se recuperan antes del cansancio y se lesionan menos, pero mejoran más despacio y los veteranos bajan antes.
+    Duro: mejoran un 30 % más rápido y los veteranos aguantan más, pero se cansan y se lesionan más. Normal: en medio.</p>
 </section>
 
 <script type="application/json" id="career-lineup-data">{{ campo | tojson }}</script>

@@ -317,6 +317,35 @@ def register_career_routes(app):
         return render_template("career/history.html", career=carrera, temporadas=temporadas, marcas=marcas,
                                goleada=goleada, titulos=sum(len(t["titulos"]) for t in temporadas))
 
+    @app.route("/career/<int:career_id>/rotar", methods=["POST"])
+    @login_required
+    def career_rotate(career_id):
+        """Cambia en tu alineación guardada a los cansados por el suplente que rinda más en su puesto."""
+        carrera = _carrera_o_404(career_id)
+        db = get_db()
+        jugadores = plantilla(db, career_id, carrera["user_club_id"])
+        once = once_guardado(jugadores, carrera["formation"], carrera["lineup"])
+        if once is None:
+            flash("Con la alineación automática el equipo ya rota solo según el cansancio.", "info")
+            return redirect(url_for("career_lineup", career_id=career_id))
+        rinde = lambda j, hueco: media_en(j, hueco) - penal_cansancio(j)
+        usados, cambios, nuevo = {j["id"] for j, _ in once}, [], []
+        for j, hueco in once:
+            if penal_cansancio(j) > 0:
+                banquillo = [b for b in jugadores if b["id"] not in usados and disponible(b)]
+                mejor = max(banquillo, key=lambda b: rinde(b, hueco), default=None)
+                if mejor and rinde(mejor, hueco) > rinde(j, hueco):
+                    usados.add(mejor["id"])
+                    cambios.append(f"{mejor['personaje']} por {j['personaje']}")
+                    j = mejor
+            nuevo.append(j["id"])
+        if cambios:
+            db.execute("UPDATE careers SET lineup = ? WHERE id = ?", (json.dumps(nuevo), career_id))
+            db.commit()
+        flash("Rotación: " + ", ".join(cambios) + "." if cambios
+              else "Nadie del banquillo rinde más que tus titulares ahora mismo.", "success" if cambios else "info")
+        return redirect(url_for("career_lineup", career_id=career_id))
+
     @app.route("/career/<int:career_id>/entrenamiento", methods=["POST"])
     @login_required
     def career_training(career_id):
