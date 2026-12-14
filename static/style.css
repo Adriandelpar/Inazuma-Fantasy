@@ -2389,3 +2389,9 @@ a.card:hover, .league-card:hover {
 .arcade-bar { display: flex; gap: 8px; margin: 8px 0; }
 .arcade-help kbd { font-size: 0.8em; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; }
 .arcade-start[hidden] { display: none; }
+
+/* Estilos de juego (templates/career/lineup.html) */
+.career-styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.career-styles .btn { display: grid; gap: 2px; text-align: left; font-weight: 400; }
+.career-styles .btn span:last-child { font-size: 0.8rem; opacity: 0.85; }
+.career-styles .career-up, .career-styles .career-down { font-weight: 700; }

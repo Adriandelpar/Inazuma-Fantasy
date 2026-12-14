@@ -453,7 +453,9 @@ def _run_migrations(conn):
     # directiva (career_board.py): objetivo de la temporada, confianza, reputación y ofertas de clubes
     for col, tipo in (("board_season", "INTEGER"), ("board_goal", "INTEGER"), ("board_goal_text", "TEXT"),
                       ("confidence", "INTEGER"), ("reputation", "INTEGER"), ("job_offers", "TEXT"),
-                      ("training", "TEXT")):  # intensidad de entrenamiento: suave | normal | duro
+                      ("training", "TEXT"),  # intensidad de entrenamiento: suave | normal | duro
+                      ("style", "TEXT"),     # estilo de juego (career.ESTILOS)
+                      ("drill", "TEXT")):    # ejercicio de la semana para el próximo partido (career.EJERCICIOS)
         if col not in career_cols:
             conn.execute(f"ALTER TABLE careers ADD COLUMN {col} {tipo}")
     club_cols = [row["name"] for row in conn.execute("PRAGMA table_info(career_clubs)").fetchall()]

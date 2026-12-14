@@ -73,6 +73,8 @@
     {% if proximo %}
       <p class="career-next">{% if proximo.comp_nombre %}🏆 {{ proximo.comp_nombre }}{% else %}J{{ proximo.round }}{% endif %}
         · {{ 'en casa contra' if proximo.en_casa else 'fuera, contra' }} <strong>{{ proximo.rival }}</strong></p>
+      <p class="muted">Estilo: {{ estilo_nombre }} · Ejercicio de la semana:
+        {% if ejercicio_nombre %}<strong>{{ ejercicio_nombre }}</strong>{% else %}<a href="{{ url_for('career_lineup', career_id=career.id) }}">sin hacer</a>{% endif %}</p>
       {% if proximo.derbi %}<p class="career-down">🔥 Partido de rivalidad: la directiva lo mira el doble.</p>{% endif %}
     {% elif ronda %}
       <p class="muted">Tu liga ya ha terminado; quedan jornadas en otras ligas.</p>

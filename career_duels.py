@@ -122,15 +122,15 @@ def ventaja_elemento(a, b):
 
 def preparar(conn, carrera, fixture):
     """Simula tu partido con el motor y guarda las jugadas que vas a decidir tú."""
-    from career import VENTAJA_LOCAL, al_motor, elegir_once
+    from career import VENTAJA_LOCAL, al_motor_club, elegir_once
     from scoring import simulate_fixture
     import career_market
     h, a = fixture["home_club_id"], fixture["away_club_id"]
     nombres = {c["id"]: c["name"] for c in conn.execute(
         "SELECT id, name FROM career_clubs WHERE id IN (?, ?)", (h, a))}
     onces = {"home": elegir_once(conn, carrera, h)[1], "away": elegir_once(conn, carrera, a)[1]}
-    lados = {"home": al_motor(onces["home"], carrera["seed"], VENTAJA_LOCAL),
-             "away": al_motor(onces["away"], carrera["seed"])}
+    lados = {"home": al_motor_club(onces["home"], carrera, h, VENTAJA_LOCAL),
+             "away": al_motor_club(onces["away"], carrera, a)}
     res = simulate_fixture(lados["home"], nombres[h], lados["away"], nombres[a])
     rng = random.Random()
     tiros = [i for i, e in enumerate(res["events"]) if e["type"] in TIROS]
@@ -264,7 +264,7 @@ def en_descanso(estado):
 def descanso(conn, carrera, mentalidad, cambios):
     """Cierra el descanso: mentalidad para la 2ª parte y hasta CAMBIOS cambios [(sale_id, entra_id)].
     El que entra ocupa el hueco del que sale en las jugadas que quedan (y en los penaltis)."""
-    from career import VENTAJA_LOCAL, al_motor, plantilla
+    from career import VENTAJA_LOCAL, al_motor_club, plantilla
     _, estado = cargar(conn, carrera["id"])
     if not estado or not en_descanso(estado) or mentalidad not in MENTALIDAD:
         return estado
@@ -276,7 +276,8 @@ def descanso(conn, carrera, mentalidad, cambios):
         hueco = estado["mis_huecos"].get(str(sale))
         if hueco is None or str(entra) in estado["mis_huecos"] or entra not in mios:
             continue
-        nuevo = _jugador(al_motor([(mios[entra], hueco)], carrera["seed"], casa)[0])
+        once_ahora = [(mios[int(i)], hu) for i, hu in estado["mis_huecos"].items() if int(i) in mios]
+        nuevo = _jugador(al_motor_club([(mios[entra], hueco)], carrera, carrera["user_club_id"], casa, once_ahora)[0])
         estado["jugadores"][str(entra)] = nuevo
         estado["mis_huecos"][str(entra)] = estado["mis_huecos"].pop(str(sale))
         for j in estado["jugadas"][estado["actual"]:]:
@@ -614,14 +615,14 @@ MAX_GOLES_ARCADE = 30
 
 def datos_arcade(conn, carrera, fixture):
     """Lo que necesita el navegador: los dos onces con su sitio en el campo, stats y técnicas."""
-    from career import VENTAJA_LOCAL, al_motor, coordenadas_huecos, elegir_once
+    from career import VENTAJA_LOCAL, al_motor_club, coordenadas_huecos, elegir_once
     from core import ROTULOS_MANIFEST
     h, a = fixture["home_club_id"], fixture["away_club_id"]
     nombres = {c["id"]: c["name"] for c in conn.execute("SELECT id, name FROM career_clubs WHERE id IN (?, ?)", (h, a))}
     equipos = {}
     for lado, club, extra in (("home", h, VENTAJA_LOCAL), ("away", a, 0)):
         once = elegir_once(conn, carrera, club)[1]
-        motor = al_motor(once, carrera["seed"], extra)
+        motor = al_motor_club(once, carrera, club, extra)
         sitios = coordenadas_huecos([hu for _, hu in once])
         jugadores = []
         for (j, hueco), d, (x, y) in zip(once, motor, sitios):

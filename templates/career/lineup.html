@@ -60,6 +60,36 @@
 </form>
 
 <section class="card" style="margin-top:16px;">
+  <h2 class="section-title-sm">Estilo de juego</h2>
+  <form method="post" action="{{ url_for('career_style', career_id=career.id) }}" class="career-styles">
+    {% for k, nombre, desc, bono in estilos %}
+    <button class="btn {{ 'btn-primary' if k == estilo else 'btn-ghost' }}" type="submit" name="style" value="{{ k }}">
+      <strong>{{ nombre }}</strong>{% if k != 'equilibrado' %} <span class="{{ 'career-up' if bono > 0 else 'career-down' if bono < 0 else '' }}">{{ '%+d' % bono }}</span>{% endif %}
+      <span>{{ desc }}</span></button>
+    {% endfor %}
+  </form>
+  <p class="muted">El número es lo que suma el estilo a sus dos stats en todos tus jugadores, según lo bien que le encaje tu once de ahora
+    (cambia con la formación y los jugadores). Cuenta en todos los modos: simulado, duelos y tiempo real.</p>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2 class="section-title-sm">Ejercicio de la semana</h2>
+  {% if ejercicio %}
+  <p>Esta semana: <strong>{{ ejercicios[ejercicio][0] }}</strong>{% if ejercicios[ejercicio][1] %} · +{{ ejercicio_bono }} en {{ ejercicios[ejercicio][1] | join(' y ') }} en el próximo partido{% endif %}.
+    <span class="muted">Después del partido podrás elegir otro.</span></p>
+  {% else %}
+  <form method="post" action="{{ url_for('career_drill', career_id=career.id) }}" class="career-offer-form">
+    {% for k, (nombre, stats) in ejercicios.items() %}
+    <button class="btn btn-secondary btn-sm" type="submit" name="drill" value="{{ k }}"
+            title="{{ ('+' ~ ejercicio_bono ~ ' en ' ~ stats | join(' y ') ~ ' el próximo partido') if stats else ('−' ~ descanso_ejercicio ~ ' de cansancio a toda la plantilla') }}">{{ nombre }}</button>
+    {% endfor %}
+  </form>
+  <p class="muted">Uno antes de cada partido: +{{ ejercicio_bono }} a sus stats en el próximo partido y, si es de liga, tus jugadores mejoran un 15 % más rápido esa jornada.
+    Recuperación: −{{ descanso_ejercicio }} de cansancio a toda la plantilla, sin bonus.</p>
+  {% endif %}
+</section>
+
+<section class="card" style="margin-top:16px;">
   <h2 class="section-title-sm">Entrenamiento</h2>
   <form method="post" action="{{ url_for('career_training', career_id=career.id) }}" class="career-offer-form">
     {% for k, nombre in entrenamientos.items() %}

@@ -470,6 +470,65 @@ def al_motor(once, semilla, extra=0):
     return salida
 
 
+# --- Estilo de juego y entrenamiento semanal (solo tu club) ---------------------------------------
+# Estilo: sube las stats en las que se apoya, más cuanto mejor le encaje tu once (sinergia): el
+# encaje es cuánto destacan esas stats sobre las demás en tus once titulares, así que depende de
+# la formación (más medios -> toque; más defensas -> muro; más delanteros -> contraataque).
+STATS_MOTOR = ("potencia", "control", "tecnica", "presion", "fisico", "agilidad", "inteligencia")
+ESTILOS = {
+    "equilibrado": ("Equilibrado", (), "Sin puntos fuertes ni débiles."),
+    "toque": ("Toque", ("control", "inteligencia"), "Pases y paciencia: mejor con muchos medios."),
+    "presion": ("Presión alta", ("presion", "agilidad"), "Robar arriba: cansa más a tus titulares."),
+    "contra": ("Contraataque", ("potencia", "agilidad"), "Salir rápido y tirar: mejor con delanteros."),
+    "muro": ("Muro", ("fisico", "presion"), "Cerrarse atrás: mejor con muchos defensas."),
+}
+SINERGIA_MIN, SINERGIA_MAX = -6, 9
+PRESION_CANSANCIO = 8         # presión alta: cansancio extra por partido a tus titulares
+# Ejercicio de la semana: uno antes de cada partido; da +EJERCICIO_BONO a sus stats en ese partido
+# y, si es jornada de liga, tu plantilla mejora un EJERCICIO_RITMO más rápido esa jornada.
+EJERCICIOS = {
+    "tiro": ("Tiro a puerta", ("potencia", "control")),
+    "pase": ("Rondos de pase", ("control", "inteligencia")),
+    "defensa": ("Defensa en bloque", ("presion", "fisico")),
+    "velocidad": ("Velocidad y regate", ("agilidad", "tecnica")),
+    "descanso": ("Recuperación", ()),
+}
+EJERCICIO_BONO = 4
+EJERCICIO_RITMO = 1.15
+DESCANSO_EJERCICIO = 15       # "Recuperación": -15 de cansancio a toda la plantilla al momento
+
+
+def _campo(fila, clave):
+    return fila[clave] if clave in fila.keys() else None
+
+
+def sinergia(motor, estilo):
+    """Puntos que el estilo suma a sus stats con este once (lista de al_motor), entre −6 y +9."""
+    claves = ESTILOS.get(estilo, ESTILOS["equilibrado"])[1]
+    if not claves or not motor:
+        return 0
+    encaje = sum(sum(d[c] for c in claves) / len(claves) - sum(d[c] for c in STATS_MOTOR) / len(STATS_MOTOR)
+                 for d in motor) / len(motor)
+    return round(max(SINERGIA_MIN, min(SINERGIA_MAX, 3 + 1.5 * encaje)))
+
+
+def al_motor_club(once, carrera, club_id, extra=0, once_entero=None):
+    """al_motor() y, si es tu club, el estilo de juego y el ejercicio de la semana.
+    `once_entero`: para un cambio suelto, el once con el que se mide la sinergia."""
+    motor = al_motor(once, carrera["seed"], extra)
+    if club_id != carrera["user_club_id"]:
+        return motor
+    estilo = _campo(carrera, "style") if _campo(carrera, "style") in ESTILOS else "equilibrado"
+    bono = sinergia(al_motor(once_entero, carrera["seed"], extra) if once_entero else motor, estilo)
+    ejercicio = EJERCICIOS.get(_campo(carrera, "drill"), ("", ()))[1]
+    for d in motor:
+        for c in ESTILOS[estilo][1]:
+            d[c] += bono
+        for c in ejercicio:
+            d[c] += EJERCICIO_BONO
+    return motor
+
+
 # --- Forma, lesiones y sanciones -----------------------------------------------------------
 PROB_FORMA = 0.4        # tras ganar/perder, cada titular sube/baja 1 de forma con esta prob.
 FORMA_MAX = 3
@@ -573,7 +632,7 @@ def jugar_jornada(conn, career_id):
             # tu partido, si lo has jugado con duelos, ya tiene el resultado (career_duels)
             oh, oa = once(h), once(a)
             res = career_duels.resultado(conn, career_id, p["id"]) or simulate_fixture(
-                al_motor(oh, carrera["seed"], VENTAJA_LOCAL), nombres[h], al_motor(oa, carrera["seed"]), nombres[a])
+                al_motor_club(oh, carrera, h, VENTAJA_LOCAL), nombres[h], al_motor_club(oa, carrera, a), nombres[a])
             hg, ag = res["home_goals"], res["away_goals"]
             ganador = h if hg > ag else a if ag > hg else None
             timeline = list(res["timeline"])
@@ -636,6 +695,13 @@ def jugar_jornada(conn, career_id):
                          (ENTRENAMIENTO[entreno][0], carrera["user_club_id"]))
         conn.executemany("UPDATE career_players SET fatigue = MIN(100, fatigue + ?) WHERE id = ?",
                          [(CANSANCIO_PARTIDO, i) for i in titulares])
+        mio_jugo = carrera["user_club_id"] in onces
+        ejercicio = _campo(carrera, "drill")
+        if mio_jugo:  # tu partido de este paso: presión alta cansa más; el ejercicio de la semana se gasta
+            if _campo(carrera, "style") == "presion":
+                conn.executemany("UPDATE career_players SET fatigue = MIN(100, fatigue + ?) WHERE id = ?",
+                                 [(PRESION_CANSANCIO, j["id"]) for j, _ in onces[carrera["user_club_id"]]])
+            conn.execute("UPDATE careers SET drill = NULL WHERE id = ?", (career_id,))
         previos = {j["id"]: json.loads(j.get("tec_usos") or "{}") for js in plantillas.values() for j in js}
         for i, nuevos in tecnicas_usadas.items():
             total = previos.get(i, {})
@@ -658,7 +724,8 @@ def jugar_jornada(conn, career_id):
         career_cups.avanzar(conn, carrera, temporada, ronda)
         if not copa_mia:  # la evolución va con las jornadas de liga
             evolucion_jornada(conn, career_id, {s[2]: s[8] for s in stats if s[2] in titulares}, rng,
-                              carrera["user_club_id"], ENTRENAMIENTO[entreno][1])
+                              carrera["user_club_id"], ENTRENAMIENTO[entreno][1]
+                              * (EJERCICIO_RITMO if mio_jugo and ejercicio and ejercicio != "descanso" else 1))
     return ronda
 
 

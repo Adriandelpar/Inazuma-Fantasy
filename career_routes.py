@@ -9,7 +9,8 @@ from career import (FORMAS, FORMACION_NOMBRE, asegurar_polivalencia, roles_de, H
                     linea_hueco, rol_de, asegurar_calendario, asegurar_edades, historial,
                     ligas_con_stats, premios, ranking_stats, clasificacion, crear_carrera, jornada_actual,
                     jugar_jornada, media_en, mejor_once, nueva_temporada, once_guardado,
-                    once_para, partido_pendiente, plantilla, penal_cansancio, NOMBRE_ENTRENAMIENTO)
+                    once_para, partido_pendiente, plantilla, penal_cansancio, NOMBRE_ENTRENAMIENTO,
+                    al_motor, elegir_once, sinergia, ESTILOS, EJERCICIOS, EJERCICIO_BONO, DESCANSO_EJERCICIO)
 import career_board
 import career_cups
 import career_duels
@@ -90,6 +91,12 @@ def _partidos_del_club(career_id, temporada, club_id):
     return filas
 
 
+def _estilos(db, carrera):
+    """[(clave, nombre, descripción, puntos)] con lo que suma cada estilo a tu once de ahora."""
+    motor = al_motor(elegir_once(db, carrera, carrera["user_club_id"])[1], carrera["seed"])
+    return [(k, nombre, desc, sinergia(motor, k)) for k, (nombre, _, desc) in ESTILOS.items()]
+
+
 def register_career_routes(app):
     @app.route("/career")
     @login_required
@@ -168,6 +175,8 @@ def register_career_routes(app):
         for f in partidos:
             f["derbi"] = rival_id in (f["home_club_id"], f["away_club_id"])
         return render_template("career/home.html", acaban=acaban, career=carrera, llaman=llaman,
+                               estilo_nombre=ESTILOS.get(carrera.get("style") or "equilibrado", ESTILOS["equilibrado"])[0],
+                               ejercicio_nombre=EJERCICIOS[carrera["drill"]][0] if carrera.get("drill") in EJERCICIOS else None,
                                rival=db.execute("SELECT name FROM career_clubs WHERE id = ?", (rival_id,)).fetchone(),
                                eventos=career_events.abiertos(db, career_id), club=club, temporada=temporada,
                                ronda=ronda, ultimos=jugados[-5:][::-1],
@@ -237,7 +246,10 @@ def register_career_routes(app):
                                cansados=[dict(j, penal=penal_cansancio(j)) for j in sorted(
                                    jugadores, key=lambda x: -(x.get("fatigue") or 0)) if penal_cansancio(j) > 0],
                                entrenamientos=NOMBRE_ENTRENAMIENTO,
-                               entreno=carrera.get("training") or "normal")
+                               entreno=carrera.get("training") or "normal",
+                               estilos=_estilos(db, carrera), estilo=carrera.get("style") or "equilibrado",
+                               ejercicios=EJERCICIOS, ejercicio=carrera.get("drill"),
+                               ejercicio_bono=EJERCICIO_BONO, descanso_ejercicio=DESCANSO_EJERCICIO)
 
     @app.route("/career/<int:career_id>/evento/<int:event_id>", methods=["POST"])
     @login_required
@@ -344,6 +356,38 @@ def register_career_routes(app):
             db.commit()
         flash("Rotación: " + ", ".join(cambios) + "." if cambios
               else "Nadie del banquillo rinde más que tus titulares ahora mismo.", "success" if cambios else "info")
+        return redirect(url_for("career_lineup", career_id=career_id))
+
+    @app.route("/career/<int:career_id>/estilo", methods=["POST"])
+    @login_required
+    def career_style(career_id):
+        _carrera_o_404(career_id)
+        estilo = request.form.get("style")
+        if estilo not in ESTILOS:
+            abort(400)
+        db = get_db()
+        db.execute("UPDATE careers SET style = ? WHERE id = ?", (estilo, career_id))
+        db.commit()
+        flash(f"Estilo de juego: {ESTILOS[estilo][0].lower()}.", "success")
+        return redirect(url_for("career_lineup", career_id=career_id))
+
+    @app.route("/career/<int:career_id>/ejercicio", methods=["POST"])
+    @login_required
+    def career_drill(career_id):
+        carrera = _carrera_o_404(career_id)
+        ejercicio = request.form.get("drill")
+        if ejercicio not in EJERCICIOS:
+            abort(400)
+        if carrera.get("drill"):
+            flash("Esta semana ya habéis entrenado: el siguiente ejercicio, tras el partido.", "error")
+            return redirect(url_for("career_lineup", career_id=career_id))
+        db = get_db()
+        db.execute("UPDATE careers SET drill = ? WHERE id = ?", (ejercicio, career_id))
+        if ejercicio == "descanso":
+            db.execute("UPDATE career_players SET fatigue = MAX(0, fatigue - ?) WHERE club_id = ?",
+                       (DESCANSO_EJERCICIO, carrera["user_club_id"]))
+        db.commit()
+        flash(f"Ejercicio de la semana: {EJERCICIOS[ejercicio][0].lower()}.", "success")
         return redirect(url_for("career_lineup", career_id=career_id))
 
     @app.route("/career/<int:career_id>/entrenamiento", methods=["POST"])
