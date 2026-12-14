@@ -53,6 +53,11 @@
   var reloj = 0, duracion = 300, jugando = false, pausa = false, simulando = false, fin = false;
   // mirando: los dos equipos los lleva la IA y lo ves a 1× o 4×; "Saltar al campo" te da el mando
   var mirando = false, velocidad = 1;
+  // para depurar desde la consola: __arcade() da el estado del partido
+  window.__arcade = function () {
+    return { reloj: reloj, pausa: pausa, mirando: mirando, jugando: jugando, yo: yo && { nombre: yo.nombre, x: yo.x, y: yo.y },
+             conBalon: balon.dueno && balon.dueno.nombre, foco: document.hasFocus() };
+  };
   var yo = null, mensaje = null, carga = null, teclas = {};
   var cartel = null;   // rótulo de supertécnica en pantalla
 
@@ -385,15 +390,22 @@
       ctx.fillRect(10, canvas.height - 36, 300, 26); ctx.fillStyle = '#fff';
       ctx.fillText('👀 Viendo el partido a ' + velocidad + '× · pulsa "Saltar al campo"', 18, canvas.height - 18);
     }
-    if (pausa) { ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = 'bold 36px system-ui'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('PAUSA', X(L / 2), X(W / 2)); }
+    var sinFoco = jugando && !simulando && !mirando && !document.hasFocus();
+    if (pausa || sinFoco) {
+      ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = 'bold 36px system-ui'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+      ctx.fillText(pausa ? 'PAUSA' : 'Haz clic en el campo para jugar', X(L / 2), X(W / 2));
+      ctx.font = '18px system-ui';
+      ctx.fillText(pausa ? 'Pulsa P o haz clic en el campo para seguir' : 'El teclado está en otra ventana', X(L / 2), X(W / 2) + 34);
+    }
   }
 
   var ultimo = null, acumulado = 0;
   function bucle(ahora) {
     if (fin) return;
     if (ultimo === null) ultimo = ahora;
-    acumulado = Math.min(0.25, acumulado + (ahora - ultimo) / 1000); ultimo = ahora;
+    // con pocos fotogramas (navegadores lentos) se recupera hasta medio segundo por fotograma
+    acumulado = Math.min(0.5, acumulado + (ahora - ultimo) / 1000); ultimo = ahora;
     while (acumulado >= DT) {
       for (var v = 0; v < velocidad && jugando && !pausa && !fin; v++) paso(DT);
       acumulado -= DT; if (fin) return;
@@ -444,6 +456,7 @@
   });
   document.addEventListener('keyup', function (e) {
     var k = e.key.toLowerCase();
+    if (jugando && k === ' ') e.preventDefault();   // que Espacio no "pulse" el botón que tenga el foco
     teclas[k] = false;
     if (k === ' ' && carga !== null && yo && balon.dueno === yo && !simulando) {
       var apunta = (teclas.s || teclas.arrowdown ? 1 : 0) - (teclas.w || teclas.arrowup ? 1 : 0);
@@ -481,6 +494,8 @@
     if (!jugando) { saque(MIO); duracion = 300; document.getElementById('arcade-start').hidden = true; }
     simularResto();
   });
+  // clic en el campo: le da el teclado al juego y quita la pausa
+  canvas.addEventListener('click', function () { canvas.focus(); if (jugando && pausa) pausa = false; });
   window.addEventListener('blur', function () { if (jugando && !simulando && !mirando) pausa = true; teclas = {}; });
   requestAnimationFrame(bucle);
 })();
