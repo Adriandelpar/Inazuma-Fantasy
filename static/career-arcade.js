@@ -51,6 +51,8 @@
   var marcador = { home: 0, away: 0 }, goles = [];
   var supers = { home: DATOS.supertecnicas, away: DATOS.supertecnicas };
   var reloj = 0, duracion = 300, jugando = false, pausa = false, simulando = false, fin = false;
+  // mirando: los dos equipos los lleva la IA y lo ves a 1× o 4×; "Saltar al campo" te da el mando
+  var mirando = false, velocidad = 1;
   var yo = null, mensaje = null, carga = null, teclas = {};
   var cartel = null;   // rótulo de supertécnica en pantalla
 
@@ -169,7 +171,7 @@
     decir('¡GOOOL de ' + autor.nombre + '!', 2.2, ladoQueMarca === MIO ? '#7CFC00' : '#ff7a7a');
     balon.pasador = null;
     saque(rival(ladoQueMarca));
-    if (!simulando) pausaCorta = 1.6;
+    if (!simulando) pausaCorta = 1.6 / velocidad;
   }
   var pausaCorta = 0;
 
@@ -243,7 +245,7 @@
     reloj += dt;
     if (cartel) cartel.t -= dt;
     if (mensaje) { mensaje.t -= dt; if (mensaje.t <= 0) mensaje = null; }
-    if (!simulando) elegirYo(false);
+    if (!simulando && !mirando) elegirYo(false);
     // quién va a por el balón: el más cercano de cada equipo (+1 si el rival lo tiene en tu campo)
     var perseguidores = [];
     ['home', 'away'].forEach(function (lado) {
@@ -258,7 +260,7 @@
       p.cdEntrada = Math.max(0, p.cdEntrada - dt); p.esperaPase = Math.max(0, (p.esperaPase || 0) - dt);
       p.energia = Math.min(1, p.energia + 0.05 * dt);
       if (p.aturdido > 0) { p.vx *= 0.8; p.vy *= 0.8; }
-      else if (p === yo && !simulando) entradaHumana(dt);
+      else if (p === yo && !simulando && !mirando) entradaHumana(dt);
       else if (p === balon.dueno) iaConBalon(p, dt);
       else iaSinBalon(p, dt, perseguidores);
       p.x = clamp(p.x + p.vx * dt, 0.5, L - 0.5); p.y = clamp(p.y + p.vy * dt, 0.5, W - 0.5);
@@ -337,7 +339,7 @@
       ctx.lineWidth = p.gk ? 3 : 1.5; ctx.strokeStyle = p.gk ? '#ffd24a' : 'rgba(0,0,0,.5)'; ctx.stroke();
       if (p.img && p.img.complete && p.img.naturalWidth) ctx.drawImage(p.img, X(p.x) - r * 1.2, X(p.y) - r * 1.7, r * 2.4, r * 2.4);
       else { ctx.beginPath(); ctx.arc(X(p.x), X(p.y), r * 0.8, 0, Math.PI * 2); ctx.fillStyle = COLOR[p.lado]; ctx.fill(); }
-      if (p === yo && !simulando) {
+      if (p === yo && !simulando && !mirando) {
         ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(X(p.x), X(p.y), r + 5, 0, Math.PI * 2); ctx.stroke();
       }
@@ -355,7 +357,7 @@
     ctx.fillText(DATOS.equipos.home.nombre + '  ' + marcador.home + ' - ' + marcador.away + '  ' + DATOS.equipos.away.nombre
       + '   ' + minuto() + "'", X(L / 2), 31);
     // tu jugador: energía, carga del tiro y supertécnicas
-    if (yo && !simulando) {
+    if (yo && !simulando && !mirando) {
       ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(10, canvas.height - 46, 330, 36);
       ctx.fillStyle = '#ddd'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
       ctx.fillText('Energía', 18, canvas.height - 30);
@@ -378,6 +380,11 @@
       ctx.font = 'bold 30px system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.8)';
       ctx.strokeText(mensaje.txt, X(L / 2), 90); ctx.fillStyle = mensaje.color; ctx.fillText(mensaje.txt, X(L / 2), 90);
     }
+    if (mirando && !simulando) {
+      ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(0,0,0,.55)';
+      ctx.fillRect(10, canvas.height - 36, 300, 26); ctx.fillStyle = '#fff';
+      ctx.fillText('👀 Viendo el partido a ' + velocidad + '× · pulsa "Saltar al campo"', 18, canvas.height - 18);
+    }
     if (pausa) { ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.font = 'bold 36px system-ui'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('PAUSA', X(L / 2), X(W / 2)); }
   }
@@ -387,7 +394,10 @@
     if (fin) return;
     if (ultimo === null) ultimo = ahora;
     acumulado = Math.min(0.25, acumulado + (ahora - ultimo) / 1000); ultimo = ahora;
-    while (acumulado >= DT) { if (jugando && !pausa) paso(DT); acumulado -= DT; if (fin) return; }
+    while (acumulado >= DT) {
+      for (var v = 0; v < velocidad && jugando && !pausa && !fin; v++) paso(DT);
+      acumulado -= DT; if (fin) return;
+    }
     dibujar();
     requestAnimationFrame(bucle);
   }
@@ -404,7 +414,7 @@
   // simular el resto: los dos equipos con IA y a toda velocidad, sin pintar
   function simularResto() {
     if (fin) return;
-    simulando = true; jugando = true; pausa = false; yo = null; carga = null;
+    simulando = true; jugando = true; pausa = false; yo = null; carga = null; velocidad = 1;
     (function tanda() {
       for (var i = 0; i < 4000 && !fin; i++) paso(DT);
       dibujar();
@@ -417,6 +427,7 @@
   document.addEventListener('keydown', function (e) {
     var k = e.key.toLowerCase();
     if (!jugando || simulando || JUEGO.indexOf(k) < 0) return;
+    if (mirando && k !== 'p') return;
     e.preventDefault();
     if (e.repeat && k !== ' ') return;
     teclas[k] = true;
@@ -441,17 +452,35 @@
     if (k === ' ') carga = null;
   });
 
-  document.getElementById('arcade-go').addEventListener('click', function () {
+  var btnVer = document.getElementById('arcade-ver'), btnSalto = document.getElementById('arcade-salto'),
+      btnVel = document.getElementById('arcade-vel');
+  function botones() {
+    btnSalto.textContent = mirando ? '🎮 Saltar al campo' : '👀 Dejárselo a la IA';
+    btnVel.hidden = !mirando;
+    btnVel.textContent = 'Velocidad ' + velocidad + '×';
+  }
+  function empezar(viendo) {
     var m = document.querySelector('input[name=duracion]:checked');
     duracion = (m ? +m.value : 5) * 60;
     document.getElementById('arcade-start').hidden = true;
+    document.querySelector('.arcade-bar').hidden = false;
+    mirando = viendo; velocidad = 1; botones();
     saque(MIO); jugando = true; canvas.focus();
+  }
+  document.getElementById('arcade-go').addEventListener('click', function () { empezar(false); });
+  btnVer.addEventListener('click', function () { empezar(true); });
+  btnSalto.addEventListener('click', function () {
+    if (!jugando || simulando) return;
+    mirando = !mirando; velocidad = 1; yo = null; carga = null; teclas = {};
+    if (!mirando) { elegirYo(true); decir('¡Saltas al campo!', 1.2, '#ffe14d'); }
+    botones(); canvas.focus();
   });
+  btnVel.addEventListener('click', function () { velocidad = velocidad === 1 ? 4 : 1; botones(); canvas.focus(); });
   document.getElementById('arcade-pause').addEventListener('click', function () { if (jugando) pausa = !pausa; canvas.focus(); });
   document.getElementById('arcade-sim').addEventListener('click', function () {
     if (!jugando) { saque(MIO); duracion = 300; document.getElementById('arcade-start').hidden = true; }
     simularResto();
   });
-  window.addEventListener('blur', function () { if (jugando && !simulando) pausa = true; teclas = {}; });
+  window.addEventListener('blur', function () { if (jugando && !simulando && !mirando) pausa = true; teclas = {}; });
   requestAnimationFrame(bucle);
 })();

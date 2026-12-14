@@ -2395,3 +2395,4 @@ a.card:hover, .league-card:hover {
 .career-styles .btn { display: grid; gap: 2px; text-align: left; font-weight: 400; }
 .career-styles .btn span:last-child { font-size: 0.8rem; opacity: 0.85; }
 .career-styles .career-up, .career-styles .career-down { font-weight: 700; }
+.arcade-bar[hidden], .arcade-bar [hidden] { display: none; }

@@ -16,12 +16,15 @@
       <label class="btn btn-ghost btn-sm"><input type="radio" name="duracion" value="{{ m }}" {{ 'checked' if m == 5 }}> {{ txt }}</label>
       {% endfor %}
     </p>
-    <button class="btn btn-primary" type="button" id="arcade-go">▶ Saque inicial</button>
+    <button class="btn btn-primary" type="button" id="arcade-go">▶ Jugar</button>
+    <button class="btn btn-secondary" type="button" id="arcade-ver" title="Lo juega la IA y lo ves; cuando quieras, saltas al campo">👀 Ver el partido</button>
   </div>
   <div class="arcade-wrap">
     <canvas id="arcade" width="1050" height="680" aria-label="Partido en tiempo real" tabindex="0"></canvas>
   </div>
-  <div class="arcade-bar">
+  <div class="arcade-bar" hidden>
+    <button class="btn btn-primary btn-sm" type="button" id="arcade-salto">🎮 Saltar al campo</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="arcade-vel" hidden>Velocidad 1×</button>
     <button class="btn btn-ghost btn-sm" type="button" id="arcade-pause">⏸ Pausa (P)</button>
     <button class="btn btn-ghost btn-sm" type="button" id="arcade-sim">⏩ Simular el resto</button>
   </div>
@@ -36,7 +39,8 @@
       · <kbd>E</kbd> amago (te libras de una entrada) · <kbd>Z</kbd> ✨ supertécnica de tiro cerca del área
       · Sin balón: <kbd>Espacio</kbd> entrada · <kbd>R</kbd> cambiar al jugador más cercano · <kbd>P</kbd> pausa.</p>
     <p class="muted">Llevas al jugador del anillo amarillo. Las stats de cada jugador (velocidad, tiro, pase, entrada, portero) y la ventaja de elemento cuentan.
-      Si la cosa se pone fea, "Simular el resto" juega los minutos que faltan sin ti.</p>
+      Con "Ver el partido" lo juega la IA y lo miras (a 1× o 4×); "Saltar al campo" te da el mando cuando quieras, y puedes volver a dejárselo a la IA.
+      "Simular el resto" juega los minutos que faltan al instante.</p>
   </details>
 </section>
 {% endblock %}
