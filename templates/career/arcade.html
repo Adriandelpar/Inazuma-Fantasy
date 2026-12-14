@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Partido en tiempo real · {{ career.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ comp or 'Jornada ' ~ ronda }} · en tiempo real</h1>
+    <p class="muted">{{ career.name }} · {{ datos.equipos.home.nombre }} – {{ datos.equipos.away.nombre }}</p>
+  </div>
+</div>
+{% set seccion = '' %}{% include "career/_nav.html" %}
+
+<section class="card arcade-card">
+  <div class="arcade-start" id="arcade-start">
+    <p><strong>Duración:</strong>
+      {% for m, txt in [(3, '3 min'), (5, '5 min'), (8, '8 min')] %}
+      <label class="btn btn-ghost btn-sm"><input type="radio" name="duracion" value="{{ m }}" {{ 'checked' if m == 5 }}> {{ txt }}</label>
+      {% endfor %}
+    </p>
+    <button class="btn btn-primary" type="button" id="arcade-go">▶ Saque inicial</button>
+  </div>
+  <div class="arcade-wrap">
+    <canvas id="arcade" width="1050" height="680" aria-label="Partido en tiempo real" tabindex="0"></canvas>
+  </div>
+  <div class="arcade-bar">
+    <button class="btn btn-ghost btn-sm" type="button" id="arcade-pause">⏸ Pausa (P)</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="arcade-sim">⏩ Simular el resto</button>
+  </div>
+  <form method="post" id="arcade-form" data-no-loading>
+    <input type="hidden" name="goles" id="arcade-goles">
+  </form>
+  <details class="arcade-help" open>
+    <summary>Controles</summary>
+    <p><kbd>WASD</kbd>/<kbd>flechas</kbd> mover · <kbd>Shift</kbd> esprintar (gasta energía)
+      · <kbd>Espacio</kbd> mantén y suelta para tirar (cuanto más tiempo, más fuerte; <kbd>W</kbd>/<kbd>S</kbd> al soltar apuntan arriba/abajo)
+      · <kbd>Q</kbd> pase al compañero hacia el que miras · <kbd>F</kbd> pase al hueco
+      · <kbd>E</kbd> amago (te libras de una entrada) · <kbd>Z</kbd> ✨ supertécnica de tiro cerca del área
+      · Sin balón: <kbd>Espacio</kbd> entrada · <kbd>R</kbd> cambiar al jugador más cercano · <kbd>P</kbd> pausa.</p>
+    <p class="muted">Llevas al jugador del anillo amarillo. Las stats de cada jugador (velocidad, tiro, pase, entrada, portero) y la ventaja de elemento cuentan.
+      Si la cosa se pone fea, "Simular el resto" juega los minutos que faltan sin ti.</p>
+  </details>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script id="arcade-datos" type="application/json">{{ datos | tojson }}</script>
+<script src="{{ url_for('static', filename='career-arcade.js') }}" defer></script>
+{% endblock %}

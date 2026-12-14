@@ -410,6 +410,32 @@ def register_career_routes(app):
             return redirect(url_for("career_choose", career_id=career_id))
         return redirect(url_for("career_match", career_id=career_id, fixture_id=mio["id"]))
 
+    @app.route("/career/<int:career_id>/tiempo-real", methods=["GET", "POST"])
+    @login_required
+    def career_arcade(career_id):
+        """Tu partido jugado en tiempo real en el navegador (static/career-arcade.js)."""
+        carrera = _carrera_o_404(career_id)
+        if not carrera["user_club_id"]:
+            return redirect(url_for("career_choose", career_id=career_id))
+        db = get_db()
+        asegurar_calendario(db, carrera)
+        pendiente = partido_pendiente(db, carrera)
+        if pendiente is None:
+            flash("No tienes partido pendiente en esta jornada.", "info")
+            return redirect(url_for("career_home", career_id=career_id))
+        if request.method == "POST":
+            try:
+                goles = json.loads(request.form.get("goles") or "[]")
+            except ValueError:
+                abort(400)
+            career_duels.desde_arcade(db, carrera, pendiente, goles)
+            return redirect(url_for("career_live", career_id=career_id))
+        datos = career_duels.datos_arcade(db, carrera, pendiente)
+        datos["rotulos"] = {n: url_for("static", filename=f"rotulos/{c}.webp") for n, c in datos["rotulos"].items()}
+        comp = (None if pendiente["competition"] == "liga"
+                else f"{career_cups.nombre_competicion(pendiente['competition'], pendiente['country'])} · {pendiente['cup_round']}")
+        return render_template("career/arcade.html", career=carrera, datos=datos, comp=comp, ronda=pendiente["round"])
+
     @app.route("/career/<int:career_id>/directo", methods=["GET", "POST"])
     @login_required
     def career_live(career_id):

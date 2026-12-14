@@ -208,7 +208,11 @@ LADO_HUECO = {"LI": -1, "MI": -1, "EI": -1, "CAI": -1, "CDI": -1,
 def coordenadas(formacion):
     """[(x %, y %)] de cada hueco de la formación, en su orden. Los huecos a la misma altura se
     reparten a lo ancho: izquierda, centro y derecha."""
-    huecos = FORMACIONES[formacion]
+    return coordenadas_huecos(FORMACIONES[formacion])
+
+
+def coordenadas_huecos(huecos):
+    """Como coordenadas(), para una lista de huecos cualquiera (p. ej. el once de un bot)."""
     filas = defaultdict(list)
     for i, h in enumerate(huecos):
         filas[ALTURA_HUECO[h]].append(i)

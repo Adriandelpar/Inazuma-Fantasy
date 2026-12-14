@@ -91,6 +91,8 @@
       {% else %}
       <button class="btn btn-primary" type="submit" data-loading-text="Jugando la jornada…">▶ Jugar jornada {{ ronda }}</button>
       {% endif %}
+      <a class="btn btn-primary" href="{{ url_for('career_arcade', career_id=career.id) }}"
+         title="Juega tu partido en tiempo real: mueves a tu jugador, pasas, tiras y entras">🎮 Tiempo real</a>
       <button class="btn btn-ghost" type="submit" name="rapido" value="1" data-loading-text="Simulando…"
               title="Sin duelos: tu partido se simula entero">⏩ Simular</button>
       <button class="btn btn-ghost" type="submit" name="rapido" value="1" formaction="{{ url_for('career_sim_until', career_id=career.id) }}"

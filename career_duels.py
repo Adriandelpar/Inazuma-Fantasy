@@ -603,3 +603,83 @@ def resultado(conn, career_id, fixture_id):
     res["timeline"] = list(estado["log"])
     res["ganador_penaltis"] = (estado.get("penaltis") or {}).get("ganador")
     return res
+
+
+# --- Partido en tiempo real (static/career-arcade.js) -----------------------------------------
+# El partido se juega entero en el navegador; al acabar manda los goles y desde_arcade() los
+# convierte en el resultado del partido, como si fuera una partida de duelos ya terminada
+# (y si es copa y hay empate, la tanda de penaltis sigue en la pantalla de duelos).
+MAX_GOLES_ARCADE = 30
+
+
+def datos_arcade(conn, carrera, fixture):
+    """Lo que necesita el navegador: los dos onces con su sitio en el campo, stats y técnicas."""
+    from career import VENTAJA_LOCAL, al_motor, coordenadas_huecos, elegir_once
+    from core import ROTULOS_MANIFEST
+    h, a = fixture["home_club_id"], fixture["away_club_id"]
+    nombres = {c["id"]: c["name"] for c in conn.execute("SELECT id, name FROM career_clubs WHERE id IN (?, ?)", (h, a))}
+    equipos = {}
+    for lado, club, extra in (("home", h, VENTAJA_LOCAL), ("away", a, 0)):
+        once = elegir_once(conn, carrera, club)[1]
+        motor = al_motor(once, carrera["seed"], extra)
+        sitios = coordenadas_huecos([hu for _, hu in once])
+        jugadores = []
+        for (j, hueco), d, (x, y) in zip(once, motor, sitios):
+            dj = _jugador(d)
+            tec = dj["tecnicas"]
+            jugadores.append({"id": dj["id"], "nombre": dj["nombre"], "sprite": dj["sprite_url"], "linea": d["posicion"],
+                              "hueco": hueco, "x": x, "y": y, "stats": dj["stats"], "elemento": dj.get("elemento"),
+                              "tiro": (tec.get("tiro") or [None])[0], "porteria": (tec.get("porteria") or [None])[0]})
+        equipos[lado] = {"nombre": nombres[club], "jugadores": jugadores}
+    tecnicas = {n for e in equipos.values() for j in e["jugadores"] for n in (j["tiro"], j["porteria"]) if n}
+    return {"equipos": equipos, "mi_lado": "home" if carrera["user_club_id"] == h else "away",
+            "copa": fixture["competition"] != "liga", "supertecnicas": SUPERTECNICAS,
+            "rotulos": {n: ROTULOS_MANIFEST[n] for n in tecnicas if n in ROTULOS_MANIFEST}}
+
+
+def desde_arcade(conn, carrera, fixture, goles):
+    """Guarda el resultado de un partido jugado en tiempo real. `goles`: [{"lado", "id", "minuto",
+    "asist", "tec"}] tal como los manda el navegador (se validan aquí). Devuelve el estado o None."""
+    datos = datos_arcade(conn, carrera, fixture)
+    ids = {lado: {j["id"]: j for j in e["jugadores"]} for lado, e in datos["equipos"].items()}
+    limpios = []
+    for g in goles[:MAX_GOLES_ARCADE] if isinstance(goles, list) else []:
+        lado = g.get("lado") if isinstance(g, dict) else None
+        if lado not in ids or g.get("id") not in ids[lado]:
+            continue
+        asist = g.get("asist") if g.get("asist") in ids[lado] and g.get("asist") != g["id"] else None
+        tec = g.get("tec") if g.get("tec") and g.get("tec") == ids[lado][g["id"]]["tiro"] else None
+        minuto = g.get("minuto") if isinstance(g.get("minuto"), int) and 1 <= g["minuto"] <= 95 else 90
+        limpios.append({"lado": lado, "id": g["id"], "asist": asist, "tec": tec, "minuto": minuto})
+    preparar(conn, carrera, fixture)  # deja lanzadores, porteros y el resto del partido del motor
+    r = conn.execute("SELECT res_json, state_json FROM career_live WHERE career_id = ?", (carrera["id"],)).fetchone()
+    res, estado = json.loads(r["res_json"]), json.loads(r["state_json"])
+    eventos = [e for e in res["events"] if e["type"] not in ("goal", "clean_sheet")]
+    for lado in ("home_players", "away_players"):
+        for v in res[lado].values():
+            v["goals"] = v["assists"] = 0
+    marcador, log = {"home": 0, "away": 0}, []
+    for g in sorted(limpios, key=lambda g: g["minuto"]):
+        marcador[g["lado"]] += 1
+        pts = res[f"{g['lado']}_players"]
+        quien, pasador = ids[g["lado"]][g["id"]], ids[g["lado"]].get(g["asist"])
+        pts.setdefault(str(quien["id"]), {})["goals"] = pts.get(str(quien["id"]), {}).get("goals", 0) + 1
+        if pasador:
+            pts.setdefault(str(pasador["id"]), {})["assists"] = pts.get(str(pasador["id"]), {}).get("assists", 0) + 1
+        ev = {"minute": g["minuto"], "type": "goal", "side": g["lado"], "player": quien["nombre"], "player_id": quien["id"],
+              "sprite_url": quien["sprite"], "assist": pasador["nombre"] if pasador else None,
+              "assist_id": pasador["id"] if pasador else None}
+        if g["tec"]:
+            ev.update(super_technique=True, technique_name=g["tec"])
+        eventos.append(ev)
+        log.append(f"{g['minuto']}' ⚽ {'✨ ' + g['tec'] + ': ' if g['tec'] else ''}gol de {quien['nombre']}"
+                   f"{' (asistencia de ' + pasador['nombre'] + ')' if pasador else ''} · {estado['nombres'][g['lado']]}")
+    res["events"] = sorted(eventos, key=lambda e: e.get("minute") or 0)
+    estado.update(jugadas=[], actual=0, marcador=marcador, log=log, descanso_hecho=True, arcade=True,
+                  ultimo={"frase": f"Final: {estado['nombres']['home']} {marcador['home']} - {marcador['away']} "
+                                   f"{estado['nombres']['away']}", "bueno": True, "tecnicas": [], "leida": False})
+    _abrir_penaltis(estado)
+    with conn:
+        conn.execute("UPDATE career_live SET res_json = ?, state_json = ? WHERE career_id = ?",
+                     (json.dumps(res, ensure_ascii=False), json.dumps(estado, ensure_ascii=False), carrera["id"]))
+    return estado

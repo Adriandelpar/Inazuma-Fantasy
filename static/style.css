@@ -2380,3 +2380,12 @@ a.card:hover, .league-card:hover {
 .duel-routes .btn { display: grid; gap: 2px; text-align: left; padding: 10px 14px; font-weight: 400; }
 .duel-routes .btn span { font-size: 0.85rem; opacity: 0.92; }
 .duel-routes .career-up, .duel-routes .career-down { color: inherit; font-weight: 700; opacity: 1; }
+
+/* Partido en tiempo real (templates/career/arcade.html, static/career-arcade.js) */
+.arcade-wrap { width: 100%; overflow: hidden; border-radius: 10px; }
+.arcade-wrap canvas { width: 100%; height: auto; display: block; outline: none; }
+.arcade-start { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.arcade-start label input { margin-right: 4px; }
+.arcade-bar { display: flex; gap: 8px; margin: 8px 0; }
+.arcade-help kbd { font-size: 0.8em; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; }
+.arcade-start[hidden] { display: none; }
